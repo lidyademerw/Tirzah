@@ -58,7 +58,7 @@ function bootSession() {
         }
       }
       if (!next) {
-        next = await createSession("am");
+        next = await createSession("en");
         sessionStorage.setItem(SESSION_KEY, next.session_id);
       }
       return { am, en, ti, om, about, next };
@@ -81,7 +81,7 @@ export default function App() {
   const [languageOverride, setLanguageOverride] = useState(null);
   const [queuedLanguage, setQueuedLanguage] = useState(null);
 
-  const lang = languageOverride || view?.lang || "am";
+  const lang = languageOverride || view?.lang || "en";
 
   useEffect(() => {
     document.documentElement.lang = lang;

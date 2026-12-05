@@ -60,7 +60,7 @@ def _db():
 class SessionIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     channel: str
-    lang: str = "am"
+    lang: str = "en"
 
     @field_validator("channel")
     @classmethod
@@ -128,7 +128,7 @@ class UssdIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_ref: str
     latest: str = ""
-    lang: str = "am"
+    lang: str = "en"
 
     @field_validator("session_ref")
     @classmethod
@@ -157,7 +157,7 @@ class SmsIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_ref: str
     keyword: str
-    lang: str = "am"
+    lang: str = "en"
 
     @field_validator("session_ref")
     @classmethod
@@ -293,7 +293,7 @@ def health():
 @router.get("/meta")
 def meta():
     return {
-        "default_lang": "am",
+        "default_lang": settings.default_lang,
         "fictional": True,
         "pillars": [{"id": pillar["id"], "flows": list(pillar["flows"])} for pillar in PILLARS],
         "limits_key": "limits.body",
@@ -308,7 +308,7 @@ def locales(lang: str):
 
 
 @router.get("/content/{item_id}")
-def content(item_id: str, lang: str = "am", db: Session = Depends(_db)):
+def content(item_id: str, lang: str = "en", db: Session = Depends(_db)):
     if lang not in {"am", "en", "ti", "om"} or not re.fullmatch(r"[a-z0-9_.]+", item_id):
         return JSONResponse({"error": "content"}, status_code=404)
     from app.models import ReviewedContent

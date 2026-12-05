@@ -38,7 +38,7 @@ class Settings:
         # SQLite for the prototype. A later PostgreSQL URL can replace this;
         # the models do not change.
         self.database_url = os.environ.get("DATABASE_URL", f"sqlite:///{default_db}")
-        self.default_lang = os.environ.get("DEFAULT_LANG", "am")
+        self.default_lang = os.environ.get("DEFAULT_LANG", "en")
         self.session_ttl_hours = int(os.environ.get("SESSION_TTL_HOURS", "12"))
         self.slip_ttl_hours = int(os.environ.get("SLIP_TTL_HOURS", "24"))
         # JSON bodies stay small so a base64 image cannot ride along in a field.
