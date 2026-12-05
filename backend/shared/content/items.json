@@ -1,0 +1,380 @@
+[
+  {
+    "id": "home.intro",
+    "domain": "product",
+    "review_status": "TODO_REVIEW",
+    "am": "ትርዛህ በመጀመሪያዎቹ ሰዓታት አቅጣጫ ይሰጣል። መለያ አይጠይቅም። ስም፣ ስልክ ወይም ትክክለኛ ቦታ አይጠይቅም። የሆነ ውጤት አንቃልም።",
+    "en": "TIRZAH helps you find a next step in the first hours. It does not ask for an account. It does not ask for a name, a phone number, or a precise location. It does not promise an outcome.",
+    "am_short": "ረቂቅ። መለያ የለም። ውጤት አንቃልም።",
+    "en_short": "Draft. No account. No promised outcome."
+  },
+  {
+    "id": "help.stay",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "በራስዎ ፍጥነት መቀጠል ይችላሉ። የማይፈልጉትን ይዝለሉ። ክፍለ ጊዜውን ማጽዳት ይችላሉ። ትርዛህ ስም አይጠይቅም እና ከጉዳት ነጻ እንደሚሆኑ አይልም።",
+    "en": "You can move at your own pace. Skip anything. You can wipe this session. TIRZAH does not ask your name, and it does not say you will be free from harm.",
+    "am_short": "ረቂቅ። በራስዎ ፍጥነት። ስም አይጠየቅም።",
+    "en_short": "Draft. Your pace. Your name is not asked."
+  },
+  {
+    "id": "help.leave",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ገጹን መተው ከፈለጉ ፈጣን መውጫን ይጫኑ። የዚህን ክፍለ ጊዜ ማጥፊያ ጥያቄ ይልካል እና የአየር ሁኔታ ገጽ ይከፍታል። የአሳሽ፣ የመሣሪያ ወይም የቴሌግራም ታሪክን አያጠፋም። አስቸኳይ እርዳታ ከፈለጉ አስቀድመው የሚያውቁትን አገልግሎት ይጠቀሙ። ይህ ማሳያ የአደጋ ጊዜ ቁጥር አያትም፤ ስህተት ያለው ቁጥር እርዳታን ሊያዘገይ ይችላል።",
+    "en": "If you need to leave this screen, use Quick exit. It sends a delete request for this session and opens a weather page. It does not erase browser history, device history, or Telegram history. If you need urgent help, use a service you already know how to reach. This demo does not publish an emergency number, because a wrong number can delay help.",
+    "am_short": "ረቂቅ። ፈጣን መውጫ ታሪክን አያጠፋም። የአደጋ ቁጥር አልተዘረዘረም።",
+    "en_short": "Draft. Quick exit does not erase history. No emergency number is listed."
+  },
+  {
+    "id": "help.choose",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "አንድ መንገድ ይምረጡ። መመለስ ይችላሉ። ምን እንደተፈጸመ እዚህ አይጻፍም።",
+    "en": "Choose one path. You can come back. What happened is not written here.",
+    "am_short": "ረቂቅ። አንድ መንገድ ይምረጡ። ታሪክ አይጻፍም።",
+    "en_short": "Draft. Choose one path. No story is written."
+  },
+  {
+    "id": "shield.intro",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ጋሻው ስለ ምስል፣ ማስፈራራት፣ ሐሰት መገለጫ፣ የተለጠፈ መረጃ፣ ተደጋጋሚ ግንኙነት ወይም መከተል ለመጀመር ይረዳል። ይህ መደብ ረዳት ነው፣ መደምደሚያ አይደለም። ምስል አትላኩ። ትርዛህ ምስል አይቀበልም።",
+    "en": "Shield is a place to start when images, threats, a false profile, published information, repeated contact, or following are involved. This is a triage aid, not a conclusion. Do not send an image. TIRZAH will not accept one.",
+    "am_short": "ረቂቅ። መደምደሚያ አይደለም። ምስል አይቀበልም።",
+    "en_short": "Draft. Not a conclusion. Images are not accepted."
+  },
+  {
+    "id": "shield.image_based_abuse",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ምስል ያለስምምነት ሊጠየቅ፣ ሊጋራ ወይም ሊዝት ሊባል ይችላል። ተጨማሪ ምስል መላክ ግዴታ አይደለም። ምስሉን ወደ ትርዛህ አትላኩ። የሚያምኑት አገልግሎት አማራጮችን ከእርስዎ ጋር ሊያወራ ይችላል።",
+    "en": "An image may be asked for, shared, or threatened without consent. You do not have to send another image. Do not send the image to TIRZAH. A service you trust can talk through options with you.",
+    "am_short": "ረቂቅ። ተጨማሪ ምስል መላክ ግዴታ አይደለም።",
+    "en_short": "Draft. You do not have to send another image."
+  },
+  {
+    "id": "shield.sextortion",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "አንድ ሰው ተጨማሪ ምስል ወይም ገንዘብ ካልተላከ ምስል እንደሚያጋራ ሊያስፈራራ ይችላል። ይህ ገጽ መደምደሚያ አይሰጥም። ብዙ የድጋፍ አገልግሎቶች ግንኙነቱን ማቆም፣ ተጨማሪ ምስል አለመላክ እና የመረጡትን በራስዎ መሣሪያ ማቆየት ይጠቁማሉ። ምስል ወደ ትርዛህ አትላኩ።",
+    "en": "Someone may threaten to share an image unless more images or money are sent. This page does not decide what happened. Many support services suggest pausing contact, not sending more images, and keeping what you choose on your own device. Do not send images to TIRZAH.",
+    "am_short": "ረቂቅ። መደምደሚያ አይደለም። ተጨማሪ ምስል አትላኩ።",
+    "en_short": "Draft. Not a conclusion. Do not send more images here."
+  },
+  {
+    "id": "shield.deepfake",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "የተሻሻለ ወይም የተሰራ ምስል እርስዎ እንደሆኑ ሊቀርብ ይችላል። ትርዛህ ምስሉን አያይም እና እውነት መሆኑን አይወስንም። ምስሉን እዚህ አትላኩ።",
+    "en": "An edited or invented image may be presented as you. TIRZAH does not look at the image and does not decide whether it is real. Do not send the image here.",
+    "am_short": "ረቂቅ። ምስሉ አይታይም። እውነት መሆኑ አይወሰንም።",
+    "en_short": "Draft. The image is not viewed and is not judged."
+  },
+  {
+    "id": "shield.impersonation",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "መገለጫ ሰውን ሊያስመስል ይችላል። ይህ ገጽ መገለጫውን አያረጋግጥም። ፈጣን ቅርበት እና የገንዘብ ጥያቄ ሊታዩ ይችላሉ። መለያዎን ወደ ትርዛህ አትላኩ።",
+    "en": "A profile may pretend to be someone. This page does not check the profile. Fast closeness and a demand for money can appear together. Do not send your account to TIRZAH.",
+    "am_short": "ረቂቅ። መገለጫው አልተረጋገጠም።",
+    "en_short": "Draft. The profile is not checked."
+  },
+  {
+    "id": "shield.doxxing",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ስም፣ አድራሻ፣ ትምህርት ቤት ወይም ሥራ ያለፈቃድ ሊለጠፍ ይችላል። ትክክለኛ አድራሻዎን እዚህ አይጻፉ። ይህ ማሳያ ልጥፉን ማስወገድ አይችልም።",
+    "en": "A name, address, school, or workplace may be published without permission. Do not type your precise address here. This demo cannot remove a post.",
+    "am_short": "ረቂቅ። አድራሻ አይጻፍም። ልጥፍ አያስወግድም።",
+    "en_short": "Draft. Do not type an address. A post is not removed."
+  },
+  {
+    "id": "shield.harassment",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ያልተፈለገ ግንኙነት ሊደጋገም ይችላል። መልስ መስጠት ግዴታ አይደለም። መልዕክቶቹን ወደ ትርዛህ አትለጥፉ። በራስዎ መሣሪያ ማቆየት ከመረጡ፣ ሌላ ሰው መሣሪያውን መክፈት ይችል እንደሆነ ያስቡ።",
+    "en": "Unwanted contact may repeat. You do not have to reply. Do not paste the messages into TIRZAH. If you keep them on your device, think about who else can open that device.",
+    "am_short": "ረቂቅ። መልስ መስጠት ግዴታ አይደለም። መልዕክት አይለጠፍም።",
+    "en_short": "Draft. You do not have to reply. Do not paste messages."
+  },
+  {
+    "id": "shield.stalking",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "አንድ ሰው ወደሚሄዱባቸው ቦታዎች ሊመጣ ወይም ቦታዎን ሊጠይቅ ይችላል። የሚሄዱበትን ቦታ እዚህ አይጻፉ። ከሌላ ሰው ጋር መጋፈጥ እንደ እቅድ አይውሰዱ። የሚያምኑት ሰው ወይም አገልግሎት ይምረጡ።",
+    "en": "A person may come to places you go, or ask for your location. Do not type those places here. Do not treat confronting someone as a plan. Choose a person or a service you trust.",
+    "am_short": "ረቂቅ። ቦታ አይጻፍም። መጋፈጥ እቅድ አይደለም።",
+    "en_short": "Draft. Do not type a place. Confronting is not a plan."
+  },
+  {
+    "id": "shield.potentially_suspicious",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የመደብ ረዳት ነው፣ መደምደሚያ አይደለም። እርስዎ ከመረጡት ሳጥኖች ብቻ ሲታይ፣ ጉዳዩ ተጠራጣሪ ሊሆን ይችላል። ምክንያቶቹ የመረጧቸው ነገሮች ናቸው። ይህ እርግጠኛ አይደለም። ምልክት ቢኖርም ጉዳት ላይኖር ይችላል፤ ምልክት ባይመረጥም ጉዳት ሊኖር ይችላል።",
+    "en": "Triage aid, not a conclusion. Based only on what you ticked, this looks potentially suspicious. The reasons are the items you selected. This is uncertain: an indicator can appear without harm, and harm can be present when no indicator is ticked.",
+    "am_short": "ረቂቅ። መደምደሚያ አይደለም። ተጠራጣሪ ሊሆን ይችላል። እርግጠኛ አይደለም።",
+    "en_short": "Draft. Not a conclusion. Potentially suspicious. This is uncertain."
+  },
+  {
+    "id": "shield.possible_coercion",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የመደብ ረዳት ነው፣ መደምደሚያ አይደለም። እርስዎ ከመረጡት ሳጥኖች ብቻ ሲታይ፣ የማስገደድ ምልክቶች ሊኖሩ ይችላሉ። ምክንያቶቹ የመረጧቸው ነገሮች ናቸው። ይህ እርግጠኛ አይደለም።",
+    "en": "Triage aid, not a conclusion. Based only on what you ticked, there are possible coercion indicators. The reasons are the items you selected. This is uncertain: an indicator can appear without harm, and harm can be present when no indicator is ticked.",
+    "am_short": "ረቂቅ። መደምደሚያ አይደለም። የማስገደድ ምልክቶች ሊኖሩ ይችላሉ።",
+    "en_short": "Draft. Not a conclusion. Possible coercion indicators. Uncertain."
+  },
+  {
+    "id": "shield.no_indicator",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የመደብ ረዳት ነው፣ መደምደሚያ አይደለም። በዚህ ውስን ምርመራ ምንም ምልክት አልተመረጠም። ይህ እርግጠኛ አይደለም። ጉዳት እንደሌለ አይልም።",
+    "en": "Triage aid, not a conclusion. No indicator was selected in this limited check. This is uncertain. It does not mean that harm is absent.",
+    "am_short": "ረቂቅ። ምልክት አልተመረጠም። ጉዳት እንደሌለ አይልም።",
+    "en_short": "Draft. No indicator selected. This does not mean harm is absent."
+  },
+  {
+    "id": "common.uncertainty",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "እርግጠኛ አለመሆን፡ ይህ ውስን ረዳት ነው። ወደ ሁለቱም አቅጣጫ ሊሳሳት ይችላል። ትርዛህ መልዕክት፣ ምስል ወይም መለያ አላየም።",
+    "en": "Uncertainty: this is a limited aid. It can be wrong in either direction. TIRZAH did not see a message, an image, or an account.",
+    "am_short": "ረቂቅ። ይህ እርግጠኛ አይደለም። ወደ ሁለቱም አቅጣጫ ሊሳሳት ይችላል።",
+    "en_short": "Draft. This is uncertain and can be wrong either way."
+  },
+  {
+    "id": "evidence.intro",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ እርስዎ ራስዎ ሊጠቀሙበት የሚችሉት ዝርዝር ነው። ትርዛህ እቃዎቹን አይሰበስብም። ምስል አትላኩ እና የተፈጸመውን እዚህ አይጻፉ። ማስታወሻ ማቆየት ለሚመርጡት ሰው ሊረዳ ይችላል። ሌላ ሰው መሣሪያዎን መክፈት ከቻለ ግን አደጋም ሊሆን ይችላል። እርስዎ ይወስናሉ።",
+    "en": "This is a checklist you can use yourself. TIRZAH does not collect the items. Do not upload an image or write what happened here. Keeping notes can help a person you choose to speak with later. It can also create risk if someone else can open your device. You decide.",
+    "am_short": "ረቂቅ። ዝርዝር ብቻ። ምንም አይሰበሰብም።",
+    "en_short": "Draft. Checklist only. Nothing is collected."
+  },
+  {
+    "id": "evidence.summary",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "የተመረጠ ዝርዝር መደምደሚያ አይደለም እና የተፈጸመው ነገር መዝገብ አይደለም። እርስዎ የመረጧቸው ምድቦች ብቻ ናቸው።",
+    "en": "A ticked checklist is not a conclusion and it is not a record of what happened. It is only the categories you selected.",
+    "am_short": "ረቂቅ። ዝርዝሩ መደምደሚያ አይደለም።",
+    "en_short": "Draft. The checklist is not a conclusion."
+  },
+  {
+    "id": "legal.intro",
+    "domain": "legal",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የሕግ አስተያየት አይደለም። ሕጎች እና አሠራሮች ይቀየራሉ። ብቁ ሰው ከእርስዎ ጋር ሁኔታውን ማየት ይችላል። ትርዛህ ምንም አያቀርብልዎትም።",
+    "en": "This is not a legal opinion. Laws and procedures change. A qualified person can look at your situation with you. TIRZAH does not file anything for you.",
+    "am_short": "ረቂቅ። የሕግ አስተያየት አይደለም። ምንም አያቀርብም።",
+    "en_short": "Draft. Not a legal opinion. Nothing is filed."
+  },
+  {
+    "id": "legal.what_information",
+    "domain": "legal",
+    "review_status": "TODO_REVIEW",
+    "am": "በኢትዮጵያ ያሉ ሕጎች እና አሠራሮች ይቀየራሉ፤ በሰዎች እና በተቋማት ይተገበራሉ እንጂ በዚህ ማሳያ አይደለም። ይህ ገጽ ምን ውጤት እንደሚጠብቁ አይነግርዎትም። ብቁ የሕግ እርዳታ ሰው ከእርስዎ ጋር ሊመለከት ይችላል። ይህ ጽሑፍ ረቂቅ ነው።",
+    "en": "Laws and procedures in Ethiopia change, and they are applied by people and institutions, not by this demo. This page cannot tell you what outcome to expect. A qualified legal-aid person can look at your situation with you. This text is a draft.",
+    "am_short": "ረቂቅ። ውጤት አይነገርም። ብቁ ሰው ያስፈልጋል።",
+    "en_short": "Draft. No outcome is stated. A qualified person is needed."
+  },
+  {
+    "id": "legal.reporting_paths",
+    "domain": "legal",
+    "review_status": "TODO_REVIEW",
+    "am": "ሰዎች አንዳንድ ጊዜ ፖሊስ፣ የአንድ ማዕከል፣ የጤና ተቋም፣ የሴቶች እና ማኅበራዊ ጉዳይ ቢሮ እና የሕግ እርዳታ ዴስክ ይጠይቃሉ። በአቅራቢያዎ ያለው መረጋገጥ አለበት። የዚህ ማሳያ ካርታ ልብ ወለድ ምልክቶችን ይጠቀማል፤ እንደ ማውጫ አይውል።",
+    "en": "Paths that people sometimes ask about include the police, a one-stop centre, a health facility, a women and social affairs bureau, and legal-aid desks. What exists near you must be verified locally. This demo map uses fictional pins and must not be used as a directory.",
+    "am_short": "ረቂቅ። መንገዶች በአካባቢ መረጋገጥ አለባቸው። ካርታው ማውጫ አይደለም።",
+    "en_short": "Draft. Paths must be verified locally. The map is not a directory."
+  },
+  {
+    "id": "legal.protection_orders",
+    "domain": "legal",
+    "review_status": "TODO_REVIEW",
+    "am": "አንዳንድ የሕግ ሥርዓቶች ግንኙነትን የሚገድቡ ትዕዛዞች አሏቸው። ለእርስዎ መኖሩ፣ እንዴት መጠየቅ እንደሚቻል እና ምን ማለት እንደሆነ ለብቁ ሰው የሚቀርቡ ጥያቄዎች ናቸው። ትርዛህ ምንም አያቀርብልዎትም።",
+    "en": "Some legal systems have orders that limit contact. Whether that exists for you, how to ask, and what it means are questions for a qualified person. TIRZAH cannot file anything for you.",
+    "am_short": "ረቂቅ። ትዕዛዝ ለብቁ ሰው የሚቀርብ ጥያቄ ነው።",
+    "en_short": "Draft. An order is a question for a qualified person."
+  },
+  {
+    "id": "legal.helper",
+    "domain": "legal",
+    "review_status": "TODO_REVIEW",
+    "am": "ረዳት ከሆኑ፣ የተጎዳው ሰው ይወስናል። ዝርዝር አትጫኑ። ስልካቸውን አይውሰዱ። ውጤት አትናገሩ። በራስዎ ሌላውን ሰው መጋፈጥ እቅድ አይደለም።",
+    "en": "If you are a helper, the person who was harmed decides. Do not press for details. Do not take their phone. Do not promise an outcome. Confronting the other person on your own is not a plan.",
+    "am_short": "ረቂቅ። የተጎዳው ሰው ይወስናል። ውጤት አይነገርም።",
+    "en_short": "Draft. The harmed person decides. No outcome is promised."
+  },
+  {
+    "id": "map.fictional_warning",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "በዚህ ካርታ ላይ ያለ እያንዳንዱ ምልክት ልብ ወለድ የማሳያ መረጃ ነው። እነዚህ እውነተኛ አገልግሎቶች አይደሉም እና የተረጋገጡ አጋሮች አይደሉም። ለእርዳታ ወደ ምልክት አትጓዙ። እውነተኛ ማመላከቻ የሚያምኑት ምንጭ ጋር መረጋገጥ አለበት።",
+    "en": "Every pin on this map is fictional demo data. These are not real services and they are not confirmed partners. Do not travel to a pin for help. A real referral must be checked with a source you trust.",
+    "am_short": "ረቂቅ። ምልክቶቹ ልብ ወለድ ናቸው። ለእርዳታ አትሂዱ።",
+    "en_short": "Draft. Pins are fictional. Do not go there for help."
+  },
+  {
+    "id": "referral.about",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ወረቀቱ እርስዎ የመረጧቸውን ምድቦች ብቻ ይዘረዝራል። ታሪክ፣ ስም እና ስልክ የለውም። የመጠባበቂያ ቦታ አይፈጥርም። አገልግሎት እንደሚቀበልዎት አያረጋግጥም። በዚህ ማሳያ ወረቀቱ ልብ ወለድ ነው።",
+    "en": "The slip lists only the categories you selected. It has no story, no name, and no phone number. It does not create a place on a waiting list. It does not confirm that a service will receive you. In this demo the slip is fictional paperwork.",
+    "am_short": "ረቂቅ። የተመረጡ ምድቦች ብቻ። ታሪክ የለም።",
+    "en_short": "Draft. Selected categories only. No story."
+  },
+  {
+    "id": "circle.intro",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ ገጽ ለረዳት ነው። የተጎዳው ሰው ይወስናል። መለያ አያስፈልግም። የእነሱን ታሪክ እዚህ አይጻፉ።",
+    "en": "This page is for a helper. The person who was harmed decides. No account is needed. Do not write their story here.",
+    "am_short": "ረቂቅ። ለረዳት። ታሪካቸውን አትጻፉ።",
+    "en_short": "Draft. For a helper. Do not write their story."
+  },
+  {
+    "id": "circle.with_survivor",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "አሁን ከሰው ጋር ከሆኑ፡ ምን እንደሚፈልጉ ይጠይቁ እና ይጠብቁ። ዝርዝር አትጫኑ። ስልካቸውን አይውሰዱ። ውጤት አትናገሩ። ሌላውን ሰው በራስዎ መጋፈጥ እቅድ አያድርጉ። ውሃ፣ ጸጥ ያለ ቦታ እና ምርጫዎችን ያቅርቡ። ቀጣዩን እርምጃ የተጎዳው ሰው ይወስናል።",
+    "en": "If someone is with you now: ask what they want, and wait. Do not press for details. Do not take their phone. Do not promise an outcome. Do not confront another person on your own as a plan. Offer water, a quiet seat, and choices. The person who was harmed decides the next step.",
+    "am_short": "ረቂቅ። ይጠይቁ እና ይጠብቁ። ውጤት አትናገሩ።",
+    "en_short": "Draft. Ask and wait. Do not promise an outcome."
+  },
+  {
+    "id": "circle.preparing",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ከመናገርዎ በፊት፡ ሰውየው መናገር ካልፈለገ መጻፍ እንደሚችሉ ይቀበሉ። ምስጢር ማለት ታሪካቸውን ለሌላ ሰው አለማካፈል ነው፤ ነገር ግን አንድ ሰው በአደጋ ላይ ከሆነ የሚያምኑት አገልግሎት መጠየቅ ይቻላል። ትርዛህ ያንን አገልግሎት አያደርግም።",
+    "en": "Before you speak: accept that they may not want to talk. Keeping a confidence means not sharing their story onward. If someone is in immediate danger, you can still contact a service you trust. TIRZAH does not make that contact for you.",
+    "am_short": "ረቂቅ። ታሪካቸውን አታካፍሉ። ትርዛህ ግንኙነት አያደርግም።",
+    "en_short": "Draft. Do not pass their story on. TIRZAH does not make contact."
+  },
+  {
+    "id": "dignity.intro",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "እነዚህ ገጾች የጤና እንክብካቤ አይደሉም። ረቂቅ ናቸው። ካልረዱ ያቁሙ። በጣም ከተሰማዎት የሚያምኑትን የጤና አገልግሎት ይጠይቁ።",
+    "en": "These pages are not health care. They are a draft. Stop if they do not help. If you feel very unwell, ask a health service you trust.",
+    "am_short": "ረቂቅ። የጤና እንክብካቤ አይደለም። ካልረዳ ያቁሙ።",
+    "en_short": "Draft. Not health care. Stop if it does not help."
+  },
+  {
+    "id": "dignity.grounding",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "በክፍሉ ውስጥ ለመድረስ ከፈለጉ፡ የሚያዩዋቸውን አምስት ነገሮች፣ የሚነኩዋቸውን አራት፣ የሚሰሙዋቸውን ሦስት፣ የሚሸቱዋቸውን ሁለት እና የሚቀምሱትን አንድ ይጥቀሱ። ካልረዳ ያቁሙ። ይህ የጤና እንክብካቤ አይደለም።",
+    "en": "If you want a moment to arrive in the room: name five things you can see, four you can touch, three you can hear, two you can smell, and one you can taste. Stop if this does not help. This is not health care.",
+    "am_short": "ረቂቅ። አምስት ነገሮችን ይጥቀሱ። ካልረዳ ያቁሙ።",
+    "en_short": "Draft. Name five things you see. Stop if it does not help."
+  },
+  {
+    "id": "dignity.shame",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "ጉዳት የተደረገ ነገር ነው። የእርስዎ ዋጋ መለኪያ አይደለም። የተፈጸመውን ሳይናገሩ ይህን ማንበብ ይችላሉ። ዛሬ ይቅርታ ማለት፣ መወሰን ወይም ሪፖርት ማድረግ አይጠበቅብዎትም።",
+    "en": "Harm is something that was done. It is not a measure of your worth. You can read this without telling TIRZAH what happened. You do not have to forgive, decide, or report today.",
+    "am_short": "ረቂቅ። ጉዳት የእርስዎ ዋጋ አይደለም።",
+    "en_short": "Draft. Harm is not a measure of your worth."
+  },
+  {
+    "id": "dignity.body",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "ድንጋጤ ከተከተለ በኋላ ሰውነት ሊንቀጠቀጥ፣ ሊደንዝዝ ወይም ሊደክም ይችላል። ይህ ምርመራ አይደለም። የጤና እንክብካቤ አይደለም። በጣም ከተሰማዎት የሚያምኑትን የጤና አገልግሎት ይጠይቁ።",
+    "en": "After a shock, a body may shake, feel numb, or feel very tired. This is not an assessment. It is not health care. If you feel very unwell, ask a health service you trust.",
+    "am_short": "ረቂቅ። ይህ ምርመራ አይደለም። የጤና አገልግሎት መጠየቅ ይቻላል።",
+    "en_short": "Draft. This is not an assessment. A health service can be asked."
+  },
+  {
+    "id": "dignity.rest",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "ውሃ፣ ትንሽ ምግብ እና እረፍት ለአንዳንድ ሰዎች ይረዳሉ። ካልቻሉ ግዴታ አይደለም። ይህ የሕክምና መመሪያ አይደለም።",
+    "en": "Water, a little food, and rest help some people. If you cannot, that is not a failure. This is not a treatment instruction.",
+    "am_short": "ረቂቅ። ውሃ እና እረፍት ግዴታ አይደሉም። የሕክምና መመሪያ አይደለም።",
+    "en_short": "Draft. Water and rest are not a duty. Not a treatment instruction."
+  },
+  {
+    "id": "dignity.health_service",
+    "domain": "wellbeing",
+    "review_status": "TODO_REVIEW",
+    "am": "ደም መፍሰስ፣ ከባድ ሕመም፣ መተንፈስ መቸገር ወይም እራስዎን የመጉዳት ሐሳብ ካለ የሚያምኑትን የጤና አገልግሎት ይጠይቁ። ይህ ማሳያ የአደጋ ቁጥር አያትም፤ ስህተት ያለው ቁጥር እርዳታን ሊያዘገይ ይችላል። ትርዛህ የጤና እንክብካቤ አይሰጥም።",
+    "en": "If there is bleeding, severe pain, trouble breathing, or thoughts of harming yourself, ask a health service you trust. This demo does not list an emergency number, because a wrong number can delay help. TIRZAH does not provide health care.",
+    "am_short": "ረቂቅ። የጤና አገልግሎት ይጠይቁ። የአደጋ ቁጥር አልተዘረዘረም።",
+    "en_short": "Draft. Ask a health service. No emergency number is listed."
+  },
+  {
+    "id": "guardian.intro",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ዲጂታል ጠባቂ ስለ ቴሌግራም ቅንብሮች፣ ማገድ እና ሊንክ ቅርጽ ይናገራል። ቅንብርዎን አይቀይርም። መልዕክት አያስወግድም። የቴሌግራም ታሪክን አያጠፋም።",
+    "en": "Digital Guardian talks about Telegram settings, blocking, and the shape of a link. It does not change your settings. It does not remove a message. It does not erase Telegram history.",
+    "am_short": "ረቂቅ። ቅንብር አይቀየርም። ታሪክ አያጠፋም።",
+    "en_short": "Draft. Settings are not changed. History is not erased."
+  },
+  {
+    "id": "guardian.privacy",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "በቴሌግራም የስልክ ቁጥር፣ የመጨረሻ ጊዜ፣ የመገለጫ ፎቶ እና ወደ ቡድን ማን እንደሚጨምርዎት የግላዊነት ቅንብሮችን መመልከት ይችላሉ። የዝርዝሩ ስሞች ይቀየራሉ። ትርዛህ ቅንብሩን ለእርስዎ አይቀይርም። የቆዩ መልዕክቶች ቅጂ ሌላ ሰው ላይ ሊቆዩ ይችላሉ።",
+    "en": "On Telegram you can review privacy settings for your phone number, last seen, profile photo, and who can add you to groups. The menu names change. TIRZAH cannot change the settings for you. Older copies of messages can remain with other people.",
+    "am_short": "ረቂቅ። ቅንብሩን እርስዎ ይመለከታሉ። ትርዛህ አይቀይረውም።",
+    "en_short": "Draft. You review the settings. TIRZAH does not change them."
+  },
+  {
+    "id": "guardian.block_report",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ቴሌግራም ማገድ እና ሪፖርት ማድረግ አለው። ትርዛህ ሪፖርቱን ለእርስዎ አያደርግም። ማገድ አንድ ሰው ቅጂ እንደሌለው አያደርግም። መወገድ አንቃልም።",
+    "en": "Telegram has block and report actions. TIRZAH does not send the report for you. Blocking does not mean the other person has no copy. Removal is not promised.",
+    "am_short": "ረቂቅ። ሪፖርቱ እርስዎ ነው የሚላኩት። መወገድ አይታሰብም።",
+    "en_short": "Draft. You send the report. Removal is not promised."
+  },
+  {
+    "id": "guardian.link_check",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ሊንኩን እዚህ ማስገባት ይችላሉ። ትርዛህ ሊንኩን አይከፍትም፣ አያስቀምጥም እና አይመዘግብም። ምርመራው የቅርጽ ምልክቶችን ብቻ ይመለከታል። ጉዳት ሊኖር ይችላል ምልክት ባይታይም። ይህ መደምደሚያ አይደለም።",
+    "en": "You can paste a link here. TIRZAH does not open it, does not save it, and does not record it. The check looks only at the shape. Harm can still be present when no indicator appears. This is not a conclusion.",
+    "am_short": "ረቂቅ። ሊንኩ አይከፈትም እና አይቀመጥም። መደምደሚያ አይደለም።",
+    "en_short": "Draft. The link is not opened and is not saved. Not a conclusion."
+  },
+  {
+    "id": "guardian.limits",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ትርዛህ መለያ አያጠፋም፣ ምስል ከሌላ ሰው መሣሪያ አያስወግድም፣ እና የቴሌግራም ታሪክን አያጠፋም። ከጉዳት ነጻ እንደሚሆኑ አይልም።",
+    "en": "TIRZAH does not delete an account, does not remove an image from someone else's device, and does not erase Telegram history. It does not say you will be free from harm.",
+    "am_short": "ረቂቅ። መለያ አያጠፋም። ታሪክ አያጠፋም።",
+    "en_short": "Draft. An account is not deleted. History is not erased."
+  },
+  {
+    "id": "guardian.first_hour",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "በመጀመሪያው ሰዓት ውይይቱን መዝጋት፣ ፈጣን መውጫ መጠቀም እና የሚያምኑትን አንድ ሰው መምረጥ ይችላሉ። ለጥያቄ መልስ መስጠት የለብዎትም። ምስል ወደ ትርዛህ ወይም ወደሚያስፈራዎት ሰው መላክ የለብዎትም። ይህ ማሳያ ምስል ከሌላ መሣሪያ ማስወገድ አይችልም።",
+    "en": "In the first hour you can close the chat, use Quick exit, and choose one person you trust. You do not have to answer a demand. You do not have to send an image to TIRZAH or to the person who is frightening you. This demo cannot remove an image from someone else's device.",
+    "am_short": "ረቂቅ። መልስ መስጠት የለብዎትም። ምስል አትላኩ።",
+    "en_short": "Draft. You do not have to answer. Do not send an image."
+  },
+  {
+    "id": "guardian.link_suspicious",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የመደብ ረዳት ነው፣ መደምደሚያ አይደለም። ይህ ውስን ምርመራ ሊንኩ ተጠራጣሪ ሊሆን የሚችልበትን ምልክቶች አግኝቷል። ምክንያቶቹ በምድብ ተዘርዝረዋል። ትርዛህ ሊንኩን አልከፈተም፣ አላቆየም እና አልመዘገበም። ይህ እርግጠኛ አይደለም።",
+    "en": "Triage aid, not a conclusion. This limited check found signs that make the link potentially suspicious. The reasons are listed by category. TIRZAH did not open the link, did not keep it, and did not record it. This is uncertain.",
+    "am_short": "ረቂቅ። ተጠራጣሪ ሊሆን ይችላል። ሊንኩ አልተቀመጠም።",
+    "en_short": "Draft. Potentially suspicious. The link was not saved."
+  },
+  {
+    "id": "guardian.link_no_indicator",
+    "domain": "safeguarding",
+    "review_status": "TODO_REVIEW",
+    "am": "ይህ የመደብ ረዳት ነው፣ መደምደሚያ አይደለም። ይህ ውስን ምርመራ ምልክት አላገኘም። ይህ እርግጠኛ አይደለም። ምልክት ባይታይም ሊንክ ጉዳት ሊያደርስ ይችላል። ትርዛህ አልከፈተውም እና አላቆየውም።",
+    "en": "Triage aid, not a conclusion. This limited check did not flag the link. That is uncertain. A link can still cause harm when no indicator appears here. TIRZAH did not open it and did not keep it.",
+    "am_short": "ረቂቅ። ምልክት አልተገኘም። ጉዳት እንደሌለ አይልም።",
+    "en_short": "Draft. No indicator. This does not mean harm is absent."
+  }
+]

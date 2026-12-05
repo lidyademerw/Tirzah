@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[2]
-BACKEND = ROOT / "backend"
+BACKEND = Path(__file__).resolve().parents[1]
+ROOT = BACKEND.parent
 SHARED = ROOT / "shared"
 if not SHARED.exists() and (BACKEND / "shared").exists():
     SHARED = BACKEND / "shared"

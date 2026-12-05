@@ -7,8 +7,14 @@ does not come back in the response and does not land in an error string.
 
 import asyncio
 import os
+import sys
 import threading
 from contextlib import asynccontextmanager
+from pathlib import Path
+
+_BACKEND_DIR = str(Path(__file__).resolve().parents[1])
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
