@@ -4,7 +4,6 @@ import { DisplayOptions } from "./DisplayOptions";
 import {
   ArrowRightIcon,
   CloseIcon,
-  FileTextIcon,
   HeartIcon,
   MenuIcon,
   MessageCircle,
@@ -13,7 +12,9 @@ import {
   Pin,
   RippleMark,
   Scales,
+  ShieldIcon,
   SwatchIcon,
+  TelegramIcon,
 } from "./Icons";
 import { useOverlay } from "./Overlay";
 
@@ -25,12 +26,12 @@ const LANGS = [
 ];
 
 const HELP_ITEMS = [
+  { to: "/connect", title: "connect.title", description: "connect.subtitle", Icon: People },
   { to: "/assistant", title: "ux.chat.nav", description: "ux.chat.subtitle", Icon: MessageCircle },
   { to: "/find", title: "ux.page.find_title", description: "ux.page.find_subtitle", Icon: Pin },
   { to: "/legal", title: "flow.legal", description: "ux.legal.subtitle", Icon: Scales },
-  { to: "/evidence", title: "ux.page.evidence_title", description: "ux.evidence.subtitle", Icon: FileTextIcon },
+  { to: "/online-abuse", title: "ux.online.title", description: "ux.online.subtitle", Icon: ShieldIcon },
   { to: "/trusted-support", title: "ux.page.trusted_title", description: "ux.trusted.subtitle", Icon: HeartIcon },
-  { to: "/referral", title: "flow.referral", description: "ux.referral.intro_body", Icon: People },
 ];
 
 export function LanguageControl({ t, lang, setLang }) {
@@ -111,10 +112,7 @@ export default function SiteHeader({ t, lang, setLang, onExit, onWipe }) {
   const displayPanel = useOverlay(display, () => setDisplay(false));
   const helpPanel = useOverlay(helpOpen, () => setHelpOpen(false));
   const { pathname } = useLocation();
-  const roleKind = sessionStorage.getItem("tirzah_role_kind");
-  const staffArea = ["/admin", "/volunteer", "/volunteer/apply", "/connect/apply", "/connect/desk", "/connect/admin", "/staff"]
-    .some((path) => pathname === path || pathname.startsWith(`${path}/`));
-  const adminArea = roleKind === "admin" && (pathname.startsWith("/admin") || pathname === "/staff");
+  const headerAction = { to: "/assistant", label: t("ux.chat.title") };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -138,42 +136,6 @@ export default function SiteHeader({ t, lang, setLang, onExit, onWipe }) {
     return () => document.removeEventListener("mousedown", onPointer);
   }, []);
 
-  const navItems = adminArea
-    ? [
-        { to: "/admin", label: t("admin.nav_overview"), end: true },
-        { to: "/staff", label: t("nav.staff") },
-      ]
-    : [
-        { to: "/home", label: t("action.home"), end: true },
-        { to: "/help", label: t("nav.help") },
-        { to: "/find", label: t("nav.support") },
-        { to: "/assistant", label: t("ux.chat.nav") },
-        { to: "/about", label: t("nav.about") },
-      ]
-
-  let headerAction = { to: "/home#choose-role", label: t("enter.title") };
-  if (staffArea) {
-    if (pathname.startsWith("/admin")) {
-      headerAction = { to: "/admin", label: t("nav.dashboard") };
-    } else if (pathname.startsWith("/volunteer")) {
-      headerAction = { to: "/volunteer", label: t("nav.dashboard") };
-    } else if (pathname.startsWith("/connect/admin")) {
-      headerAction = { to: "/connect/admin", label: t("nav.dashboard") };
-    } else if (pathname.startsWith("/connect/desk")) {
-      headerAction = { to: "/connect/desk", label: t("nav.dashboard") };
-    } else if (pathname.startsWith("/connect/apply")) {
-      headerAction = { to: "/connect", label: t("connect.title") };
-    } else if (pathname.startsWith("/staff")) {
-      headerAction = { to: "/admin", label: t("nav.dashboard") };
-    }
-  } else if (roleKind === "user") {
-    headerAction = { to: "/me", label: t("nav.dashboard") };
-  } else if (roleKind === "volunteer") {
-    headerAction = { to: "/volunteer", label: t("nav.dashboard") };
-  } else if (roleKind === "admin") {
-    headerAction = { to: "/admin", label: t("nav.dashboard") };
-  }
-
   return (
     <header className="site-header">
       <div className="site-bar">
@@ -184,77 +146,82 @@ export default function SiteHeader({ t, lang, setLang, onExit, onWipe }) {
           </Link>
 
           <nav className="site-nav" aria-label={t("nav.main")}>
-            {adminArea ? (
-              navItems.map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.end} className="nav-link">
-                  {item.label}
-                </NavLink>
-              ))
-            ) : staffArea ? (
-              navItems.map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.end} className="nav-link">
-                  {item.label}
-                </NavLink>
-              ))
-            ) : (
-              <>
-                <NavLink to="/home" end className="nav-link">{t("action.home")}</NavLink>
-                <button
-                  type="button"
-                  className={`nav-link get-help-trigger ${pathname === "/help" || pathname === "/channels" || HELP_ITEMS.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`)) ? "get-help-active" : ""}`}
-                  aria-haspopup="dialog"
-                  aria-expanded={helpOpen}
-                  aria-label={t("nav.help")}
-                  onClick={() => setHelpOpen((open) => !open)}
-                  data-help-menu
-                >
-                  <span>{t("nav.help")}</span>
-                  <ArrowRightIcon size={13} className="get-help-chevron" />
-                </button>
-                {helpOpen && (
-                  <div
-                    ref={helpPanel}
-                    className="header-pop get-help-pop"
-                    role="dialog"
-                    aria-label={t("nav.help")}
-                    tabIndex={-1}
-                    data-help-menu
-                  >
-                    <Link to="/help" className="get-help-urgent">
-                      <span className="get-help-urgent-icon"><Phone size={19} /></span>
-                      <span className="get-help-urgent-copy">
-                        <strong>{t("flow.help_now")}</strong>
-                        <span>{t("emergency.body")}</span>
+            <NavLink to="/home" end className="nav-link">{t("action.home")}</NavLink>
+            <button
+              type="button"
+              className={`nav-link get-help-trigger ${pathname === "/help" || pathname === "/channels" || HELP_ITEMS.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`)) ? "get-help-active" : ""}`}
+              aria-haspopup="dialog"
+              aria-expanded={helpOpen}
+              aria-label={t("nav.help")}
+              onClick={() => setHelpOpen((open) => !open)}
+              data-help-menu
+            >
+              <span>{t("nav.help")}</span>
+              <ArrowRightIcon size={13} className="get-help-chevron" />
+            </button>
+            {helpOpen && (
+              <div
+                ref={helpPanel}
+                className="header-pop get-help-pop"
+                role="dialog"
+                aria-label={t("nav.help")}
+                tabIndex={-1}
+                data-help-menu
+              >
+                <Link to="/help" className="get-help-urgent">
+                  <span className="get-help-urgent-icon"><Phone size={19} /></span>
+                  <span className="get-help-urgent-copy">
+                    <strong>{t("flow.help_now")}</strong>
+                    <span>{t("emergency.body")}</span>
+                  </span>
+                  <ArrowRightIcon size={16} />
+                </Link>
+                <div className="get-help-grid">
+                  {HELP_ITEMS.map(({ to, title, description, Icon }) => (
+                    <NavLink key={to} to={to} className="get-help-item">
+                      <span className="get-help-item-icon"><Icon size={18} /></span>
+                      <span className="get-help-item-copy">
+                        <strong>{t(title)}</strong>
+                        <span>{t(description)}</span>
                       </span>
-                      <ArrowRightIcon size={16} />
-                    </Link>
-                    <div className="get-help-grid">
-                      {HELP_ITEMS.map(({ to, title, description, Icon }) => (
-                        <NavLink key={to} to={to} className="get-help-item">
-                          <span className="get-help-item-icon"><Icon size={18} /></span>
-                          <span className="get-help-item-copy">
-                            <strong>{t(title)}</strong>
-                            <span>{t(description)}</span>
-                          </span>
-                        </NavLink>
-                      ))}
-                    </div>
-                    <div className="get-help-channels">
-                      <Link to="/channels">
-                        {t("channels.title")}
-                        <ArrowRightIcon size={14} />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-                <NavLink to="/connect" className="nav-link">{t("connect.title")}</NavLink>
-                <NavLink to="/about" className="nav-link">{t("nav.about")}</NavLink>
-              </>
+                    </NavLink>
+                  ))}
+                </div>
+                <div className="get-help-channels">
+                  <Link to="/channels">
+                    {t("channels.title")}
+                    <ArrowRightIcon size={14} />
+                  </Link>
+                </div>
+              </div>
             )}
+            <NavLink to="/find" className="nav-link">{t("ux.page.find_title")}</NavLink>
+            <NavLink to="/connect" className="nav-link">{t("connect.title")}</NavLink>
+            <NavLink to="/about" className="nav-link">{t("nav.about")}</NavLink>
           </nav>
         </div>
 
         <div className="header-actions">
+          <Link
+            to="/ussd"
+            className="icon-btn hidden sm:inline-flex"
+            aria-label="Open USSD *333#"
+            title="USSD *333#"
+          >
+            <Phone size={17} />
+          </Link>
+
+          <a
+            href="https://t.me/tirzahher_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="icon-btn hidden sm:inline-flex"
+            aria-label="Telegram @tirzahher_bot"
+            title="Telegram @tirzahher_bot"
+          >
+            <TelegramIcon size={17} />
+          </a>
+
           <LanguageControl t={t} lang={lang} setLang={setLang} />
 
           <div className="overlay-anchor hidden sm:block">
@@ -331,51 +298,51 @@ export default function SiteHeader({ t, lang, setLang, onExit, onWipe }) {
 
       {menuOpen && (
         <div className="mobile-drawer">
-          {staffArea ? (
-            <nav className="mobile-drawer-links" aria-label={t("nav.main")}>
-              {navItems.map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.end}>{item.label}</NavLink>
-              ))}
-            </nav>
-          ) : (
-            <>
-              <nav className="mobile-drawer-links" aria-label={t("nav.main")}>
-                <NavLink to="/home" end>{t("action.home")}</NavLink>
-                <button
-                  type="button"
-                  className="mobile-get-help-trigger"
-                  aria-expanded={mobileHelpOpen}
-                  aria-controls="mobile-get-help-menu"
-                  onClick={() => setMobileHelpOpen((open) => !open)}
-                >
-                  <span>{t("nav.help")}</span>
-                  <ArrowRightIcon size={15} className={mobileHelpOpen ? "rotate-90" : ""} />
-                </button>
-                <NavLink to="/connect">{t("connect.title")}</NavLink>
-                <NavLink to="/about">{t("nav.about")}</NavLink>
+          <nav className="mobile-drawer-links" aria-label={t("nav.main")}>
+            <NavLink to="/home" end>{t("action.home")}</NavLink>
+            <button
+              type="button"
+              className="mobile-get-help-trigger"
+              aria-expanded={mobileHelpOpen}
+              aria-controls="mobile-get-help-menu"
+              onClick={() => setMobileHelpOpen((open) => !open)}
+            >
+              <span>{t("nav.help")}</span>
+              <ArrowRightIcon size={15} className={mobileHelpOpen ? "rotate-90" : ""} />
+            </button>
+            <NavLink to="/find">{t("ux.page.find_title")}</NavLink>
+            <NavLink to="/connect">{t("connect.title")}</NavLink>
+            <NavLink to="/about">{t("nav.about")}</NavLink>
+            <a
+              href="https://t.me/tirzahher_bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 py-2 text-ink no-underline"
+            >
+              <TelegramIcon size={16} />
+              <span>@tirzahher_bot</span>
+            </a>
+          </nav>
+          {mobileHelpOpen && (
+            <section id="mobile-get-help-menu" className="mobile-get-help-menu" aria-label={t("nav.help")}>
+              <Link to="/help" className="get-help-urgent">
+                <span className="get-help-urgent-icon"><Phone size={18} /></span>
+                <span className="get-help-urgent-copy">
+                  <strong>{t("flow.help_now")}</strong>
+                  <span>{t("emergency.body")}</span>
+                </span>
+                <ArrowRightIcon size={15} />
+              </Link>
+              <nav className="mobile-get-help-items" aria-label={t("nav.help")}>
+                {HELP_ITEMS.map(({ to, title, description, Icon }) => (
+                  <NavLink key={to} to={to}>
+                    <Icon size={17} />
+                    <span><strong>{t(title)}</strong><small>{t(description)}</small></span>
+                  </NavLink>
+                ))}
               </nav>
-              {mobileHelpOpen && (
-                <section id="mobile-get-help-menu" className="mobile-get-help-menu" aria-label={t("nav.help")}>
-                  <Link to="/help" className="get-help-urgent">
-                    <span className="get-help-urgent-icon"><Phone size={18} /></span>
-                    <span className="get-help-urgent-copy">
-                      <strong>{t("flow.help_now")}</strong>
-                      <span>{t("emergency.body")}</span>
-                    </span>
-                    <ArrowRightIcon size={15} />
-                  </Link>
-                  <nav className="mobile-get-help-items" aria-label={t("nav.help")}>
-                    {HELP_ITEMS.map(({ to, title, description, Icon }) => (
-                      <NavLink key={to} to={to}>
-                        <Icon size={17} />
-                        <span><strong>{t(title)}</strong><small>{t(description)}</small></span>
-                      </NavLink>
-                    ))}
-                  </nav>
-                  <Link to="/channels" className="mobile-channels-link">{t("channels.title")}</Link>
-                </section>
-              )}
-            </>
+              <Link to="/channels" className="mobile-channels-link">{t("channels.title")}</Link>
+            </section>
           )}
 
           <div className="mt-4 border-t border-line/20 pt-4">

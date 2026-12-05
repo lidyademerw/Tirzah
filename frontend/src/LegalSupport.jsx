@@ -124,9 +124,8 @@ export default function LegalSupport() {
               <Pin size={16} />
               <span>{t("speed.legal_near")}</span>
             </Link>
-            <Link to="/referral" className="btn btn-ghost">
-              <FileTextIcon size={16} />
-              <span>{t("flow.referral")}</span>
+            <Link to="/connect" className="btn btn-ghost">
+              <span>{t("connect.title")}</span>
             </Link>
           </section>
         </div>

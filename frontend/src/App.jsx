@@ -18,24 +18,18 @@ const LOCAL_STRINGS = {
 
 const AboutPage = lazy(() => import("./AboutPage"));
 const AccessChannelsPage = lazy(() => import("./AccessChannelsPage"));
-const ConnectDesk = lazy(() => import("./ConnectDesk"));
 const ConnectChatPage = lazy(() => import("./ConnectChatPage"));
 const ConnectVolunteerPage = lazy(() => import("./ConnectVolunteerPage"));
 const ConnectAdminPage = lazy(() => import("./ConnectAdminPage"));
-const EnterPage = lazy(() => import("./EnterPage"));
-const RoleHome = lazy(() => import("./RoleHome"));
 const ConnectPage = lazy(() => import("./ConnectPage"));
 const DesignPage = lazy(() => import("./DesignPage"));
-const EvidenceGuide = lazy(() => import("./EvidenceGuide"));
 const FindHelp = lazy(() => import("./FindHelp"));
 const Flow = lazy(() => import("./Flow"));
 const HelpNow = lazy(() => import("./HelpNow"));
 const HelpingSomeone = lazy(() => import("./HelpingSomeone"));
 const LegalSupport = lazy(() => import("./LegalSupport"));
 const OnlineAbuse = lazy(() => import("./OnlineAbuse"));
-const ReferralPage = lazy(() => import("./ReferralPage"));
 const Simulators = lazy(() => import("./Simulators"));
-const StaffPage = lazy(() => import("./StaffPage"));
 const TalkToTirzah = lazy(() => import("./TalkToTirzah"));
 const TrustedSupport = lazy(() => import("./TrustedSupport"));
 
@@ -212,30 +206,18 @@ export default function App() {
             <Route path="/helping-someone" element={<HelpingSomeone />} />
             <Route path="/find" element={<FindHelp />} />
             <Route path="/legal" element={<LegalSupport />} />
-            <Route path="/evidence" element={<EvidenceGuide />} />
             <Route path="/trusted-support" element={<TrustedSupport />} />
-            <Route path="/referral" element={<ReferralPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy" element={<AboutPage />} />
             <Route path="/channels" element={<AccessChannelsPage />} />
-            <Route path="/enter" element={<EnterPage />} />
-            <Route path="/me" element={<RoleHome mode="user" />} />
-            <Route path="/volunteer" element={<RoleHome mode="volunteer" />} />
-            <Route path="/volunteer/apply" element={<RoleHome mode="apply" />} />
-            <Route path="/volunteer/sign-in" element={<RoleHome mode="volunteer-sign-in" />} />
-            <Route path="/admin" element={<RoleHome mode="admin" />} />
             <Route path="/connect" element={<ConnectPage />} />
             <Route path="/connect/chat/:id" element={<ConnectChatPage />} />
             <Route path="/connect/volunteer" element={<ConnectVolunteerPage />} />
             <Route path="/connect/admin" element={<ConnectAdminPage />} />
             <Route path="/connect/apply" element={<ConnectVolunteerPage />} />
-            <Route path="/connect/desk" element={<ConnectDesk mode="desk" />} />
-            <Route path="/connect/admin-legacy" element={<ConnectDesk mode="admin" />} />
-            <Route path="/staff" element={<StaffPage />} />
             <Route path="/design" element={<DesignPage />} />
           <Route path="/flow" element={<Flow />} />
           <Route path="/ussd" element={<Simulators mode="ussd" />} />
-          <Route path="/sms" element={<Simulators mode="sms" />} />
         </Route>
       </Routes>
     </TirzahContext.Provider>

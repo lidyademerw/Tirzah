@@ -102,7 +102,10 @@ def _plan_text(lang: str, strings: dict) -> str:
 
 
 def _phone(row: dict) -> str:
-    digits = re.sub(r"\D", "", str(row.get("contact") or ""))
+    first_contact = str(row.get("contact") or "").split("|")[0].strip()
+    digits = re.sub(r"\D", "", first_contact)
+    if len(digits) >= 12 and digits.startswith("251"):
+        return f"+{digits}"
     if len(digits) >= 6:
         return digits
     return "991"
@@ -113,18 +116,25 @@ def _result_text(db, lang: str, strings: dict, state: dict, sub_city: str) -> st
     need = "medical" if state["need"] == "care" else None
     category = None
     if state["need"] == "talk":
-        category = "legal_aid" if state["mode"] == "legal" else "counseling"
-    if state["need"] == "online":
+        category = "legal_aid" if state.get("mode") == "legal" else "shelter"
+    elif state["need"] == "online":
         category = "legal_aid"
     from app.models import ServiceProvider
 
+    all_rows = db.query(ServiceProvider).all()
     found = search_services(
-        db.query(ServiceProvider).all(),
+        all_rows,
         load_areas(),
         sub_city=sub_city,
         category=category,
         need=need,
     )
+    if not found.get("services"):
+        # Fall back to any verified provider in the requested sub-city, then city-wide.
+        found = search_services(all_rows, load_areas(), sub_city=sub_city)
+    if not found.get("services") and category:
+        found = search_services(all_rows, load_areas(), category=category)
+
     phone = "991"
     name = strings["search.call_first"]
     note = ""
@@ -137,9 +147,12 @@ def _result_text(db, lang: str, strings: dict, state: dict, sub_city: str) -> st
     lines = [title, name, phone]
     if note:
         lines.append(note)
+    if state.get("need") == "talk":
+        switch_label = strings.get("speed.legal_near_short", "Legal") if state.get("mode") != "legal" else strings.get("speed.talk_short", "Talk")
+        lines.append(f"2 {switch_label}")
+    lines.append(f"7 {strings.get('short.prev', 'Back')}")
     lines.append(f"9 {strings['action.home']}")
     lines.append(f"0 {strings['short.wipe']}")
-    lines.append(strings["ussd.footer"])
     return _fit(lines)
 
 
@@ -201,6 +214,9 @@ def apply_speed(key: str, digit: str) -> str:
         return "invalid"
     if phase == "plan" and digit == "1":
         state.update(phase="where", page=0, mode="legal")
+        return "ok"
+    if phase == "result" and digit == "7":
+        state["phase"] = "where"
         return "ok"
     if phase == "result" and digit == "2" and state.get("need") == "talk":
         state["mode"] = "legal" if state.get("mode") != "legal" else "counsel"

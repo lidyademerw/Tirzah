@@ -1,7 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { emergencyContact, quickExit, wipe } from "./api";
-import { fill } from "./location/labels";
+import { quickExit, wipe } from "./api";
 import { clearPlace } from "./location/placeMemory";
 import { useTirzah } from "./App";
 import { forgetTheme } from "./theme/ThemeProvider";
@@ -14,8 +13,9 @@ const ASSISTANT_ROUTES = new Set([
   "/online-abuse",
   "/helping-someone",
   "/legal",
-  "/evidence",
   "/trusted-support",
+  "/find",
+  "/connect",
   "/about",
   "/privacy",
 ]);
@@ -24,14 +24,7 @@ export default function Shell({ children }) {
   const { t, view, lang, strings, fresh, changeLanguage } = useTirzah();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [danger, setDanger] = useState(null);
   const assistantVisible = ASSISTANT_ROUTES.has(pathname);
-
-  useEffect(() => {
-    emergencyContact()
-      .then((row) => setDanger(row?.number ? row : null))
-      .catch(() => setDanger(null));
-  }, []);
 
   useEffect(() => {
     let last = 0;
@@ -94,14 +87,6 @@ export default function Shell({ children }) {
         onWipe={onWipe}
       />
 
-      {danger && (
-        <p className="danger-strip">
-          <a href={`tel:${danger.number}`} className="font-medium no-underline hover:underline">
-            {fill(t("speed.danger"), { label: danger.label, number: danger.number })}
-          </a>
-        </p>
-      )}
-
       <main id="content" className={`mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12 ${assistantVisible ? "has-assistant-fab" : ""}`}>
         {children || <Outlet />}
       </main>
@@ -136,12 +121,12 @@ export default function Shell({ children }) {
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-ink">{t("ux.footer.support")}</p>
             <ul className="space-y-1.5">
+              <li><Link to="/connect" className="no-underline hover:underline">{t("connect.title")}</Link></li>
               <li><Link to="/assistant" className="no-underline hover:underline">{t("ux.chat.title")}</Link></li>
               <li><Link to="/find" className="no-underline hover:underline">{t("ux.page.find_title")}</Link></li>
               <li><Link to="/legal" className="no-underline hover:underline">{t("flow.legal")}</Link></li>
-              <li><Link to="/evidence" className="no-underline hover:underline">{t("ux.page.evidence_title")}</Link></li>
+              <li><Link to="/online-abuse" className="no-underline hover:underline">{t("ux.online.title")}</Link></li>
               <li><Link to="/trusted-support" className="no-underline hover:underline">{t("ux.page.trusted_title")}</Link></li>
-              <li><Link to="/referral" className="no-underline hover:underline">{t("flow.referral")}</Link></li>
             </ul>
           </div>
 
@@ -152,7 +137,16 @@ export default function Shell({ children }) {
               <li><Link to="/privacy" className="no-underline hover:underline">{t("privacy.title")}</Link></li>
               <li><Link to="/connect" className="no-underline hover:underline">{t("connect.title")}</Link></li>
               <li><Link to="/channels" className="no-underline hover:underline">{t("channels.title")}</Link></li>
-              <li><Link to="/home#choose-role" className="no-underline hover:underline">{t("enter.title")}</Link></li>
+              <li>
+                <a
+                  href="https://t.me/tirzahher_bot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="no-underline hover:underline"
+                >
+                  Telegram @tirzahher_bot
+                </a>
+              </li>
               <li>
                 <button type="button" className="text-btn min-h-0 text-sm text-muted" onClick={onWipe}>
                   {t("action.clear")}

@@ -200,3 +200,12 @@ export function CloseIcon({ size = 20, className = "" }) {
     </Icon>
   );
 }
+
+export function TelegramIcon({ size = 20, className = "" }) {
+  return (
+    <Icon size={size} className={className}>
+      <path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.4.1 1.7l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.7-2.7 4.7 3.5c.6.5 1.5.1 1.7-.7L22.9 5.7c.2-.8-.6-1.5-1.4-1.2Z" />
+      <path d="M8.5 14.5 19 7" />
+    </Icon>
+  );
+}

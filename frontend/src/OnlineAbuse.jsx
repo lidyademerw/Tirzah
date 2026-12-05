@@ -219,8 +219,8 @@ export default function OnlineAbuse() {
               <Link to="/legal" className="btn btn-ghost">
                 {t("flow.legal")}
               </Link>
-              <Link to="/referral" className="btn btn-ghost">
-                {t("flow.referral")}
+              <Link to="/connect" className="btn btn-ghost">
+                {t("connect.title")}
               </Link>
             </div>
           </section>

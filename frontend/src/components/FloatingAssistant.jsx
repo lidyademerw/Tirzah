@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CloseIcon, MessageCircle, Phone, ArrowRightIcon } from "./Icons";
+import { CloseIcon, MessageCircle, Phone, ArrowRightIcon, TelegramIcon } from "./Icons";
 import ChatComposer from "./chat/ChatComposer";
 import ChatMessageList from "./chat/ChatMessageList";
 import { errorKeyForCode, sendChatMessage } from "../services/chatApi";
@@ -145,19 +145,45 @@ export default function FloatingAssistant({ t, lang, strings }) {
   }
 
   return (
-    <div className="assistant-widget-root">
-      <button
-        ref={triggerRef}
-        type="button"
-        className="assistant-widget-trigger"
-        aria-label={t(open ? "settings.close" : "ux.chat.nav")}
-        aria-controls="tirzah-assistant-panel"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? <CloseIcon size={19} /> : <MessageCircle size={19} />}
-        <span>{t(open ? "settings.close" : "ux.chat.nav")}</span>
-      </button>
+    <>
+      <nav className="assistant-widget-left-dock" aria-label={t("channels.title")}>
+        <Link
+          to="/ussd"
+          className="assistant-widget-channel assistant-widget-ussd"
+          aria-label="Open USSD *333#"
+          title="USSD *333#"
+        >
+          <Phone size={17} />
+          <span>*333#</span>
+        </Link>
+
+        <a
+          href="https://t.me/tirzahher_bot"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="assistant-widget-channel assistant-widget-telegram"
+          aria-label="Open @tirzahher_bot on Telegram"
+          title="Telegram Bot @tirzahher_bot"
+        >
+          <TelegramIcon size={17} />
+          <span className="assistant-widget-telegram-full">@tirzahher_bot</span>
+          <span className="assistant-widget-telegram-short">TG</span>
+        </a>
+      </nav>
+
+      <div className="assistant-widget-root">
+        <button
+          ref={triggerRef}
+          type="button"
+          className="assistant-widget-trigger"
+          aria-label={t(open ? "settings.close" : "ux.chat.nav")}
+          aria-controls="tirzah-assistant-panel"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <CloseIcon size={19} /> : <MessageCircle size={19} />}
+          <span>{t(open ? "settings.close" : "ux.chat.nav")}</span>
+        </button>
 
       {open && (
         <section
@@ -248,6 +274,7 @@ export default function FloatingAssistant({ t, lang, strings }) {
           </Link>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,32 +1,11 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import heroLilyImg from "./assets/hero-lily.jpg";
 import { useTirzah } from "./App";
-import { roleDemoEnter } from "./api";
-import { ArrowRightIcon, HeartIcon, LockIcon, People, Phone, Scales, ShieldIcon } from "./components/Icons";
+import { ArrowRightIcon, HeartIcon, LockIcon, People, Phone, Scales, ShieldIcon, TelegramIcon } from "./components/Icons";
 import { TibebBorder, TibebDivider, TibebFrame } from "./components/Tibeb";
-import { saveRole } from "./roleSession";
 
 export default function Home() {
   const { t } = useTirzah();
-  const navigate = useNavigate();
-  const [roleNotice, setRoleNotice] = useState("");
-  const [enteringRole, setEnteringRole] = useState(false);
-
-  async function enterAs(kind) {
-    if (enteringRole) return;
-    setRoleNotice("");
-    setEnteringRole(true);
-    try {
-      const body = await roleDemoEnter(kind);
-      saveRole(body.token, body.role);
-      navigate(body.role === "admin" ? "/admin" : "/me");
-    } catch {
-      setRoleNotice(t("enter.closed"));
-    } finally {
-      setEnteringRole(false);
-    }
-  }
 
   const journeys = [
     {
@@ -65,10 +44,10 @@ export default function Home() {
   ];
 
   const quickTools = [
+    { to: "/connect", label: t("connect.title"), note: t("connect.subtitle") },
     { to: "/find", label: t("ux.page.find_title"), note: t("pathway.find") },
     { to: "/legal", label: t("flow.legal"), note: t("pathway.legal") },
-    { to: "/evidence", label: t("ux.page.evidence_title"), note: t("pathway.evidence") },
-    { to: "/referral", label: t("flow.referral"), note: t("ux.referral.intro_body") },
+    { to: "/online-abuse", label: t("ux.online.title"), note: t("ux.online.subtitle") },
   ];
 
   const pillars = [
@@ -98,28 +77,6 @@ export default function Home() {
     { num: "03", text: t("ux.how.step3") },
   ];
 
-  const roleChoices = [
-    {
-      key: "user",
-      icon: HeartIcon,
-      label: t("enter.user"),
-      description: t("enter.user_description"),
-    },
-    {
-      key: "volunteer",
-      icon: People,
-      label: t("enter.volunteer"),
-      description: t("enter.volunteer_description"),
-      to: "/volunteer",
-    },
-    {
-      key: "admin",
-      icon: ShieldIcon,
-      label: t("enter.admin"),
-      description: t("enter.admin_description"),
-    },
-  ];
-
   return (
     <div className="space-y-12 sm:space-y-14">
       {/* Balanced Two-Column Welcome & Direct Tools */}
@@ -139,9 +96,18 @@ export default function Home() {
                 <span>{t("flow.help_now")}</span>
                 <ArrowRightIcon size={16} />
               </Link>
-              <Link to="/assistant" className="btn btn-ghost">
-                <span>{t("ux.chat.title")}</span>
+              <Link to="/connect" className="btn btn-ghost">
+                <span>{t("connect.title")}</span>
               </Link>
+              <a
+                href="https://t.me/tirzahher_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost inline-flex items-center gap-2"
+              >
+                <TelegramIcon size={16} />
+                <span>@tirzahher_bot</span>
+              </a>
             </div>
           </div>
 
@@ -180,48 +146,6 @@ export default function Home() {
             </nav>
           </div>
         </aside>
-      </section>
-
-      <section id="choose-role" className="space-y-4 scroll-mt-24" aria-labelledby="home-choose-role">
-        <div className="space-y-1">
-          <p className="meta">{t("ux.footer.more")}</p>
-          <h2 id="home-choose-role" className="section-title">{t("enter.title")}</h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted">{t("enter.choose_role_body")}</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {roleChoices.map((choice) => {
-            const Icon = choice.icon;
-            const className = "card-interactive group flex min-h-full w-full flex-col items-start p-5 text-left text-ink no-underline";
-            const content = (
-              <>
-                <span className="flex w-full items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-surface text-ink" aria-hidden="true">
-                    <Icon size={19} />
-                  </span>
-                  <ArrowRightIcon size={16} className="text-muted transition-transform group-hover:translate-x-0.5" />
-                </span>
-                <span className="mt-4 block font-display text-xl">{choice.label}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-muted">{choice.description}</span>
-              </>
-            );
-            return choice.to ? (
-              <Link key={choice.key} to={choice.to} className={className}>
-                {content}
-              </Link>
-            ) : (
-              <button
-                key={choice.key}
-                type="button"
-                className={className}
-                onClick={() => enterAs(choice.key)}
-                disabled={enteringRole}
-              >
-                {content}
-              </button>
-            );
-          })}
-        </div>
-        {roleNotice ? <p className="text-sm text-muted" role="alert">{roleNotice}</p> : null}
       </section>
 
       {/* Balanced 2x2 Support Pathways */}

@@ -245,12 +245,12 @@ export default function HelpNow() {
 
           <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line/20 bg-surface/60 p-5">
             <div className="space-y-1">
-              <p className="font-semibold text-ink">{t("ux.help.referral_prompt")}</p>
-              <p className="text-sm text-muted">{t("ux.help.referral_desc")}</p>
+              <p className="font-semibold text-ink">{t("connect.title")}</p>
+              <p className="text-sm text-muted">{t("connect.subtitle")}</p>
             </div>
-            <Link to="/referral" className="btn btn-ghost">
-              <FileTextIcon size={16} />
-              <span>{t("ux.help.referral_cta")}</span>
+            <Link to="/connect" className="btn btn-ghost">
+              <span>{t("connect.title")}</span>
+              <ArrowRightIcon size={16} />
             </Link>
           </section>
         </div>
@@ -294,10 +294,10 @@ export default function HelpNow() {
           </section>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Link to="/referral" className="card-interactive flex flex-col justify-between p-5 no-underline">
+            <Link to="/connect" className="card-interactive flex flex-col justify-between p-5 no-underline">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-ink">{t("ux.help.referral_cta")}</h3>
-                <p className="text-sm text-muted">{t("ux.help.referral_desc")}</p>
+                <h3 className="font-semibold text-ink">{t("connect.title")}</h3>
+                <p className="text-sm text-muted">{t("connect.subtitle")}</p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">
                 <span>{t("action.continue")}</span>
@@ -316,10 +316,10 @@ export default function HelpNow() {
               </span>
             </Link>
 
-            <Link to="/evidence" className="card-interactive flex flex-col justify-between p-5 no-underline">
+            <Link to="/assistant" className="card-interactive flex flex-col justify-between p-5 no-underline">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-ink">{t("ux.page.evidence_title")}</h3>
-                <p className="text-sm text-muted">{t("ux.help.evidence_desc")}</p>
+                <h3 className="font-semibold text-ink">{t("ux.chat.title")}</h3>
+                <p className="text-sm text-muted">{t("ux.chat.subtitle")}</p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">
                 <span>{t("action.continue")}</span>
@@ -347,12 +347,11 @@ export default function HelpNow() {
         <h2 className="text-sm font-semibold text-ink">{t("ux.footer.support")}</h2>
         <ul>
           {[
+            ["/connect", "connect.title"],
             ["/assistant", "ux.chat.title"],
             ["/find", "ux.page.find_title"],
             ["/legal", "flow.legal"],
-            ["/evidence", "ux.page.evidence_title"],
             ["/trusted-support", "ux.page.trusted_title"],
-            ["/referral", "flow.referral"],
             ["/online-abuse", "ux.nav.online"],
             ["/helping-someone", "ux.nav.helping"],
           ].map(([to, key]) => (
