@@ -57,9 +57,14 @@ export default function Shell({ children }) {
       // A failed request still drops the id held in this tab.
     }
     sessionStorage.removeItem("tirzah_session");
+    sessionStorage.removeItem("tirzah_seeker_token");
     sessionStorage.removeItem("tirzah_connect_desk");
     sessionStorage.removeItem("tirzah_connect_admin");
     sessionStorage.removeItem("tirzah_volunteer_token");
+    sessionStorage.removeItem("tirzah_vol_access");
+    sessionStorage.removeItem("tirzah_vol_refresh");
+    sessionStorage.removeItem("tirzah_adm_access");
+    sessionStorage.removeItem("tirzah_adm_refresh");
     sessionStorage.removeItem("tirzah_role");
     sessionStorage.removeItem("tirzah_role_kind");
     clearPlace();

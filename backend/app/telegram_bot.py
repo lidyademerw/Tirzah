@@ -125,6 +125,7 @@ def build_application(token: str) -> Application:
     application.add_handler(CommandHandler("start", on_start))
     application.add_handler(CommandHandler("menu", on_start))
     application.add_handler(CommandHandler("connect", on_connect))
+    application.add_handler(CommandHandler("delete", on_delete))
     application.add_handler(CommandHandler("exit", on_exit))
     application.add_handler(CommandHandler("lang", on_lang))
     application.add_handler(CallbackQueryHandler(on_callback))
@@ -213,6 +214,36 @@ async def on_connect(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         db.close()
 
 
+async def on_delete(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Erase Telegram seeker sessions, Connect conversations, encrypted messages, and resume codes."""
+    db = _db_session()
+    try:
+        from services.connect_auth import wipe_telegram_seeker_data
+
+        tg_user_id = update.effective_user.id if update.effective_user else update.effective_chat.id
+        deleted_convs = wipe_telegram_seeker_data(db, tg_user_id)
+        chat_id = update.effective_chat.id
+        sid = _CHATS.pop(chat_id, None)
+        if sid:
+            wipe(db, sid)
+        clear_find(chat_id=chat_id)
+        clear_speed(chat_id)
+        await update.effective_message.reply_text(
+            f"Deleted your Connect data ({deleted_convs} conversation(s) removed). "
+            "Note: TIRZAH cannot erase messages already stored in Telegram chat history."
+        )
+    finally:
+        db.close()
+
+
+def telegram_seeker_session(db, tg_user_id: int | str) -> tuple[str, str]:
+    """Create or resume a hashed-ID SeekerSession without storing Telegram username or phone."""
+    from services.connect_auth import issue_seeker_session
+
+    sess, _raw = issue_seeker_session(db, telegram_user_id=tg_user_id, nickname="Telegram Seeker")
+    return sess.id, sess.owner_key
+
+
 def connect_menu_reply(db, lang: str, *, need: str = "", for_minor: bool = False) -> tuple[str, InlineKeyboardMarkup]:
     """Build /connect match listing without putting any contact details in buttons or URLs."""
     from services import connect_v2
@@ -244,6 +275,7 @@ def connect_callback_reply(
     session_id: str,
     data: str,
     web_base_url: str = "",
+    telegram_user_id: int | str | None = None,
 ) -> tuple[str, InlineKeyboardMarkup | None]:
     """Handle Telegram connect:* consent, web chat handoff, and safe Telegram contact delivery."""
     from services import connect_v2
@@ -274,15 +306,20 @@ def connect_callback_reply(
 
     if action == "consent" and vol_id:
         try:
+            eff_sid = session_id
+            eff_owner = session_id
+            if telegram_user_id is not None:
+                eff_sid, eff_owner = telegram_seeker_session(db, telegram_user_id)
             conv = connect_v2.create_conversation(
                 db,
-                seeker_session_id=session_id,
+                seeker_session_id=eff_sid,
+                owner_key=eff_owner,
                 volunteer_id=vol_id,
                 seeker_alias="Telegram Seeker",
             )
             req = connect_v2.create_contact_request(
                 db,
-                seeker_session_id=session_id,
+                seeker_session_id=eff_sid,
                 volunteer_id=vol_id,
                 preferred_channel="telegram",
                 consent_confirmed=True,
@@ -293,10 +330,11 @@ def connect_callback_reply(
         chat_url = f"{base}/connect/chat/{conv['id']}"
         lines = [
             f"Web chat ready (no phone/contact in URL): {chat_url}",
+            "Send /delete anytime to erase your TIRZAH Connect conversations and session.",
             connect_v2.SAFE_DEVICE_NOTE,
         ]
         if req["status"] == "revealed":
-            revealed = connect_v2.reveal_contact_details(db, request_id=req["id"], seeker_session_id=session_id)
+            revealed = connect_v2.reveal_contact_details(db, request_id=req["id"], seeker_session_id=eff_sid)
             tg_items = [c["value"] for c in revealed["contacts"] if c["channel"] == "telegram"]
             if tg_items:
                 lines.append(f"Shareable Telegram contact: {tg_items[0]}")
@@ -315,7 +353,10 @@ async def on_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         db = _db_session()
         try:
             row = remember(db, update.effective_chat.id)
-            msg, markup = connect_callback_reply(db, session_id=row.id, data=data)
+            tg_uid = update.effective_user.id if update.effective_user else update.effective_chat.id
+            msg, markup = connect_callback_reply(
+                db, session_id=row.id, data=data, telegram_user_id=tg_uid
+            )
             await query.edit_message_text(msg, reply_markup=markup)
         finally:
             db.close()

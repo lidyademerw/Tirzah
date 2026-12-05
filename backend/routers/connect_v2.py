@@ -1,23 +1,30 @@
-"""FastAPI router and WebSocket hub for TIRZAH Connect v2."""
+"""FastAPI router and authenticated WebSocket hub for TIRZAH Connect v2."""
 
 from __future__ import annotations
 
-import hmac
 import json
+import os
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, Header, Query, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Cookie, Depends, Header, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 import app.db as app_db
-from app.config import settings
 from app.db import get_db
-from services import connect_v2, roles
+from app.models import Volunteer
+from routers.connect_auth import (
+    SeekerActor,
+    check_csrf_for_cookies,
+    require_admin,
+    require_seeker_session,
+    require_volunteer,
+    resolve_seeker_actor,
+)
+from services import connect_auth, connect_v2
 
 router = APIRouter(tags=["connect-v2"])
-
 
 # Active WebSocket connections per conversation_id -> list of (websocket, actor_role)
 _WS_ROOMS: dict[str, list[tuple[WebSocket, str]]] = {}
@@ -38,10 +45,12 @@ class RespondIn(BaseModel):
 
 class ConversationCreateIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    session_id: str = Field(min_length=8, max_length=40)
+    session_id: str | None = Field(default=None, max_length=40)
     volunteer_id: int
     seeker_alias: str = Field(default="", max_length=60)
     for_minor: bool = False
+    pow_challenge: str | None = Field(default=None, max_length=512)
+    pow_solution: str | None = Field(default=None, max_length=64)
 
 
 class MessageIn(BaseModel):
@@ -70,6 +79,8 @@ class VolunteerRegisterIn(BaseModel):
     safeguarding_trained: bool = False
     conduct_agreed: bool
     confidentiality_agreed: bool
+    email_or_phone: str = Field(default="", max_length=160)
+    password: str = Field(default="", max_length=128)
 
 
 class VolunteerPatchIn(BaseModel):
@@ -102,23 +113,32 @@ def _err(exc: Exception):
     return JSONResponse({"error": "bad_request"}, status_code=400)
 
 
-def _require_admin(
+def _client_ip(request: Request) -> str:
+    return (request.client.host if request.client else "") or "local"
+
+
+def _resolve_chat_actor(
     db: Session,
-    x_role_token: str | None,
-    x_connect_token: str | None,
-) -> str | None:
-    """Return reviewer id or None if unauthorized."""
-    if x_connect_token and settings.connect_admin:
-        if hmac.compare_digest(x_connect_token.strip(), settings.connect_admin):
-            return "connect_admin"
-    if x_role_token:
-        try:
-            account = roles.current_account(db, x_role_token)
-            if account.role == "admin":
-                return f"admin_{account.id}"
-        except (PermissionError, ValueError):
-            return None
-    return None
+    *,
+    tirzah_seeker: str | None,
+    x_seeker_token: str | None,
+    x_session_id: str | None,
+    query_or_body_sid: str | None,
+    authorization: str | None,
+    x_volunteer_token: str | None,
+) -> tuple[SeekerActor | None, int | None]:
+    auth_vol_id: int | None = None
+    if authorization and authorization.lower().startswith("bearer "):
+        claims = connect_auth.verify_access_token(authorization[7:].strip())
+        if claims and claims.get("role") == "volunteer" and claims.get("vid") is not None:
+            auth_vol_id = int(claims["vid"])
+    seeker = resolve_seeker_actor(
+        db,
+        cookie_token=tirzah_seeker,
+        header_token=x_seeker_token,
+        legacy_session_id=x_session_id or query_or_body_sid,
+    )
+    return seeker, auth_vol_id
 
 
 @router.get("/api/connect/volunteers")
@@ -153,12 +173,9 @@ def post_match(body: MatchIn, db: Session = Depends(get_db)):
 def respond_to_request(
     request_id: str,
     body: RespondIn,
+    vol: Volunteer = Depends(require_volunteer),
     db: Session = Depends(get_db),
-    x_volunteer_token: str | None = Header(default=None),
 ):
-    vol = connect_v2.volunteer_from_token(db, x_volunteer_token or "")
-    if vol is None:
-        return JSONResponse({"error": "unauthorized"}, status_code=401)
     try:
         return connect_v2.respond_contact_request(
             db,
@@ -173,31 +190,54 @@ def respond_to_request(
 @router.get("/api/connect/requests/{request_id}/contact")
 def get_revealed_contact(
     request_id: str,
-    session_id: str = Query(default=""),
-    x_session_id: str | None = Header(default=None),
+    actor: SeekerActor = Depends(require_seeker_session),
     db: Session = Depends(get_db),
 ):
-    sid = (x_session_id or session_id or "").strip()
-    if not sid:
-        return JSONResponse({"error": "session_required"}, status_code=401)
     try:
         return connect_v2.reveal_contact_details(
             db,
             request_id=request_id,
-            seeker_session_id=sid,
+            seeker_session_id=actor.session_id,
         )
     except (LookupError, PermissionError, ValueError) as exc:
         return _err(exc)
 
 
 @router.post("/api/connect/conversations")
-def create_chat_conversation(body: ConversationCreateIn, db: Session = Depends(get_db)):
+def create_chat_conversation(
+    request: Request,
+    body: ConversationCreateIn,
+    db: Session = Depends(get_db),
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
+    x_session_id: str | None = Header(default=None),
+    _=Depends(check_csrf_for_cookies),
+):
+    actor = resolve_seeker_actor(
+        db,
+        cookie_token=tirzah_seeker,
+        header_token=x_seeker_token,
+        legacy_session_id=x_session_id or body.session_id,
+    )
+    if actor is None:
+        return JSONResponse({"error": "seeker_session_required"}, status_code=401)
+
+    require_pow = os.environ.get("TIRZAH_REQUIRE_POW", "").strip().lower() in {"1", "true"}
+    if body.pow_challenge is not None or body.pow_solution is not None or require_pow:
+        if not body.pow_challenge or not body.pow_solution or not connect_auth.verify_pow_solution(
+            body.pow_challenge, body.pow_solution
+        ):
+            return JSONResponse({"error": "bot_check_failed"}, status_code=403)
+
     try:
+        connect_auth.enforce_rate_limit("chat_create_ip", _client_ip(request), limit=20, window_seconds=60)
+        connect_auth.enforce_rate_limit("chat_create_sess", actor.session_id, limit=10, window_seconds=60)
         return connect_v2.create_conversation(
             db,
-            seeker_session_id=body.session_id,
+            seeker_session_id=actor.session_id,
+            owner_key=actor.owner_key,
             volunteer_id=body.volunteer_id,
-            seeker_alias=body.seeker_alias,
+            seeker_alias=body.seeker_alias or actor.nickname,
             for_minor=body.for_minor,
         )
     except (LookupError, PermissionError, ValueError) as exc:
@@ -208,17 +248,32 @@ def create_chat_conversation(body: ConversationCreateIn, db: Session = Depends(g
 def get_chat_messages(
     conversation_id: str,
     session_id: str = Query(default=""),
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
     x_session_id: str | None = Header(default=None),
+    authorization: str | None = Header(default=None),
     x_volunteer_token: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ):
-    sid = (x_session_id or session_id or "").strip() or None
+    seeker, auth_vol_id = _resolve_chat_actor(
+        db,
+        tirzah_seeker=tirzah_seeker,
+        x_seeker_token=x_seeker_token,
+        x_session_id=x_session_id,
+        query_or_body_sid=session_id,
+        authorization=authorization,
+        x_volunteer_token=x_volunteer_token,
+    )
+    if seeker is None and auth_vol_id is None and not x_volunteer_token:
+        return JSONResponse({"error": "authentication_required"}, status_code=401)
     try:
         return connect_v2.list_conversation_messages(
             db,
             conversation_id=conversation_id,
-            seeker_session_id=sid,
+            seeker_session_id=seeker.session_id if seeker else None,
+            seeker_owner_key=seeker.owner_key if seeker else None,
             volunteer_token=x_volunteer_token,
+            auth_volunteer_id=auth_vol_id,
         )
     except (LookupError, PermissionError, ValueError) as exc:
         return _err(exc)
@@ -246,20 +301,38 @@ async def _broadcast(
 
 @router.post("/api/connect/conversations/{conversation_id}/messages")
 async def post_chat_message(
+    request: Request,
     conversation_id: str,
     body: MessageIn,
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
     x_session_id: str | None = Header(default=None),
+    authorization: str | None = Header(default=None),
     x_volunteer_token: str | None = Header(default=None),
+    _=Depends(check_csrf_for_cookies),
     db: Session = Depends(get_db),
 ):
-    sid = (x_session_id or body.session_id or "").strip() or None
+    seeker, auth_vol_id = _resolve_chat_actor(
+        db,
+        tirzah_seeker=tirzah_seeker,
+        x_seeker_token=x_seeker_token,
+        x_session_id=x_session_id,
+        query_or_body_sid=body.session_id,
+        authorization=authorization,
+        x_volunteer_token=x_volunteer_token,
+    )
+    if seeker is None and auth_vol_id is None and not x_volunteer_token:
+        return JSONResponse({"error": "authentication_required"}, status_code=401)
     try:
+        connect_auth.enforce_rate_limit("msg_ip", _client_ip(request), limit=45, window_seconds=60)
         result = connect_v2.send_chat_message(
             db,
             conversation_id=conversation_id,
             body=body.body,
-            seeker_session_id=sid,
+            seeker_session_id=seeker.session_id if seeker else None,
+            seeker_owner_key=seeker.owner_key if seeker else None,
             volunteer_token=x_volunteer_token,
+            auth_volunteer_id=auth_vol_id,
         )
     except (LookupError, PermissionError, ValueError) as exc:
         return _err(exc)
@@ -281,17 +354,33 @@ async def post_chat_message(
 async def post_end_conversation(
     conversation_id: str,
     body: EndConversationIn,
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
     x_session_id: str | None = Header(default=None),
+    authorization: str | None = Header(default=None),
     x_volunteer_token: str | None = Header(default=None),
+    _=Depends(check_csrf_for_cookies),
     db: Session = Depends(get_db),
 ):
-    sid = (x_session_id or body.session_id or "").strip() or None
+    seeker, auth_vol_id = _resolve_chat_actor(
+        db,
+        tirzah_seeker=tirzah_seeker,
+        x_seeker_token=x_seeker_token,
+        x_session_id=x_session_id,
+        query_or_body_sid=body.session_id,
+        authorization=authorization,
+        x_volunteer_token=x_volunteer_token,
+    )
+    if seeker is None and auth_vol_id is None and not x_volunteer_token:
+        return JSONResponse({"error": "authentication_required"}, status_code=401)
     try:
         data = connect_v2.end_conversation(
             db,
             conversation_id=conversation_id,
-            seeker_session_id=sid,
+            seeker_session_id=seeker.session_id if seeker else None,
+            seeker_owner_key=seeker.owner_key if seeker else None,
             volunteer_token=x_volunteer_token,
+            auth_volunteer_id=auth_vol_id,
             block_volunteer=body.block_volunteer,
         )
     except (LookupError, PermissionError, ValueError) as exc:
@@ -303,15 +392,16 @@ async def post_end_conversation(
 @router.delete("/api/connect/conversations/{conversation_id}")
 async def delete_chat_conversation(
     conversation_id: str,
-    session_id: str = Query(default=""),
-    x_session_id: str | None = Header(default=None),
+    actor: SeekerActor = Depends(require_seeker_session),
     db: Session = Depends(get_db),
 ):
-    sid = (x_session_id or session_id or "").strip()
-    if not sid:
-        return JSONResponse({"error": "session_required"}, status_code=401)
     try:
-        connect_v2.delete_conversation(db, conversation_id=conversation_id, seeker_session_id=sid)
+        connect_v2.delete_conversation(
+            db,
+            conversation_id=conversation_id,
+            seeker_session_id=actor.session_id,
+            seeker_owner_key=actor.owner_key,
+        )
     except (LookupError, PermissionError, ValueError) as exc:
         return _err(exc)
     await _broadcast(conversation_id, {"type": "deleted"})
@@ -320,17 +410,44 @@ async def delete_chat_conversation(
 
 @router.websocket("/ws/connect/{conversation_id}")
 async def ws_connect_chat(websocket: WebSocket, conversation_id: str):
-    session_id = websocket.query_params.get("session_id", "").strip() or None
-    volunteer_token = websocket.query_params.get("volunteer_token", "").strip() or None
+    cookie_seeker = websocket.cookies.get("tirzah_seeker", "").strip() or None
+    q_seeker_token = websocket.query_params.get("seeker_token", "").strip() or None
+    q_session_id = websocket.query_params.get("session_id", "").strip() or None
+    q_access_token = websocket.query_params.get("access_token", "").strip() or None
+    q_vol_token = websocket.query_params.get("volunteer_token", "").strip() or None
+
     app_db.get_engine()
     db = app_db.SessionLocal()
+    seeker_sid: str | None = None
+    seeker_owner: str | None = None
+    auth_vol_id: int | None = None
     try:
+        if q_access_token:
+            claims = connect_auth.verify_access_token(q_access_token)
+            if claims and claims.get("role") == "volunteer" and claims.get("vid") is not None:
+                auth_vol_id = int(claims["vid"])
+        seeker = resolve_seeker_actor(
+            db,
+            cookie_token=cookie_seeker,
+            header_token=q_seeker_token,
+            legacy_session_id=q_session_id,
+        )
+        if seeker is not None:
+            seeker_sid = seeker.session_id
+            seeker_owner = seeker.owner_key
+
+        if seeker_sid is None and auth_vol_id is None and not q_vol_token:
+            await websocket.close(code=4401)
+            return
+
         try:
             _conv, actor_role = connect_v2.authorize_conversation_actor(
                 db,
                 conversation_id=conversation_id,
-                seeker_session_id=session_id,
-                volunteer_token=volunteer_token,
+                seeker_session_id=seeker_sid,
+                seeker_owner_key=seeker_owner,
+                volunteer_token=q_vol_token,
+                auth_volunteer_id=auth_vol_id,
             )
         except (LookupError, PermissionError):
             await websocket.close(code=4403)
@@ -366,8 +483,10 @@ async def ws_connect_chat(websocket: WebSocket, conversation_id: str):
                     connect_v2.list_conversation_messages(
                         db,
                         conversation_id=conversation_id,
-                        seeker_session_id=session_id,
-                        volunteer_token=volunteer_token,
+                        seeker_session_id=seeker_sid,
+                        seeker_owner_key=seeker_owner,
+                        volunteer_token=q_vol_token,
+                        auth_volunteer_id=auth_vol_id,
                     )
                 finally:
                     db.close()
@@ -384,8 +503,10 @@ async def ws_connect_chat(websocket: WebSocket, conversation_id: str):
                         db,
                         conversation_id=conversation_id,
                         body=str(frame.get("body") or ""),
-                        seeker_session_id=session_id,
-                        volunteer_token=volunteer_token,
+                        seeker_session_id=seeker_sid,
+                        seeker_owner_key=seeker_owner,
+                        volunteer_token=q_vol_token,
+                        auth_volunteer_id=auth_vol_id,
                     )
                 except (LookupError, PermissionError, ValueError) as exc:
                     await websocket.send_text(json.dumps({"type": "error", "error": str(exc)}))
@@ -429,31 +550,24 @@ def register_volunteer_route(body: VolunteerRegisterIn, db: Session = Depends(ge
             safeguarding_trained=body.safeguarding_trained,
             conduct_agreed=body.conduct_agreed,
             confidentiality_agreed=body.confidentiality_agreed,
+            email_or_phone=body.email_or_phone,
+            password=body.password,
         )
     except (ValueError, PermissionError) as exc:
         return _err(exc)
 
 
 @router.get("/api/volunteers/me")
-def get_volunteer_me(
-    x_volunteer_token: str | None = Header(default=None),
-    db: Session = Depends(get_db),
-):
-    vol = connect_v2.volunteer_from_token(db, x_volunteer_token or "")
-    if vol is None:
-        return JSONResponse({"error": "unauthorized"}, status_code=401)
+def get_volunteer_me(vol: Volunteer = Depends(require_volunteer), db: Session = Depends(get_db)):
     return connect_v2.get_volunteer_dashboard(db, vol)
 
 
 @router.patch("/api/volunteers/me")
 def patch_volunteer_me(
     body: VolunteerPatchIn,
-    x_volunteer_token: str | None = Header(default=None),
+    vol: Volunteer = Depends(require_volunteer),
     db: Session = Depends(get_db),
 ):
-    vol = connect_v2.volunteer_from_token(db, x_volunteer_token or "")
-    if vol is None:
-        return JSONResponse({"error": "unauthorized"}, status_code=401)
     try:
         return connect_v2.update_volunteer_settings(
             db,
@@ -467,14 +581,7 @@ def patch_volunteer_me(
 
 
 @router.get("/api/admin/volunteers")
-def admin_get_volunteers(
-    x_role_token: str | None = Header(default=None),
-    x_connect_token: str | None = Header(default=None),
-    db: Session = Depends(get_db),
-):
-    reviewer = _require_admin(db, x_role_token, x_connect_token)
-    if reviewer is None:
-        return JSONResponse({"error": "forbidden"}, status_code=403)
+def admin_get_volunteers(reviewer: str = Depends(require_admin), db: Session = Depends(get_db)):
     return connect_v2.admin_list_volunteers_and_reports(db)
 
 
@@ -482,13 +589,9 @@ def admin_get_volunteers(
 def admin_patch_volunteer(
     volunteer_id: int,
     body: AdminVolunteerPatchIn,
-    x_role_token: str | None = Header(default=None),
-    x_connect_token: str | None = Header(default=None),
+    reviewer: str = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    reviewer = _require_admin(db, x_role_token, x_connect_token)
-    if reviewer is None:
-        return JSONResponse({"error": "forbidden"}, status_code=403)
     try:
         return connect_v2.admin_decide_volunteer(
             db,
@@ -504,13 +607,9 @@ def admin_patch_volunteer(
 @router.post("/api/admin/conversations/{conversation_id}/freeze")
 async def admin_freeze_chat(
     conversation_id: str,
-    x_role_token: str | None = Header(default=None),
-    x_connect_token: str | None = Header(default=None),
+    reviewer: str = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    reviewer = _require_admin(db, x_role_token, x_connect_token)
-    if reviewer is None:
-        return JSONResponse({"error": "forbidden"}, status_code=403)
     try:
         data = connect_v2.admin_freeze_conversation(db, conversation_id=conversation_id, reviewer=reviewer)
     except LookupError as exc:

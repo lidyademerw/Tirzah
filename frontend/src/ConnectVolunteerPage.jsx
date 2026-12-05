@@ -2,6 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTirzah } from "./App";
 import {
+  authLogin,
+  authLogout,
+  authLogoutAll,
+  authVerifyMfa,
   getVolunteerDashboard,
   patchVolunteerDashboard,
   quickExit,
@@ -32,8 +36,16 @@ const DEMO_TOKENS = [
 
 export default function ConnectVolunteerPage() {
   const { t, view } = useTirzah();
-  const [token, setToken] = useState(() => sessionStorage.getItem("tirzah_volunteer_token") || "");
+  const [token, setToken] = useState(
+    () => sessionStorage.getItem("tirzah_vol_access") || sessionStorage.getItem("tirzah_volunteer_token") || "",
+  );
+  const [refreshToken, setRefreshToken] = useState(() => sessionStorage.getItem("tirzah_vol_refresh") || "");
   const [tokenDraft, setTokenDraft] = useState(token);
+  const [loginId, setLoginId] = useState("rahel@demo.tirzah.local");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [mfaTicket, setMfaTicket] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaHint, setMfaHint] = useState("");
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -41,6 +53,8 @@ export default function ConnectVolunteerPage() {
 
   // Registration form state
   const [alias, setAlias] = useState("");
+  const [regLogin, setRegLogin] = useState("");
+  const [regPassword, setRegPassword] = useState("");
   const [role, setRole] = useState("peer_supporter");
   const [languages, setLanguages] = useState(["am", "en"]);
   const [specialties, setSpecialties] = useState(["emotional_support"]);
@@ -55,6 +69,7 @@ export default function ConnectVolunteerPage() {
   const [conductAgreed, setConductAgreed] = useState(false);
   const [confidentialityAgreed, setConfidentialityAgreed] = useState(false);
   const [issuedToken, setIssuedToken] = useState("");
+  const [issuedTotp, setIssuedTotp] = useState("");
 
   const loadDashboard = useCallback(async (activeToken) => {
     if (!activeToken) {
@@ -78,12 +93,68 @@ export default function ConnectVolunteerPage() {
     loadDashboard(token);
   }, [token, loadDashboard]);
 
-  function saveToken(nextToken) {
+  function saveToken(nextToken, nextRefresh = "") {
     const clean = (nextToken || "").trim();
-    if (clean) sessionStorage.setItem("tirzah_volunteer_token", clean);
-    else sessionStorage.removeItem("tirzah_volunteer_token");
+    if (!clean) {
+      sessionStorage.removeItem("tirzah_volunteer_token");
+      sessionStorage.removeItem("tirzah_vol_access");
+      sessionStorage.removeItem("tirzah_vol_refresh");
+      setToken("");
+      setRefreshToken("");
+      setTokenDraft("");
+      return;
+    }
+    if (clean.includes(".")) {
+      sessionStorage.setItem("tirzah_vol_access", clean);
+      if (nextRefresh) sessionStorage.setItem("tirzah_vol_refresh", nextRefresh);
+      setRefreshToken(nextRefresh);
+    } else {
+      sessionStorage.setItem("tirzah_volunteer_token", clean);
+    }
     setToken(clean);
     setTokenDraft(clean);
+  }
+
+  async function onStartLogin(event) {
+    event.preventDefault();
+    setError("");
+    setNotice("");
+    try {
+      const res = await authLogin(loginId, loginPassword);
+      setMfaTicket(res.mfa_ticket);
+      setMfaHint(res.demo_otp_hint || "");
+      setLoginPassword("");
+    } catch {
+      setError("Invalid credentials or unapproved/expired account.");
+    }
+  }
+
+  async function onVerifyMfa(event) {
+    event.preventDefault();
+    setError("");
+    try {
+      const res = await authVerifyMfa(mfaTicket, mfaCode);
+      setMfaTicket("");
+      setMfaCode("");
+      saveToken(res.access_token, res.refresh_token || "");
+      setNotice("Signed in with 2FA.");
+    } catch {
+      setError("Invalid or expired verification code.");
+    }
+  }
+
+  async function onLogout(allDevices = false) {
+    try {
+      if (allDevices && token.includes(".")) {
+        await authLogoutAll(token);
+      } else {
+        await authLogout(refreshToken || null);
+      }
+    } catch {
+      // Clear local session regardless
+    }
+    saveToken("");
+    setNotice(allDevices ? "Logged out from all devices." : "Signed out.");
   }
 
   function toggleArray(list, setter, item) {
@@ -108,12 +179,15 @@ export default function ConnectVolunteerPage() {
         safeguarding_trained: safeguardingTrained,
         conduct_agreed: conductAgreed,
         confidentiality_agreed: confidentialityAgreed,
+        email_or_phone: regLogin,
+        password: regPassword,
       });
       setIssuedToken(res.volunteer_token);
+      setIssuedTotp(res.totp_secret || "");
       saveToken(res.volunteer_token);
-      setNotice("Registration submitted with status pending. An admin must verify your profile before it appears.");
+      setNotice("Registration submitted with status pending. An admin must verify your profile before login is enabled.");
     } catch {
-      setError("Check all required fields, languages, specialties, and agreements.");
+      setError("Check all required fields, minimum 10-character password, languages, specialties, and agreements.");
     }
   }
 
@@ -165,13 +239,57 @@ export default function ConnectVolunteerPage() {
         </p>
       )}
 
-      {/* Volunteer Sign-In / Demo Desk Switcher */}
-      <div className="card space-y-3 border-[var(--hairline)] bg-raised p-5">
+      {/* Volunteer Sign-In (Password + Mandatory 2FA + Demo Desk Switcher) */}
+      <div className="card space-y-4 border-[var(--hairline)] bg-raised p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-ink">Open volunteer desk</h2>
+          <h2 className="text-base font-semibold text-ink">Volunteer 2FA Sign-In</h2>
           <span className="pill">{t("connect_v2.demo_badge")}</span>
         </div>
-        <div className="flex flex-wrap gap-2">
+
+        {!mfaTicket ? (
+          <form onSubmit={onStartLogin} className="grid gap-3 sm:grid-cols-3">
+            <input
+              type="text"
+              aria-label="Volunteer email or phone"
+              value={loginId}
+              onChange={(e) => setLoginId(e.target.value)}
+              placeholder="Email or phone (e.g. rahel@demo.tirzah.local)"
+              className="field"
+            />
+            <input
+              type="password"
+              aria-label="Volunteer password"
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+              placeholder="Password (demo: TirzahDemo#2026)"
+              className="field"
+            />
+            <button type="submit" className="btn btn-primary">
+              Continue to 2FA
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={onVerifyMfa} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input
+              type="text"
+              aria-label="6-digit 2FA code"
+              maxLength={6}
+              value={mfaCode}
+              onChange={(e) => setMfaCode(e.target.value)}
+              placeholder={mfaHint || "Enter 6-digit TOTP or Demo OTP"}
+              className="field flex-1"
+            />
+            <button type="submit" className="btn btn-primary">
+              Verify 2FA code
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setMfaTicket("")}>
+              Cancel
+            </button>
+          </form>
+        )}
+        {mfaHint && <p className="text-xs text-muted">{mfaHint}</p>}
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-line/15 pt-3">
           {DEMO_TOKENS.map((item) => (
             <button
               key={item.token}
@@ -182,6 +300,18 @@ export default function ConnectVolunteerPage() {
               {item.label}
             </button>
           ))}
+          {token && (
+            <>
+              <button type="button" className="btn btn-ghost text-xs" onClick={() => onLogout(false)}>
+                Sign out
+              </button>
+              {token.includes(".") && (
+                <button type="button" className="btn btn-exit text-xs" onClick={() => onLogout(true)}>
+                  Log out of all devices
+                </button>
+              )}
+            </>
+          )}
         </div>
         <form
           onSubmit={(e) => {
@@ -195,21 +325,17 @@ export default function ConnectVolunteerPage() {
             aria-label="Volunteer access token"
             value={tokenDraft}
             onChange={(e) => setTokenDraft(e.target.value)}
-            placeholder="Paste volunteer token (issued at registration)"
+            placeholder="Or paste demo volunteer token"
             className="field flex-1"
           />
-          <button type="submit" className="btn btn-primary">
-            Open desk
+          <button type="submit" className="btn btn-ghost">
+            Open with token
           </button>
-          {token && (
-            <button type="button" className="btn btn-ghost" onClick={() => saveToken("")}>
-              Sign out
-            </button>
-          )}
         </form>
         {issuedToken && (
           <p className="text-xs text-muted">
-            Your new token: <code>{issuedToken}</code>
+            Your desk token: <code>{issuedToken}</code>
+            {issuedTotp ? ` · Setup TOTP secret: ${issuedTotp}` : ""}
           </p>
         )}
       </div>
@@ -381,6 +507,28 @@ export default function ConnectVolunteerPage() {
               type="text"
               value={orgRef}
               onChange={(e) => setOrgRef(e.target.value)}
+              className="field mt-1 w-full"
+            />
+          </label>
+          <label className="text-sm">
+            <span className="font-medium text-ink">Login email or phone (for 2FA sign-in)</span>
+            <input
+              type="text"
+              required
+              value={regLogin}
+              onChange={(e) => setRegLogin(e.target.value)}
+              placeholder="name@example.org or +251..."
+              className="field mt-1 w-full"
+            />
+          </label>
+          <label className="text-sm">
+            <span className="font-medium text-ink">Password (min 10 characters, Argon2id hashed)</span>
+            <input
+              type="password"
+              required
+              minLength={10}
+              value={regPassword}
+              onChange={(e) => setRegPassword(e.target.value)}
               className="field mt-1 w-full"
             />
           </label>

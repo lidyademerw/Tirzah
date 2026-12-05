@@ -6,14 +6,15 @@ person confirms it. Desk and review routes require a token.
 
 import json
 
-from fastapi import APIRouter, Body, Depends, Header
+from fastapi import APIRouter, Body, Cookie, Depends, Header, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models import ConnectOrganization
-from services import connect, connect_v2
+from routers.connect_auth import check_csrf_for_cookies, resolve_seeker_actor
+from services import connect, connect_auth, connect_v2
 
 router = APIRouter(prefix="/api/connect", tags=["connect"])
 
@@ -123,12 +124,31 @@ def apply(body: ApplicationIn, db: Session = Depends(get_db)):
 
 
 @router.post("/requests")
-def request_support(raw: dict = Body(...), db: Session = Depends(get_db)):
+def request_support(
+    request: Request,
+    raw: dict = Body(...),
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
+    x_session_id: str | None = Header(default=None),
+    _=Depends(check_csrf_for_cookies),
+    db: Session = Depends(get_db),
+):
     if "volunteer_id" in raw:
+        actor = resolve_seeker_actor(
+            db,
+            cookie_token=tirzah_seeker,
+            header_token=x_seeker_token,
+            legacy_session_id=x_session_id or raw.get("session_id"),
+        )
+        if actor is None:
+            return JSONResponse({"error": "seeker_session_required"}, status_code=401)
         try:
+            ip = (request.client.host if request.client else "") or "local"
+            connect_auth.enforce_rate_limit("contact_req_ip", ip, limit=20, window_seconds=60)
+            connect_auth.enforce_rate_limit("contact_req_sess", actor.session_id, limit=10, window_seconds=60)
             return connect_v2.create_contact_request(
                 db,
-                seeker_session_id=str(raw.get("session_id") or ""),
+                seeker_session_id=actor.session_id,
                 volunteer_id=int(raw["volunteer_id"]),
                 need=str(raw.get("need") or ""),
                 preferred_language=str(raw.get("preferred_language") or "en"),
@@ -142,6 +162,8 @@ def request_support(raw: dict = Body(...), db: Session = Depends(get_db)):
             return JSONResponse({"error": str(exc)}, status_code=404)
         except PermissionError as exc:
             code = str(exc)
+            if code == "rate_limited":
+                return JSONResponse({"error": code}, status_code=429)
             return JSONResponse({"error": code}, status_code=409 if code == "minor_safeguarding_required" else 403)
         except ValueError as exc:
             code = str(exc)
@@ -162,12 +184,28 @@ def withdraw(request_id: str, body: WithdrawIn, db: Session = Depends(get_db)):
 
 
 @router.post("/reports")
-def report(raw: dict = Body(...), db: Session = Depends(get_db)):
+def report(
+    raw: dict = Body(...),
+    tirzah_seeker: str | None = Cookie(default=None),
+    x_seeker_token: str | None = Header(default=None),
+    x_session_id: str | None = Header(default=None),
+    _=Depends(check_csrf_for_cookies),
+    db: Session = Depends(get_db),
+):
     if "volunteer_id" in raw or "conversation_id" in raw:
+        actor = resolve_seeker_actor(
+            db,
+            cookie_token=tirzah_seeker,
+            header_token=x_seeker_token,
+            legacy_session_id=x_session_id or raw.get("session_id"),
+        )
+        sid = actor.session_id if actor else str(raw.get("session_id") or "")
+        if not sid:
+            return JSONResponse({"error": "seeker_session_required"}, status_code=401)
         try:
             return connect_v2.create_safety_report(
                 db,
-                session_id=str(raw.get("session_id") or ""),
+                session_id=sid,
                 reason=str(raw.get("reason") or ""),
                 conversation_id=raw.get("conversation_id"),
                 volunteer_id=raw.get("volunteer_id"),

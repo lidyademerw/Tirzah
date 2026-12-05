@@ -454,6 +454,7 @@ class ContactRequest(Base):
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True, default=new_scoped_id)
     seeker_session_id: Mapped[str] = mapped_column(String(40), index=True)
+    owner_key: Mapped[str] = mapped_column(String(40), default="", index=True)
     volunteer_id: Mapped[int] = mapped_column(ForeignKey("volunteers.id", ondelete="CASCADE"), index=True)
     need: Mapped[str] = mapped_column(String(48), default="")
     preferred_language: Mapped[str] = mapped_column(String(16), default="en")
@@ -474,6 +475,7 @@ class ConnectConversation(Base):
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True, default=new_scoped_id)
     seeker_session_id: Mapped[str] = mapped_column(String(40), index=True)
+    owner_key: Mapped[str] = mapped_column(String(40), default="", index=True)
     volunteer_id: Mapped[int] = mapped_column(ForeignKey("volunteers.id", ondelete="CASCADE"), index=True)
     seeker_alias: Mapped[str] = mapped_column(String(60), default="Seeker")
     for_minor: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -590,6 +592,68 @@ class AuditLog(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     actor: Mapped[str] = mapped_column(String(40))
+    actor_role: Mapped[str] = mapped_column(String(24), default="")
+    actor_id: Mapped[str] = mapped_column(String(40), default="")
     action: Mapped[str] = mapped_column(String(40))
     record_reference: Mapped[str] = mapped_column(String(40), default="")
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class SeekerSession(Base):
+    """Anonymous seeker session identified only by a 256-bit token hash (no PII)."""
+
+    __tablename__ = "seeker_sessions"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=new_scoped_id)
+    token_hash: Mapped[str] = mapped_column(String(128), unique=True, index=True)
+    owner_key: Mapped[str] = mapped_column(String(40), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    nickname_optional: Mapped[str] = mapped_column(String(60), default="")
+    telegram_scoped_id_optional: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ResumeCredential(Base):
+    """Argon2id-hashed multi-device chat resume passphrase with 5-failure lockout."""
+
+    __tablename__ = "resume_credentials"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    seeker_session_id: Mapped[str] = mapped_column(
+        ForeignKey("seeker_sessions.id", ondelete="CASCADE"), index=True
+    )
+    code_hash: Mapped[str] = mapped_column(String(256))
+    failed_attempts: Mapped[int] = mapped_column(Integer, default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class ConnectUser(Base):
+    """Authenticated volunteer or admin account (Argon2id password + encrypted TOTP MFA)."""
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    role: Mapped[str] = mapped_column(String(16), index=True)
+    email_or_phone: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(256))
+    mfa_secret_encrypted: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
+    last_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    volunteer_id: Mapped[int | None] = mapped_column(ForeignKey("volunteers.id", ondelete="SET NULL"), nullable=True, index=True)
+    fictional: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class RefreshToken(Base):
+    """Rotating refresh token hash for volunteer and admin sessions."""
+
+    __tablename__ = "refresh_tokens"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(128), unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

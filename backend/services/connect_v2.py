@@ -13,12 +13,14 @@ from app.models import (
     ConnectConversation,
     ConnectMessage,
     ConnectReport,
+    ConnectUser,
     ConsentRecord,
     ContactRequest,
     Volunteer,
     VolunteerContact,
 )
 from app.privacy import audit
+from services.connect_auth import generate_totp_secret, hash_password
 from services.connect_crypto import decrypt_secret, encrypt_secret, hash_volunteer_token, mint_volunteer_token
 from services.legal_kb import assess_chat_safety
 
@@ -358,6 +360,7 @@ def create_conversation(
     volunteer_id: int,
     seeker_alias: str = "",
     for_minor: bool = False,
+    owner_key: str | None = None,
 ) -> dict:
     vol = db.get(Volunteer, volunteer_id)
     if vol is None or not is_volunteer_active(vol):
@@ -369,10 +372,12 @@ def create_conversation(
     if _DIGITS.search(clean_alias):
         clean_alias = "Seeker"
 
+    effective_owner = (owner_key or seeker_session_id).strip()
     existing = (
         db.query(ConnectConversation)
         .filter(
-            ConnectConversation.seeker_session_id == seeker_session_id,
+            (ConnectConversation.seeker_session_id == seeker_session_id)
+            | (ConnectConversation.owner_key == effective_owner),
             ConnectConversation.volunteer_id == vol.id,
             ConnectConversation.status == "active",
         )
@@ -383,6 +388,7 @@ def create_conversation(
 
     conv = ConnectConversation(
         seeker_session_id=seeker_session_id,
+        owner_key=effective_owner,
         volunteer_id=vol.id,
         seeker_alias=clean_alias,
         for_minor=for_minor,
@@ -422,15 +428,23 @@ def authorize_conversation_actor(
     *,
     conversation_id: str,
     seeker_session_id: str | None = None,
+    seeker_owner_key: str | None = None,
     volunteer_token: str | None = None,
+    auth_volunteer_id: int | None = None,
 ) -> tuple[ConnectConversation, str]:
     conv = db.get(ConnectConversation, conversation_id)
     if conv is None:
         raise LookupError("conversation_not_found")
+    if auth_volunteer_id is not None and conv.volunteer_id == auth_volunteer_id:
+        vol = db.get(Volunteer, auth_volunteer_id)
+        if vol is not None and vol.status == "approved":
+            return conv, "volunteer"
     if volunteer_token:
         vol = volunteer_from_token(db, volunteer_token)
-        if vol is not None and vol.id == conv.volunteer_id:
+        if vol is not None and vol.id == conv.volunteer_id and vol.status == "approved":
             return conv, "volunteer"
+    if seeker_owner_key and conv.owner_key and conv.owner_key == seeker_owner_key:
+        return conv, "seeker"
     if seeker_session_id and conv.seeker_session_id == seeker_session_id:
         return conv, "seeker"
     raise PermissionError("forbidden")
@@ -441,13 +455,17 @@ def list_conversation_messages(
     *,
     conversation_id: str,
     seeker_session_id: str | None = None,
+    seeker_owner_key: str | None = None,
     volunteer_token: str | None = None,
+    auth_volunteer_id: int | None = None,
 ) -> dict:
     conv, actor_role = authorize_conversation_actor(
         db,
         conversation_id=conversation_id,
         seeker_session_id=seeker_session_id,
+        seeker_owner_key=seeker_owner_key,
         volunteer_token=volunteer_token,
+        auth_volunteer_id=auth_volunteer_id,
     )
     rows = (
         db.query(ConnectMessage)
@@ -497,13 +515,17 @@ def send_chat_message(
     conversation_id: str,
     body: str,
     seeker_session_id: str | None = None,
+    seeker_owner_key: str | None = None,
     volunteer_token: str | None = None,
+    auth_volunteer_id: int | None = None,
 ) -> dict:
     conv, sender_role = authorize_conversation_actor(
         db,
         conversation_id=conversation_id,
         seeker_session_id=seeker_session_id,
+        seeker_owner_key=seeker_owner_key,
         volunteer_token=volunteer_token,
+        auth_volunteer_id=auth_volunteer_id,
     )
     if conv.status in {"frozen", "ended", "blocked"}:
         raise PermissionError(f"conversation_{conv.status}")
@@ -568,14 +590,18 @@ def end_conversation(
     *,
     conversation_id: str,
     seeker_session_id: str | None = None,
+    seeker_owner_key: str | None = None,
     volunteer_token: str | None = None,
+    auth_volunteer_id: int | None = None,
     block_volunteer: bool = False,
 ) -> dict:
     conv, actor_role = authorize_conversation_actor(
         db,
         conversation_id=conversation_id,
         seeker_session_id=seeker_session_id,
+        seeker_owner_key=seeker_owner_key,
         volunteer_token=volunteer_token,
+        auth_volunteer_id=auth_volunteer_id,
     )
     moment = _now()
     conv.status = "blocked" if (block_volunteer and actor_role == "seeker") else "ended"
@@ -591,11 +617,13 @@ def delete_conversation(
     *,
     conversation_id: str,
     seeker_session_id: str,
+    seeker_owner_key: str | None = None,
 ) -> bool:
     conv, actor_role = authorize_conversation_actor(
         db,
         conversation_id=conversation_id,
         seeker_session_id=seeker_session_id,
+        seeker_owner_key=seeker_owner_key,
     )
     if actor_role != "seeker":
         raise PermissionError("forbidden")
@@ -650,6 +678,8 @@ def register_volunteer(
     safeguarding_trained: bool,
     conduct_agreed: bool,
     confidentiality_agreed: bool,
+    email_or_phone: str = "",
+    password: str = "",
 ) -> dict:
     if not conduct_agreed or not confidentiality_agreed:
         raise ValueError("agreements_required")
@@ -659,6 +689,17 @@ def register_volunteer(
     clean_specs = [s for s in specialties if s in ALLOWED_NEEDS]
     if not clean_langs or not clean_specs:
         raise ValueError("languages_and_specialties_required")
+
+    pw_hash = ""
+    totp_secret = ""
+    ident = (email_or_phone or "").strip().casefold()
+    if ident or password:
+        if not ident or len(password or "") < 10:
+            raise ValueError("password_too_short")
+        if db.query(ConnectUser).filter(ConnectUser.email_or_phone == ident).first() is not None:
+            raise ValueError("account_exists")
+        pw_hash = hash_password(password)
+        totp_secret = generate_totp_secret()
 
     raw_token, tok_hash = mint_volunteer_token()
     channels = ["in_app_chat"] + [ch for ch in contacts if ch in {"phone", "telegram", "sms"} and contacts[ch].strip()]
@@ -684,6 +725,20 @@ def register_volunteer(
     db.add(vol)
     db.flush()
 
+    if ident and pw_hash:
+        db.add(
+            ConnectUser(
+                role="volunteer",
+                email_or_phone=ident,
+                password_hash=pw_hash,
+                mfa_secret_encrypted=encrypt_secret(totp_secret),
+                status="pending",
+                volunteer_id=vol.id,
+                fictional=False,
+                created_at=_now(),
+            )
+        )
+
     share_set = set(shareable_channels or [])
     for ch in ("phone", "telegram", "sms"):
         val = (contacts.get(ch) or "").strip()
@@ -702,6 +757,7 @@ def register_volunteer(
         "volunteer": public_volunteer_card(vol),
         "status": vol.status,
         "volunteer_token": raw_token,
+        "totp_secret": totp_secret or None,
     }
 
 
@@ -843,6 +899,13 @@ def admin_decide_volunteer(
         raise ValueError("invalid_action")
     if safeguarding_trained is not None:
         vol.safeguarding_trained = bool(safeguarding_trained)
+
+    linked_users = db.query(ConnectUser).filter(ConnectUser.volunteer_id == vol.id).all()
+    for u in linked_users:
+        u.status = vol.status
+        if vol.status == "approved":
+            u.last_verified_at = moment
+
     _log_audit(db, actor=reviewer, action=f"admin_{action}", target_id=str(vol.id))
     db.commit()
     return {

@@ -5,10 +5,13 @@ import {
   connectReport,
   createConnectContactRequest,
   createConnectConversation,
+  createSeekerAuthSession,
   listConnectVolunteers,
   matchConnectVolunteers,
   quickExit,
   revealConnectContact,
+  solvePowChallenge,
+  useSeekerResumeCode,
 } from "./api";
 import { Select } from "./components/Fields";
 import PageHeader from "./components/PageHeader";
@@ -46,6 +49,10 @@ export default function ConnectPage() {
   const [prefLang, setPrefLang] = useState(lang === "om" || lang === "am" ? lang : "en");
   const [channel, setChannel] = useState("in_app_chat");
   const [forMinor, setForMinor] = useState(false);
+  const [nickname, setNickname] = useState("");
+  const [showResume, setShowResume] = useState(false);
+  const [resumeCodeInput, setResumeCodeInput] = useState("");
+  const [resumedChats, setResumedChats] = useState([]);
 
   const [volunteers, setVolunteers] = useState([]);
   const [matchedMode, setMatchedMode] = useState(false);
@@ -129,14 +136,45 @@ export default function ConnectPage() {
     );
   }
 
-  async function onSubmitConsentRequest(event) {
+  async function ensureSeekerToken() {
+    let tok = sessionStorage.getItem("tirzah_seeker_token") || "";
+    if (!tok) {
+      const created = await createSeekerAuthSession(nickname);
+      if (created?.seeker_token) {
+        sessionStorage.setItem("tirzah_seeker_token", created.seeker_token);
+        tok = created.seeker_token;
+      }
+    }
+    return tok;
+  }
+
+  async function onSubmitResumeCode(event) {
     event.preventDefault();
-    if (!consentTarget || !view?.session_id || !consentChecked) return;
     setError("");
     setNotice("");
     try {
+      const res = await useSeekerResumeCode(resumeCodeInput, nickname);
+      if (res?.seeker_token) {
+        sessionStorage.setItem("tirzah_seeker_token", res.seeker_token);
+      }
+      setResumedChats(res.conversations || []);
+      setShowResume(false);
+      setResumeCodeInput("");
+      setNotice(`Resumed ${(res.conversations || []).length} conversation(s) on this device.`);
+    } catch {
+      setError("Unable to resume chat with that code. Check the 4 words or wait if locked after 5 failures.");
+    }
+  }
+
+  async function onSubmitConsentRequest(event) {
+    event.preventDefault();
+    if (!consentTarget || !consentChecked) return;
+    setError("");
+    setNotice("");
+    try {
+      await ensureSeekerToken();
       const req = await createConnectContactRequest({
-        session_id: view.session_id,
+        session_id: view?.session_id || null,
         volunteer_id: consentTarget.id,
         need,
         preferred_language: prefLang,
@@ -148,7 +186,7 @@ export default function ConnectPage() {
       });
       setConsentTarget(null);
       if (req.status === "revealed") {
-        const revealed = await revealConnectContact(req.id, view.session_id);
+        const revealed = await revealConnectContact(req.id, view?.session_id || "");
         setRevealedContact(revealed);
         setPendingRequest(null);
       } else {
@@ -161,10 +199,10 @@ export default function ConnectPage() {
   }
 
   async function onCheckPendingReveal() {
-    if (!pendingRequest?.id || !view?.session_id) return;
+    if (!pendingRequest?.id) return;
     setError("");
     try {
-      const revealed = await revealConnectContact(pendingRequest.id, view.session_id);
+      const revealed = await revealConnectContact(pendingRequest.id, view?.session_id || "");
       setRevealedContact(revealed);
       setPendingRequest(null);
     } catch {
@@ -173,14 +211,16 @@ export default function ConnectPage() {
   }
 
   async function onStartChat(volunteer) {
-    if (!view?.session_id) return;
     setError("");
     try {
+      await ensureSeekerToken();
+      const pow = await solvePowChallenge();
       const conv = await createConnectConversation({
-        session_id: view.session_id,
+        session_id: view?.session_id || null,
         volunteer_id: volunteer.id,
-        seeker_alias: "Seeker",
+        seeker_alias: nickname || "Seeker",
         for_minor: forMinor,
+        ...pow,
       });
       navigate(`/connect/chat/${conv.id}`);
     } catch {
@@ -221,8 +261,20 @@ export default function ConnectPage() {
       {/* Honesty, Demo Data, Limitations & Role Links */}
       <div className="card space-y-2 border-[var(--hairline)] bg-raised p-4 text-xs text-muted">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="pill font-semibold text-ink">{t("connect_v2.demo_badge")}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="pill font-semibold text-ink">{t("connect_v2.demo_badge")}</span>
+            <span className="font-semibold text-ink">
+              No account needed. We don&apos;t ask for your name, phone or email.
+            </span>
+          </div>
           <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="text-link font-medium underline"
+              onClick={() => setShowResume((v) => !v)}
+            >
+              Resume a saved chat
+            </button>
             <Link to="/connect/volunteer" className="text-link font-medium underline">
               {t("connect_v2.volunteer_portal")}
             </Link>
@@ -232,8 +284,41 @@ export default function ConnectPage() {
           </div>
         </div>
         <p>{limitations || t("connect_v2.limitations")}</p>
-        <p>{t("quick_exit.note")}</p>
+        <p>Quick exit leaves immediately; it cannot erase browser history, notifications, or Telegram records.</p>
       </div>
+
+      {showResume && (
+        <form onSubmit={onSubmitResumeCode} className="card space-y-3 border-[var(--accent)] bg-raised p-4">
+          <h2 className="text-sm font-semibold text-ink">Resume chat with your 4-word code</h2>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              aria-label="4-word resume code"
+              required
+              value={resumeCodeInput}
+              onChange={(e) => setResumeCodeInput(e.target.value)}
+              placeholder="Example: cedar-river-olive-dawn"
+              className="field flex-1"
+            />
+            <button type="submit" className="btn btn-primary">
+              Resume chat
+            </button>
+          </div>
+        </form>
+      )}
+
+      {resumedChats.length > 0 && (
+        <div className="card space-y-2 border-[var(--accent)] bg-raised p-4">
+          <h2 className="text-sm font-semibold text-ink">Your resumed chats</h2>
+          <div className="flex flex-wrap gap-2">
+            {resumedChats.map((c) => (
+              <Link key={c.id} to={`/connect/chat/${c.id}`} className="btn btn-primary text-xs">
+                Open chat with {c.volunteer_alias} ({c.status})
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Tap 1 & 2: Seeker Matching Controls */}
       <div className="card space-y-4 border-[var(--hairline)] bg-raised p-5 sm:p-6">
@@ -278,20 +363,33 @@ export default function ConnectPage() {
           </Select>
         </div>
 
-        <label className="flex items-start gap-2.5 text-sm text-ink">
-          <input
-            type="checkbox"
-            className="mt-1 h-4 w-4 accent-[var(--accent)]"
-            checked={forMinor}
-            onChange={(e) => {
-              setForMinor(e.target.checked);
-              setConsentTarget(null);
-              setRevealedContact(null);
-              setPendingRequest(null);
-            }}
-          />
-          <span>{t("connect_v2.for_minor")}</span>
-        </label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="text-sm">
+            <span className="font-medium text-ink">Optional nickname (shown only as your chat alias)</span>
+            <input
+              type="text"
+              maxLength={40}
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              placeholder="Optional alias (leave blank for Seeker)"
+              className="field mt-1 w-full"
+            />
+          </label>
+          <label className="flex items-start gap-2.5 pt-6 text-sm text-ink">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 accent-[var(--accent)]"
+              checked={forMinor}
+              onChange={(e) => {
+                setForMinor(e.target.checked);
+                setConsentTarget(null);
+                setRevealedContact(null);
+                setPendingRequest(null);
+              }}
+            />
+            <span>{t("connect_v2.for_minor")}</span>
+          </label>
+        </div>
 
         {safeguardingNotice && (
           <p role="status" className="banner text-sm">

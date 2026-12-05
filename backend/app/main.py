@@ -25,6 +25,7 @@ from app.config import settings
 from app.privacy import audit, install_privacy_filter
 from routers.chat import router as chat_router
 from routers.connect import router as connect_router
+from routers.connect_auth import router as connect_auth_router
 from routers.connect_v2 import router as connect_v2_router
 from routers.roles import router as roles_router
 from routers.directory import router as directory_router
@@ -83,11 +84,38 @@ app = FastAPI(title="TIRZAH", version="0.1.0", docs_url="/api/docs", redoc_url=N
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
-    allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Content-Type", "X-Connect-Token", "X-Role-Token"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=[
+        "Content-Type",
+        "Authorization",
+        "X-Connect-Token",
+        "X-Role-Token",
+        "X-Volunteer-Token",
+        "X-Seeker-Token",
+        "X-Session-Id",
+        "X-CSRF-Token",
+    ],
 )
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    response.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' ws: wss:; "
+        "frame-ancestors 'none'; object-src 'none'",
+    )
+    return response
 app.include_router(router)
 app.include_router(connect_router)
+app.include_router(connect_auth_router)
 app.include_router(connect_v2_router)
 app.include_router(roles_router)
 app.include_router(chat_router)

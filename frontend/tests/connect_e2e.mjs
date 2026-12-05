@@ -17,6 +17,7 @@ try {
     await page.goto(base + "/connect", { waitUntil: "networkidle" });
     await switchToEnglish(page);
     await page.getByRole("heading", { name: "You don't have to handle this alone." }).waitFor();
+    await page.getByText("No account needed. We don't ask for your name, phone or email.").waitFor();
     await page.getByRole("button", { name: "Quick exit" }).first().waitFor();
 
     // Ensure no file upload inputs exist anywhere on Connect pages
@@ -71,11 +72,15 @@ try {
     const chatUrl = new URL(seekerPage.url());
     const convId = chatUrl.pathname.split("/").pop();
 
-    // Volunteer signs in on tab 2 via /connect/volunteer and opens same chat
+    // Volunteer signs in on tab 2 with Password + Mandatory 2FA and opens same chat
     const volPage = await volunteerCtx.newPage();
     await volPage.goto(base + "/connect/volunteer", { waitUntil: "networkidle" });
     await switchToEnglish(volPage);
-    await volPage.getByRole("button", { name: /Rahel T\./ }).click();
+    await volPage.getByLabel("Volunteer email or phone").fill("rahel@demo.tirzah.local");
+    await volPage.getByLabel("Volunteer password").fill("TirzahDemo#2026");
+    await volPage.getByRole("button", { name: "Continue to 2FA" }).click();
+    await volPage.getByLabel("6-digit 2FA code").fill("123456");
+    await volPage.getByRole("button", { name: "Verify 2FA code" }).click();
     await volPage.getByText(convId).waitFor();
     await volPage.goto(`${base}/connect/chat/${convId}?role=volunteer`, { waitUntil: "networkidle" });
     await volPage.getByRole("button", { name: "Quick exit" }).first().waitFor();
@@ -95,13 +100,28 @@ try {
     await volPage.getByRole("button", { name: "Send" }).click();
     await seekerPage.getByText("I am listening calmly. Help on 991 is available.").waitFor();
 
-    // Seeker deletes conversation -> redirects back to /connect cleanly
-    await seekerPage.getByRole("button", { name: "Delete conversation now" }).click();
-    await seekerPage.waitForURL(/\/connect$/);
+    // Seeker generates 4-word resume code -> second device resumes same conversation -> End and delete
+    await seekerPage.getByRole("button", { name: "Save my chat to another device" }).click();
+    const resumeCode = await seekerPage.locator("p.font-mono.font-bold").innerText();
+    assert.equal(resumeCode.trim().split("-").length, 4);
 
+    const device2Ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const device2Page = await device2Ctx.newPage();
+    await device2Page.goto(base + "/connect", { waitUntil: "networkidle" });
+    await switchToEnglish(device2Page);
+    await device2Page.getByRole("button", { name: "Resume a saved chat" }).click();
+    await device2Page.getByLabel("4-word resume code").fill(resumeCode.trim());
+    await device2Page.getByRole("button", { name: "Resume chat" }).click();
+    await device2Page.getByRole("link", { name: /Open chat with Rahel T\./ }).first().click();
+    await device2Page.getByText("I am listening calmly. Help on 991 is available.").waitFor();
+
+    await device2Page.getByRole("button", { name: "End and delete this conversation" }).click();
+    await device2Page.waitForURL(/\/connect$/);
+
+    await device2Ctx.close();
     await seekerCtx.close();
     await volunteerCtx.close();
-    console.log("ok connect_realtime_two_tab_chat_and_delete");
+    console.log("ok connect_realtime_two_tab_chat_2fa_resume_and_delete");
   }
 } finally {
   await browser.close();

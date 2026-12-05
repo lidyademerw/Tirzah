@@ -61,6 +61,10 @@ class Settings:
             self.connect_retention_days = max(1, int(os.environ.get("TIRZAH_CONNECT_RETENTION_DAYS", "7")))
         except ValueError:
             self.connect_retention_days = 7
+        try:
+            self.seeker_session_hours = max(1, int(os.environ.get("TIRZAH_SEEKER_SESSION_HOURS", "24")))
+        except ValueError:
+            self.seeker_session_hours = 24
         self.safeguarding_review_hook = os.environ.get("TIRZAH_SAFEGUARDING_HOOK_URL", "").strip()
 
 
@@ -84,5 +88,6 @@ def reload_settings() -> Settings:
     settings.connect_admin = fresh.connect_admin
     settings.demo_auth = fresh.demo_auth
     settings.connect_retention_days = fresh.connect_retention_days
+    settings.seeker_session_hours = fresh.seeker_session_hours
     settings.safeguarding_review_hook = fresh.safeguarding_review_hook
     return settings

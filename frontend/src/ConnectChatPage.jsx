@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { useTirzah } from "./App";
 import {
   connectReport,
+  createSeekerResumeCode,
   deleteConnectConversation,
+  endAndDeleteSeekerSession,
   endConnectConversation,
   fetchConnectMessages,
   quickExit,
@@ -18,8 +20,11 @@ export default function ConnectChatPage() {
   const { t, view } = useTirzah();
 
   const asVolunteer = searchParams.get("role") === "volunteer";
-  const volunteerToken = asVolunteer ? sessionStorage.getItem("tirzah_volunteer_token") || "" : "";
+  const volunteerToken = asVolunteer
+    ? sessionStorage.getItem("tirzah_vol_access") || sessionStorage.getItem("tirzah_volunteer_token") || ""
+    : "";
   const seekerSessionId = !asVolunteer ? view?.session_id || "" : "";
+  const seekerToken = !asVolunteer ? sessionStorage.getItem("tirzah_seeker_token") || "" : "";
 
   const [conversation, setConversation] = useState(null);
   const [actorRole, setActorRole] = useState(asVolunteer ? "volunteer" : "seeker");
@@ -28,6 +33,7 @@ export default function ConnectChatPage() {
   const [otherTyping, setOtherTyping] = useState(false);
   const [crisisGuidance, setCrisisGuidance] = useState("");
   const [volunteerPrompt, setVolunteerPrompt] = useState("");
+  const [resumeInfo, setResumeInfo] = useState(null);
   const [error, setError] = useState("");
   const [statusNotice, setStatusNotice] = useState("");
   const [wsConnected, setWsConnected] = useState(false);
@@ -68,9 +74,16 @@ export default function ConnectChatPage() {
   useEffect(() => {
     if (!id || (!seekerSessionId && !volunteerToken)) return undefined;
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const authParam = volunteerToken
-      ? `volunteer_token=${encodeURIComponent(volunteerToken)}`
-      : `session_id=${encodeURIComponent(seekerSessionId)}`;
+    let authParam = "";
+    if (volunteerToken) {
+      authParam = volunteerToken.includes(".")
+        ? `access_token=${encodeURIComponent(volunteerToken)}`
+        : `volunteer_token=${encodeURIComponent(volunteerToken)}`;
+    } else if (seekerToken) {
+      authParam = `seeker_token=${encodeURIComponent(seekerToken)}`;
+    } else {
+      authParam = `session_id=${encodeURIComponent(seekerSessionId)}`;
+    }
     const ws = new WebSocket(`${proto}//${window.location.host}/ws/connect/${encodeURIComponent(id)}?${authParam}`);
     wsRef.current = ws;
 
@@ -178,10 +191,28 @@ export default function ConnectChatPage() {
     }
   }
 
+  async function onSaveResumeCode() {
+    setError("");
+    try {
+      const data = await createSeekerResumeCode();
+      setResumeInfo(data);
+    } catch {
+      setError("Could not generate a resume code right now.");
+    }
+  }
+
   async function onDeleteNow() {
-    if (!seekerSessionId) return;
-    await deleteConnectConversation(id, seekerSessionId);
-    navigate("/connect");
+    try {
+      if (seekerToken || seekerSessionId) {
+        await deleteConnectConversation(id, seekerSessionId);
+      }
+      if (seekerToken) {
+        await endAndDeleteSeekerSession();
+        sessionStorage.removeItem("tirzah_seeker_token");
+      }
+    } finally {
+      navigate("/connect");
+    }
   }
 
   async function onReport() {
@@ -229,7 +260,16 @@ export default function ConnectChatPage() {
           <span>Text only (no images or files accepted). Auto-deletes 7 days after ending.</span>
         </div>
         <p>{t("connect_v2.limitations")}</p>
+        <p>Quick exit leaves immediately; it cannot erase browser history, notifications, or Telegram records.</p>
       </div>
+
+      {resumeInfo && (
+        <div className="card space-y-1.5 border-[var(--accent)] bg-raised p-4 text-sm">
+          <p className="font-semibold text-ink">Save this code to open your chat on another device:</p>
+          <p className="font-mono text-base font-bold text-ink">{resumeInfo.resume_code}</p>
+          <p className="text-xs text-muted">{resumeInfo.note}</p>
+        </div>
+      )}
 
       {conversation?.safeguarding_notice && (
         <p role="status" className="banner text-sm">
@@ -326,6 +366,11 @@ export default function ConnectChatPage() {
         {!asVolunteer && (
           <>
             {!locked && (
+              <button type="button" className="btn btn-ghost text-sm" onClick={onSaveResumeCode}>
+                Save my chat to another device
+              </button>
+            )}
+            {!locked && (
               <button type="button" className="btn btn-ghost text-sm" onClick={() => onEndOrBlock(true)}>
                 Block volunteer
               </button>
@@ -334,7 +379,7 @@ export default function ConnectChatPage() {
               Report volunteer
             </button>
             <button type="button" className="btn btn-exit text-sm" onClick={onDeleteNow}>
-              Delete conversation now
+              End and delete this conversation
             </button>
           </>
         )}

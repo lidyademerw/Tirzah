@@ -6,7 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
 
-from app.models import ConnectConversation, ConnectMessage, Volunteer, VolunteerContact
+from app.models import ConnectConversation, ConnectMessage, ConnectUser, Volunteer, VolunteerContact
+from services.connect_auth import generate_totp_secret, hash_password
 from services.connect_crypto import encrypt_secret, hash_volunteer_token
 
 DEMO_LABEL = "Demo data: fictional"
@@ -173,10 +174,17 @@ _DEMO_VOLUNTEERS = [
 ]
 
 
+def _demo_email(demo_token: str) -> str:
+    slug = demo_token.replace("demo-vol-", "")
+    return f"{slug}@demo.tirzah.local"
+
+
 def seed_connect_v2(db: Session, now: datetime | None = None) -> dict[str, int]:
-    """Idempotently seed 8 fictional volunteers and 2 fictional demo conversations."""
+    """Idempotently seed 8 fictional volunteers, auth accounts, and 2 fictional demo conversations."""
     moment = now or datetime.now(timezone.utc)
-    if db.query(Volunteer).filter(Volunteer.fictional.is_(True)).count() >= 8:
+    existing_vols = db.query(Volunteer).filter(Volunteer.fictional.is_(True)).order_by(Volunteer.id).all()
+    if len(existing_vols) >= 8:
+        _seed_demo_auth_users(db, existing_vols, moment)
         return {"volunteers": 0, "conversations": 0}
 
     created_volunteers: list[Volunteer] = []
@@ -222,6 +230,7 @@ def seed_connect_v2(db: Session, now: datetime | None = None) -> dict[str, int]:
         c1 = ConnectConversation(
             id="demo-conv-emotional-01",
             seeker_session_id="demo-seeker-session-01",
+            owner_key="demo-owner-01",
             volunteer_id=created_volunteers[0].id,
             seeker_alias="Demo Seeker A (Demo data: fictional)",
             for_minor=False,
@@ -233,6 +242,7 @@ def seed_connect_v2(db: Session, now: datetime | None = None) -> dict[str, int]:
         c2 = ConnectConversation(
             id="demo-conv-legal-02",
             seeker_session_id="demo-seeker-session-02",
+            owner_key="demo-owner-02",
             volunteer_id=created_volunteers[1].id,
             seeker_alias="Demo Helper B (Demo data: fictional)",
             for_minor=False,
@@ -273,5 +283,40 @@ def seed_connect_v2(db: Session, now: datetime | None = None) -> dict[str, int]:
         )
         conv_count = 2
 
+    _seed_demo_auth_users(db, created_volunteers, moment)
     db.commit()
     return {"volunteers": len(created_volunteers), "conversations": conv_count}
+
+
+def _seed_demo_auth_users(db: Session, volunteers: list[Volunteer], moment: datetime) -> None:
+    if db.query(ConnectUser).filter(ConnectUser.fictional.is_(True)).count():
+        return
+    vol_pw_hash = hash_password("TirzahDemo#2026")
+    for item, vol in zip(_DEMO_VOLUNTEERS, volunteers):
+        db.add(
+            ConnectUser(
+                role="volunteer",
+                email_or_phone=_demo_email(item["demo_token"]),
+                password_hash=vol_pw_hash,
+                mfa_secret_encrypted=encrypt_secret(generate_totp_secret()),
+                status=vol.status,
+                last_verified_at=vol.last_verified_at,
+                volunteer_id=vol.id,
+                fictional=True,
+                created_at=moment,
+            )
+        )
+    db.add(
+        ConnectUser(
+            role="admin",
+            email_or_phone="admin@demo.tirzah.local",
+            password_hash=hash_password("TirzahAdmin#2026"),
+            mfa_secret_encrypted=encrypt_secret(generate_totp_secret()),
+            status="approved",
+            last_verified_at=moment,
+            volunteer_id=None,
+            fictional=True,
+            created_at=moment,
+        )
+    )
+    db.commit()

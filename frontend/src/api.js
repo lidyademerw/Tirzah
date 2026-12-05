@@ -4,10 +4,25 @@ import { clearPlace } from "./location/placeMemory";
 // The browser keeps only a session id. It never sends a name, a phone number,
 // a story, or a file. Links are posted to one endpoint and then forgotten here.
 
+function readCookie(name) {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
 async function request(path, options = {}) {
+  const csrf = readCookie("tirzah_csrf");
+  const seekerTok = sessionStorage.getItem("tirzah_seeker_token") || "";
+  const headers = {
+    "Content-Type": "application/json",
+    ...(csrf ? { "X-CSRF-Token": csrf } : {}),
+    ...(seekerTok ? { "X-Seeker-Token": seekerTok } : {}),
+    ...(options.headers || {}),
+  };
   const response = await fetch(path, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    credentials: "include",
     ...options,
+    headers,
   });
   if (!response.ok) {
     const error = new Error("request");
@@ -296,14 +311,103 @@ export async function quickExit(sessionId) {
     // The page still leaves. The note on screen already says this is a request.
   }
   sessionStorage.removeItem("tirzah_session");
+  sessionStorage.removeItem("tirzah_seeker_token");
   sessionStorage.removeItem("tirzah_connect_desk");
   sessionStorage.removeItem("tirzah_connect_admin");
   sessionStorage.removeItem("tirzah_volunteer_token");
+  sessionStorage.removeItem("tirzah_vol_access");
+  sessionStorage.removeItem("tirzah_vol_refresh");
+  sessionStorage.removeItem("tirzah_adm_access");
+  sessionStorage.removeItem("tirzah_adm_refresh");
   sessionStorage.removeItem("tirzah_role");
   sessionStorage.removeItem("tirzah_role_kind");
   clearRemembered();
   clearPlace();
   window.location.replace("https://www.bbc.com/weather");
+}
+
+function authHeader(token) {
+  if (!token) return {};
+  return token.includes(".") ? { Authorization: `Bearer ${token}` } : { "X-Volunteer-Token": token };
+}
+
+export async function solvePowChallenge() {
+  const { challenge, difficulty_prefix = "00" } = await request("/api/auth/challenge");
+  if (!window?.crypto?.subtle) return { pow_challenge: challenge, pow_solution: "0" };
+  const enc = new TextEncoder();
+  for (let i = 0; i < 20000; i += 1) {
+    const sol = String(i);
+    const buf = await window.crypto.subtle.digest("SHA-256", enc.encode(`${challenge}:${sol}`));
+    const hex = Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    if (hex.startsWith(difficulty_prefix)) {
+      return { pow_challenge: challenge, pow_solution: sol };
+    }
+  }
+  return { pow_challenge: challenge, pow_solution: "0" };
+}
+
+export function createSeekerAuthSession(nickname = "") {
+  return request("/api/auth/seeker/session", {
+    method: "POST",
+    body: JSON.stringify({ nickname }),
+  });
+}
+
+export function getSeekerAuthMe() {
+  return request("/api/auth/seeker/me");
+}
+
+export function createSeekerResumeCode() {
+  return request("/api/auth/seeker/resume-code", { method: "POST", body: "{}" });
+}
+
+export function useSeekerResumeCode(resumeCode, nickname = "") {
+  return request("/api/auth/seeker/resume", {
+    method: "POST",
+    body: JSON.stringify({ resume_code: resumeCode, nickname }),
+  });
+}
+
+export function endAndDeleteSeekerSession() {
+  return request("/api/auth/seeker/end-delete", { method: "POST", body: "{}" });
+}
+
+export function authLogin(emailOrPhone, password) {
+  return request("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email_or_phone: emailOrPhone, password }),
+  });
+}
+
+export function authVerifyMfa(mfaTicket, code) {
+  return request("/api/auth/mfa/verify", {
+    method: "POST",
+    body: JSON.stringify({ mfa_ticket: mfaTicket, code }),
+  });
+}
+
+export function authRefresh(refreshToken = null) {
+  return request("/api/auth/refresh", {
+    method: "POST",
+    body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
+  });
+}
+
+export function authLogout(refreshToken = null) {
+  return request("/api/auth/logout", {
+    method: "POST",
+    body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
+  });
+}
+
+export function authLogoutAll(accessToken) {
+  return request("/api/auth/logout-all", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}` },
+    body: "{}",
+  });
 }
 
 // TIRZAH Connect v2 API helpers
@@ -327,14 +431,14 @@ export function createConnectContactRequest(body) {
 export function respondConnectRequest(requestId, accept, volunteerToken) {
   return request(`/api/connect/requests/${encodeURIComponent(requestId)}/respond`, {
     method: "POST",
-    headers: { "X-Volunteer-Token": volunteerToken },
+    headers: authHeader(volunteerToken),
     body: JSON.stringify({ accept }),
   });
 }
 
 export function revealConnectContact(requestId, sessionId) {
   return request(`/api/connect/requests/${encodeURIComponent(requestId)}/contact`, {
-    headers: { "X-Session-Id": sessionId },
+    headers: sessionId ? { "X-Session-Id": sessionId } : {},
   });
 }
 
@@ -343,16 +447,14 @@ export function createConnectConversation(body) {
 }
 
 export function fetchConnectMessages(conversationId, { sessionId, volunteerToken } = {}) {
-  const headers = {};
+  const headers = authHeader(volunteerToken);
   if (sessionId) headers["X-Session-Id"] = sessionId;
-  if (volunteerToken) headers["X-Volunteer-Token"] = volunteerToken;
   return request(`/api/connect/conversations/${encodeURIComponent(conversationId)}/messages`, { headers });
 }
 
 export function sendConnectMessage(conversationId, body, { sessionId, volunteerToken } = {}) {
-  const headers = {};
+  const headers = authHeader(volunteerToken);
   if (sessionId) headers["X-Session-Id"] = sessionId;
-  if (volunteerToken) headers["X-Volunteer-Token"] = volunteerToken;
   return request(`/api/connect/conversations/${encodeURIComponent(conversationId)}/messages`, {
     method: "POST",
     headers,
@@ -361,9 +463,8 @@ export function sendConnectMessage(conversationId, body, { sessionId, volunteerT
 }
 
 export function endConnectConversation(conversationId, { sessionId, volunteerToken, blockVolunteer = false } = {}) {
-  const headers = {};
+  const headers = authHeader(volunteerToken);
   if (sessionId) headers["X-Session-Id"] = sessionId;
-  if (volunteerToken) headers["X-Volunteer-Token"] = volunteerToken;
   return request(`/api/connect/conversations/${encodeURIComponent(conversationId)}/end`, {
     method: "POST",
     headers,
@@ -374,7 +475,7 @@ export function endConnectConversation(conversationId, { sessionId, volunteerTok
 export function deleteConnectConversation(conversationId, sessionId) {
   return request(`/api/connect/conversations/${encodeURIComponent(conversationId)}`, {
     method: "DELETE",
-    headers: { "X-Session-Id": sessionId },
+    headers: sessionId ? { "X-Session-Id": sessionId } : {},
     keepalive: true,
   });
 }
@@ -384,19 +485,20 @@ export function registerConnectVolunteer(body) {
 }
 
 export function getVolunteerDashboard(volunteerToken) {
-  return request("/api/volunteers/me", { headers: { "X-Volunteer-Token": volunteerToken } });
+  return request("/api/volunteers/me", { headers: authHeader(volunteerToken) });
 }
 
 export function patchVolunteerDashboard(volunteerToken, body) {
   return request("/api/volunteers/me", {
     method: "PATCH",
-    headers: { "X-Volunteer-Token": volunteerToken },
+    headers: authHeader(volunteerToken),
     body: JSON.stringify(body),
   });
 }
 
 function connectAdminHeaders(token) {
   if (!token) return {};
+  if (token.includes(".")) return { Authorization: `Bearer ${token}` };
   return token.startsWith("adm") || !token.includes("-") ? { "X-Connect-Token": token } : { "X-Role-Token": token, "X-Connect-Token": token };
 }
 
@@ -415,6 +517,12 @@ export function patchAdminVolunteer(token, id, body) {
 export function freezeAdminConversation(token, conversationId) {
   return request(`/api/admin/conversations/${encodeURIComponent(conversationId)}/freeze`, {
     method: "POST",
+    headers: connectAdminHeaders(token),
+  });
+}
+
+export function adminInspectReportedMessages(token, conversationId) {
+  return request(`/api/admin/conversations/${encodeURIComponent(conversationId)}/messages`, {
     headers: connectAdminHeaders(token),
   });
 }
