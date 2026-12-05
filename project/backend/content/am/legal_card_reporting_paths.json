@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_reporting_paths",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "መንገዶች",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ሰዎች ስለ መደበኛ አቤቱታ መንገዶች ይጠይቃሉ። መንገዶቹ ከቦታ ቦታ ይለያያሉ። ይህ ገጽ አንዱን አይጠቅስም። ጠበቃ ምን መጠየቅ እንደሚችሉ ሊያስረዳ ይችላል።"
+    }
+  ]
+}

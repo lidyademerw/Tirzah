@@ -1,0 +1,19 @@
+{
+  "topic": "time_sensitive_care",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ባዶ ቦታ",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW አንዳንድ እንክብካቤ ጊዜ ይፈልጋል። ይህ ገጽ የትኛውን እንክብካቤ እንደሆነ አይልም። ስንት ሰዓት እንደሆነ አይልም።"
+    },
+    {
+      "heading": "ማን ሊሞላው ይችላል",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW እነዚህ እውነታዎች ከመታየታቸው በፊት ክሊኒሽያን ሊገመግማቸው ይገባል። እስከዚያው የሚያምኑትን የጤና አገልግሎት ይጠይቁ።"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_protection_orders",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "ጥያቄ እንጂ ደረጃ አይደለም",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW አንዳንድ ቦታዎች ግንኙነት እንዲገደብ የመጠየቅ መንገድ አላቸው። ይህ ገጽ ለእርስዎ መኖሩን አይልም። እንዴት መጠየቅ እንዳለበት አይልም። ጠበቃ በቀላል ቃላት ሊያስረዳ ይችላል።"
+    }
+  ]
+}

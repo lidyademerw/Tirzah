@@ -1,0 +1,52 @@
+{
+  "id": "criminal-code-domestic-violence-en",
+  "title": "Ethiopian Criminal Code — Domestic Violence (Article 564 & Articles 555-560)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Criminal Code of the Federal Democratic Republic of Ethiopia (Proclamation No. 414/2004)",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://justice.gov.et/en/laws/",
+    "document_date": "2005-05-09"
+  },
+  "provisions": [
+    "Criminal Code Article 564",
+    "Criminal Code Articles 555-560"
+  ],
+  "topics": [
+    "domestic_violence",
+    "women_rights"
+  ],
+  "keywords": [
+    "domestic violence",
+    "partner",
+    "spouse",
+    "husband",
+    "wife",
+    "abuse",
+    "assault",
+    "injury",
+    "article 564",
+    "mental harm"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Under Article 564 of the Ethiopian Criminal Code (titled 'Violence Against a Marriage Partner or a Person Cohabiting in an Irregular Union'), inflicting violence upon a spouse or a partner living together in an irregular union that causes common or grave injury to physical or mental health is a criminal offense. Article 564 cross-references and applies the penalties set out in Articles 555 to 560 (which govern grave willful injury, common willful injury, and assault).\n\nPlain Explanation: Ethiopian law recognizes that violence committed by a husband, wife, or cohabiting partner is not merely a private family dispute—causing physical harm or mental health injury to an intimate partner carries criminal liability under federal law."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "Someone experiencing domestic violence may seek immediate medical care (including a medical examination record for documenting injuries), report the violence to a police station or public prosecutor, pursue separation, maintenance, or custody relief under the applicable Federal or Regional Family Code, or consult legal aid desks (such as Ministry of Justice Free Legal Aid or EWLA) for free guidance."
+    }
+  ]
+}

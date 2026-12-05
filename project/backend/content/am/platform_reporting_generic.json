@@ -1,0 +1,23 @@
+{
+  "topic": "platform_reporting_generic",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "እያንዳንዱን መድረክ ያረጋግጡ",
+      "body": "TODO_REVIEW የሪፖርት ደረጃዎች በመተግበሪያ እና በድረ ገጽ ይለያያሉ። ይህ ገጽ ቁልፎችን አይጠቅስም። የተሳሳተ ስም ጊዜ ሊያባክን ይችላል።"
+    },
+    {
+      "heading": "የባዶ ቦታ ደረጃዎች",
+      "body": "TODO_REVIEW አስቀድመው የሚጠቀሙትን መተግበሪያ ወይም ድረ ገጽ ይክፈቱ። በዚያ ገጽ ላይ የእርዳታ ወይም የሪፖርት መግቢያ ይፈልጉ። ከመንካትዎ በፊት ስሙን ያንብቡ። ስሙ የጠበቁት ካልሆነ ያቁሙ።"
+    },
+    {
+      "heading": "ገደብ",
+      "body": "TODO_REVIEW እነዚህ ቃላት በመድረኩ ላይ ሊረጋገጡ ይገባል። ይህ ገጽ ሪፖርት ሌሎች የሚያዩትን እንደሚቀይር አይቃልም።"
+    }
+  ]
+}

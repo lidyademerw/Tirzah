@@ -1,0 +1,54 @@
+{
+  "id": "labour-proclamation-youth-harassment-en",
+  "title": "Labour Proclamation No. 1156/2019 — Child Labour & Workplace Sexual Harassment (Articles 14, 27, 89, 90)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Labour Proclamation No. 1156/2019",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://www.ilo.org/dyn/natlex/natlex4.detail?p_isn=109825",
+    "document_date": "2019-09-05"
+  },
+  "provisions": [
+    "Labour Proclamation Article 14(1)(h) & 14(2)(h)",
+    "Labour Proclamation Article 27(1)(i)",
+    "Labour Proclamation Article 89(1)-(5)",
+    "Labour Proclamation Article 90"
+  ],
+  "topics": [
+    "child_protection",
+    "workplace_rights",
+    "harassment"
+  ],
+  "keywords": [
+    "workplace",
+    "sexual harassment",
+    "child labour",
+    "child labor",
+    "child exploitation",
+    "young worker",
+    "minimum age",
+    "article 89",
+    "article 14"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Workplace Sexual Harassment: Article 14(1)(h) makes it unlawful for an employer—and Article 14(2)(h) prohibits any worker—from committing sexual harassment or sexual violence at the workplace. Under Article 27(1)(i), sexual harassment or violence is grounds for termination of employment without notice. If an employer fails to take action after a worker reports harassment, the law allows the worker to leave with severance pay plus compensation.\n\nChild Labour & Young Workers: Under Article 89(1)–(2), employing anyone under 15 years of age is strictly prohibited. Workers aged 15 to 17 ('young workers') are protected under Articles 89(3)–(4) from work endangering life or health (heavy lifting, underground mines, electrical plants, sewers/tunnels) and under Article 90 are limited to 7 working hours per day."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "For workplace harassment or unlawful child employment, workers or guardians may report to the Ministry of Labor and Skills / regional labour inspection offices, human resources or internal disciplinary committees, Labour Relations Boards, police (if criminal acts occurred), or legal aid desks such as EWLA."
+    }
+  ]
+}

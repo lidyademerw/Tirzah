@@ -1,0 +1,19 @@
+{
+  "topic": "shield_stalking",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Watching",
+      "body": "TODO_REVIEW You may notice someone watching places you go, or checking on you. This page does not track anyone."
+    },
+    {
+      "heading": "Support",
+      "body": "TODO_REVIEW A service you trust can help you think about a next step. This page does not say you will be free from harm."
+    }
+  ]
+}

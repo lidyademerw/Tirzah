@@ -1,0 +1,63 @@
+{
+  "id": "international-conventions-ethiopia",
+  "legislation": "International & Regional Human Rights Conventions Ratified by Ethiopia",
+  "short_name": "Ratified International Conventions (CRC, ACRWC, CEDAW, Maputo, ICCPR)",
+  "proclamation_number": "Ratified under FDRE Constitution Article 9(4)",
+  "document_date": "2018-07-01",
+  "version": 1,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "international_ratified",
+    "region": null
+  },
+  "issuer": "United Nations & African Union (ratified by Ethiopia)",
+  "source_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child",
+  "status_note": "Ethiopia has ratified the CRC (1991), ACRWC (2002), CEDAW (1981), ICCPR (1993), and Maputo Protocol (Proclamation No. 1082/2018). Under FDRE Constitution Article 9(4), ratified treaties form an integral part of Ethiopian law.",
+  "sections": [
+    {
+      "section_id": "intl-crc-acrwc-children",
+      "article": "UN CRC (Articles 3, 19, 32, 34) & African Children's Charter ACRWC (Articles 15, 16, 21)",
+      "subsections": ["UN CRC Art. 3, 19, 32, 34", "ACRWC Art. 15, 16, 21"],
+      "title": "International and African Child Protection Conventions Ratified by Ethiopia",
+      "topics": ["child_protection", "child_labour", "forced_marriage", "international_treaties"],
+      "keywords": [
+        "crc", "uncrc", "convention on the rights of the child", "acrwc", "african charter",
+        "child abuse", "child labour", "child marriage", "article 19", "article 16", "article 21",
+        "article 32", "article 34", "ratified", "international",
+        "ዓለም አቀፍ", "ሕፃናት መብት ኮንቬንሽን"
+      ],
+      "direct_text": "1) UN Convention on the Rights of the Child (CRC — ratified by Ethiopia on 9 December 1991, Proclamation No. 10/1992; source: https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child): Article 3 makes the best interests of the child a primary consideration; Article 19 requires States Parties to protect children from all forms of physical or mental violence, injury, abuse, neglect, maltreatment, or exploitation while in the care of parents, legal guardians, or any other person; Article 32 protects children from economic exploitation and hazardous work; Article 34 requires protection from all forms of sexual exploitation and sexual abuse.\n2) African Charter on the Rights and Welfare of the Child (ACRWC — ratified by Ethiopia on 2 October 2002; source: https://au.int/en/treaties/african-charter-rights-and-welfare-child): Article 15 protects children from all forms of economic exploitation and hazardous work; Article 16 obliges States to take specific legislative, administrative, social, and educational measures to protect children from all forms of torture, inhuman or degrading treatment, physical or mental injury or abuse, neglect, maltreatment, and sexual abuse; Article 21 requires elimination of harmful social and cultural practices affecting children's welfare, including explicit prohibition of child marriage (setting 18 as minimum marriage age).",
+      "plain_explanation": "Because Ethiopia ratified both the UN CRC and the African Children's Charter, FDRE Constitution Article 9(4) makes their child-protection standards part of the law of the land, and Article 13(2) requires courts and officials to interpret children's constitutional rights consistently with these treaties.",
+      "why_it_matters": "International and regional treaties fill interpretive gaps—for example, reinforcing that all forms of violence or harmful traditional practices against children are incompatible with Ethiopia's binding legal commitments.",
+      "related_provisions": [
+        "FDRE Constitution Articles 9(4), 13(2), and 36",
+        "Criminal Code Articles 576, 626, 627, and 648",
+        "Labour Proclamation No. 1156/2019 Articles 89-90"
+      ],
+      "human_support": "Ethiopian Human Rights Commission (EHRC), Women and Children Affairs bureaus, and police Child Protection units.",
+      "section_source_url": "https://au.int/en/treaties/african-charter-rights-and-welfare-child"
+    },
+    {
+      "section_id": "intl-cedaw-maputo-iccpr",
+      "article": "CEDAW (1981), Maputo Protocol (Proclamation No. 1082/2018), & ICCPR (1993)",
+      "subsections": ["CEDAW", "Maputo Protocol (Proc. 1082/2018)", "ICCPR Art. 7"],
+      "title": "International and Regional Treaties Protecting Women and Personal Integrity",
+      "topics": ["women_rights", "domestic_violence", "bodily_harm", "forced_marriage", "international_treaties"],
+      "keywords": [
+        "cedaw", "maputo protocol", "1082/2018", "iccpr", "torture", "gender based violence",
+        "discrimination against women", "ratified", "international treaties",
+        "የሴቶች መብት", "ማፑቶ ፕሮቶኮል"
+      ],
+      "direct_text": "Ethiopia ratified the UN Convention on the Elimination of All Forms of Discrimination against Women (CEDAW, 1981; https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-elimination-all-forms-discrimination-against-women), acceded to the International Covenant on Civil and Political Rights (ICCPR, 1993; Article 7 prohibits torture and cruel, inhuman or degrading treatment; https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights), and ratified the Protocol to the African Charter on Human and Peoples' Rights on the Rights of Women in Africa (Maputo Protocol) via Proclamation No. 1082/2018 (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-women-africa).",
+      "plain_explanation": "These ratified treaties bind Ethiopia to eliminate gender discrimination, protect women from domestic and sexual violence, end harmful traditional practices, and uphold freedom from cruel or degrading treatment. Note that Ethiopia's ratification of the Maputo Protocol included specific interpretive declarations/reservations recorded in Proclamation No. 1082/2018—check the official ratification text if a question turns on a narrow reservation.",
+      "why_it_matters": "They reinforce FDRE Constitution Articles 18, 25, and 35 and guide judicial interpretation under Article 13(2).",
+      "related_provisions": [
+        "FDRE Constitution Articles 9(4), 13(2), 18, 25, and 35",
+        "Criminal Code Articles 561-570, 564, 587, and 620"
+      ],
+      "human_support": "Ethiopian Human Rights Commission (EHRC), EWLA, and Ministry of Justice Free Legal Aid.",
+      "section_source_url": "https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-women-africa"
+    }
+  ]
+}

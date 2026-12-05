@@ -1,0 +1,19 @@
+{
+  "topic": "shield_stalking",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "መከታተል",
+      "body": "TODO_REVIEW አንድ ሰው የሚሄዱባቸውን ቦታዎች እየተመለከተ ወይም እየፈተሸዎት ሊሆን ይችላል። ይህ ገጽ ማንንም አይከታተልም።"
+    },
+    {
+      "heading": "ድጋፍ",
+      "body": "TODO_REVIEW የሚያምኑት አገልግሎት ቀጣይ እርምጃን ከእርስዎ ጋር ሊያስብ ይችላል። ይህ ገጽ ከጉዳት ነጻ እንደሚሆኑ አይልም።"
+    }
+  ]
+}

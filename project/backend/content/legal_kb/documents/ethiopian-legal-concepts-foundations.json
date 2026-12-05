@@ -1,0 +1,45 @@
+{
+  "id": "ethiopian-legal-concepts-foundations",
+  "legislation": "Ethiopian Legal System Foundations — FDRE Constitution (Proc. No. 1/1995), Criminal Code (Proc. No. 414/2004), and Revised Family Code (Proc. No. 213/2000)",
+  "short_name": "Ethiopian Legal Foundations",
+  "proclamation_number": "Proclamations No. 1/1995, 414/2004, and 213/2000",
+  "document_date": "2005-05-09",
+  "version": 1,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://www.refworld.org/legal/legislation/natlegbod/1995/en/18206",
+  "status_note": "Core structural principles of Ethiopian federal constitutional, criminal, and family law.",
+  "sections": [
+    {
+      "section_id": "concept-constitutional-right-vs-criminal-offence",
+      "article": "Constitutional Rights (FDRE Constitution Ch. 3) vs. Criminal Offences (Criminal Code Proc. No. 414/2004)",
+      "subsections": [
+        "FDRE Constitution Articles 9(1), 13(1), 16, 35, 36",
+        "Criminal Code Articles 1, 2, 23, 555-560, 564, 576"
+      ],
+      "title": "Difference Between a Constitutional Right and a Criminal Offence in Ethiopia",
+      "topics": ["legal_concepts", "constitution", "bodily_harm", "child_protection", "domestic_violence"],
+      "keywords": [
+        "constitutional right", "criminal offence", "criminal offense", "difference between",
+        "constitutional vs criminal", "fundamental right", "crime", "offence", "offense",
+        "civil remedy", "penalty", "article 9", "article 13", "criminal code",
+        "ሕገ-መንግሥታዊ መብት", "የወንጀል ድርጊት", "ልዩነት", "መብትና ወንጀል",
+        "mirga heeraa", "yakka"
+      ],
+      "direct_text": "1) Constitutional Rights (FDRE Constitution, Proclamation No. 1/1995, Articles 9(1), 13(1), and Chapter Three): A constitutional right is a supreme fundamental guarantee (such as Article 16 protection against bodily harm, Article 35 women's equality, or Article 36 children's rights) binding on all legislative, executive, and judicial organs, invalidating any conflicting law or custom (Article 9(1)).\n2) Criminal Offences (Criminal Code, Proclamation No. 414/2004): Under the principle of legality (Criminal Code Article 2), a criminal offence is a specific act or omission defined by a criminal statute as a crime and carrying a specific criminal punishment (imprisonment or fine) prosecuted by the State (or upon complaint where specified).\n3) Civil / Family Remedies (Revised Family Code, Proclamation No. 213/2000): Separate from criminal punishment, civil and family laws allow individuals to seek court remedies such as marriage annulment, divorce, child custody, maintenance, or civil compensation.",
+      "plain_explanation": "Think of a constitutional right as the highest protective promise—it sets the baseline rule that the government must respect and enforce, and that no lower law or custom can violate (for example, Constitution Article 36 says every child has the right to be free from exploitation and institutional corporal punishment). A criminal offence, by contrast, is a specific punishable crime written in the Criminal Code or a criminal proclamation with exact elements and penalties (for example, Criminal Code Article 576 makes maltreating or neglecting a child a punishable crime, and Article 564 makes domestic violence a crime). One harmful act—such as child abuse, forced marriage, or domestic violence—can violate a constitutional right AND constitute a criminal offence AND give rise to civil/family-law remedies at the same time.",
+      "why_it_matters": "Understanding this distinction explains why the Constitution states broad protections and limits state/customary power, while the Criminal Code defines exact crimes and penalties and the Family Code provides personal remedies like annulment or custody.",
+      "related_provisions": [
+        "FDRE Constitution Articles 9(1), 13(1), 16, 35, and 36",
+        "Criminal Code Articles 555-560, 564, 576, 587, 620, and 648",
+        "Revised Family Code Articles 6, 7, 13, and 75-81"
+      ],
+      "human_support": "For general rights questions or human-rights complaints, contact EHRC; for criminal offences, police or public prosecutors; for individual legal strategy, consult a qualified Ethiopian lawyer or free legal aid (MoJ Free Legal Aid / EWLA)."
+    }
+  ]
+}

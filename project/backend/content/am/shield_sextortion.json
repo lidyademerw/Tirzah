@@ -1,0 +1,19 @@
+{
+  "topic": "shield_sextortion",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ማቆም",
+      "body": "TODO_REVIEW አንድ ሰው ገንዘብ ወይም ተጨማሪ ምስል ካልተላከ ምስል እንደሚያጋራ ሊያስፈራራ ይችላል። ሁለቱንም መላክ አይገባዎትም። ይህ ገጽ ምን እንደተፈጸመ አይወስንም።"
+    },
+    {
+      "heading": "መምረጥ የሚችሉት",
+      "body": "TODO_REVIEW ግንኙነትን ማቆም ይችላሉ። የመረጡትን በራስዎ መሣሪያ ማቆየት ይችላሉ። ምስል ወደ ትርዛህ አትላኩ። የሚያምኑት አገልግሎት ከእርስዎ ጋር ሊያወራ ይችላል። ይህ ገጽ ውጤት አይቃልም።"
+    }
+  ]
+}

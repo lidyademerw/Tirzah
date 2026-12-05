@@ -1,0 +1,23 @@
+{
+  "topic": "evidence_checklist_general",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "እርስዎ የሚያዙት ዝርዝር",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ይህ ለራስዎ ሊያዙት የሚችሉት ዝርዝር ነው። መደምደሚያ አይደለም። ትርዛህ የምታስቀምጠው መዝገብ አይደለም።"
+    },
+    {
+      "heading": "ምርጫዎች",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW የራስዎን ማስታወሻ ማቆየት ይችላሉ። መልዕክቶችን በመሣሪያዎ ማቆየት ይችላሉ። የጤና ጉብኝት መምረጥ ይችላሉ። ስልኮችን ከመስመር ውጭ ማቆየት ይችላሉ። ልብስ ማቆየት ይችላሉ። የማያ ገጽ መዝገብ ከመስመር ውጭ ማቆየት ይችላሉ።"
+    },
+    {
+      "heading": "ግዴታ የለም",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ከእነዚህ አንዱንም ማድረግ አይገባዎትም። አንዱን መዝለል አይወቅስዎትም። ጠበቃ አንድ ምርጫ ምን ሊል እንደሚችል ሊያስረዳ ይችላል። ይህ ገጽ አያስረዳም።"
+    }
+  ]
+}

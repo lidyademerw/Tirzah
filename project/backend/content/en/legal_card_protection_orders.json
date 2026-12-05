@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_protection_orders",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "A question, not a step",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW Some places have a way to ask that contact be limited. This page does not say whether that exists for you. This page does not say how to ask. A lawyer can explain it in plain words."
+    }
+  ]
+}

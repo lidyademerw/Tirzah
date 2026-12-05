@@ -1,0 +1,23 @@
+{
+  "topic": "what_to_expect_at_facility",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Not a real facility",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW This page does not describe a real clinic or a real hospital. Steps differ from place to place."
+    },
+    {
+      "heading": "Questions you can ask",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW You can ask what will happen before it happens. You can pause. You can ask for a woman clinician where one is available. You can bring a person you trust."
+    },
+    {
+      "heading": "Choice",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW You do not have to agree to every step. You can leave. This page does not promise how the visit will go."
+    }
+  ]
+}

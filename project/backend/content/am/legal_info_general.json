@@ -1,0 +1,23 @@
+{
+  "topic": "legal_info_general",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "ጠበቃ ሊያስረዳ የሚችለው",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ጠበቃ አማራጮችን በቀላል ቃላት ሊያስረዳ ይችላል። ይህ ገጽ ደንብ አይጠቅስም። ምን ውጤት እንደሚጠበቅ አይልም።"
+    },
+    {
+      "heading": "መደበኛ አቤቱታ መንገዶች",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW መደበኛ መንገድ ከቦታ ቦታ ይለያያል። ይህ ገጽ ቢሮ አይጠቅስም። ቅጽ አይገልጽም። ጠበቃ የትኞቹን መንገዶች መጠየቅ እንደሚችሉ ሊያስረዳ ይችላል።"
+    },
+    {
+      "heading": "ቀላል ቋንቋ",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW አጭር ቃላት መጠየቅ ይችላሉ። አንድ ቃል ምን ማለት እንደሆነ መጠየቅ ይችላሉ። እረፍት መጠየቅ ይችላሉ። ከፈለጉ ረዳት ማምጣት ይችላሉ።"
+    }
+  ]
+}

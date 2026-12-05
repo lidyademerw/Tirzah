@@ -1,0 +1,23 @@
+{
+  "topic": "what_to_expect_at_facility",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "እውነተኛ ተቋም አይደለም",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW ይህ ገጽ እውነተኛ ክሊኒክ ወይም ሆስፒታል አይገልጽም። ደረጃዎች ከቦታ ቦታ ይለያያሉ።"
+    },
+    {
+      "heading": "መጠየቅ የሚችሉት ጥያቄዎች",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW ከመደረጉ በፊት ምን እንደሚሆን መጠየቅ ይችላሉ። ማቆም ይችላሉ። ሴት ክሊኒሽያን ባለበት መጠየቅ ይችላሉ። የሚያምኑትን ሰው ማምጣት ይችላሉ።"
+    },
+    {
+      "heading": "ምርጫ",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW እያንዳንዱን ደረጃ መቀበል አይገባዎትም። መሄድ ይችላሉ። ይህ ገጽ ጉብኝቱ እንዴት እንደሚሆን አይቃልም።"
+    }
+  ]
+}

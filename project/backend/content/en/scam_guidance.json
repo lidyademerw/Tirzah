@@ -1,0 +1,19 @@
+{
+  "topic": "scam_guidance",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "A demand for money",
+      "body": "TODO_REVIEW A message may ask for money to stop a threat, or to unlock an account. This page does not decide that the message is a scam."
+    },
+    {
+      "heading": "What you do not owe",
+      "body": "TODO_REVIEW You do not have to send money. You do not have to send an image. This page does not promise that money already sent will come back."
+    }
+  ]
+}

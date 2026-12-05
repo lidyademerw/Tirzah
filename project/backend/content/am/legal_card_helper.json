@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_helper",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "ከእርስዎ ጋር ያለ ሰው",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ረዳት ከእርስዎ ጋር እንዲመጣ መጠየቅ ይችላሉ። ረዳቱ ለእርስዎ አይወስንም። ረዳቱ ውጭ እንዲጠብቅ መጠየቅ ይችላሉ። ሀሳብዎን መቀየር ይችላሉ።"
+    }
+  ]
+}

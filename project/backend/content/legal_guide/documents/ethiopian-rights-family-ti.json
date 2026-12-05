@@ -1,0 +1,55 @@
+{
+  "id": "ethiopian-rights-family-ti",
+  "title": "ሕገ-መንግሥቲ ኢትዮጵያ፣ ሕጊ ገበንን ሕጊ ስድራቤትን — መሰላት ደቂ ኣንስትዮ፣ ሕፃናትን ሓለዋ ካብ ዓመጽን",
+  "language": "ti",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": true,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "ሕገ-መንግሥቲ ኢፌዴሪ (1/1995)፣ ሕጊ ገበን (414/2004)፣ ዝተመሓየሸ ሕጊ ስድራቤት (213/2000)",
+    "issuer": "ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ ኢትዮጵያ",
+    "url": "https://www.refworld.org/legal/legislation/natlegbod/1995/en/18206",
+    "document_date": "1995-08-21"
+  },
+  "provisions": [
+    "ሕገ-መንግሥቲ ዓንቀጽ 35(1)-(4)",
+    "ሕገ-መንግሥቲ ዓንቀጽ 36(1)(d)-(e)",
+    "ሕጊ ገበን ዓንቀጽ 564, 587, 648, 620, 625",
+    "ሕጊ ስድራቤት ዓንቀጽ 6 & 7"
+  ],
+  "topics": [
+    "women_rights",
+    "child_protection",
+    "domestic_violence",
+    "forced_marriage",
+    "family_law",
+    "harassment"
+  ],
+  "keywords": [
+    "ደቂ ኣንስትዮ",
+    "ሕፃናት",
+    "ዓመጽ",
+    "መርዓ",
+    "ሕጊ",
+    "ትንኮሳ",
+    "ዓንቀጽ"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "መተሓሳሰቢ ትርጉም፦ እዚ ጽሑፍ ካብ ወግዓዊ ናይ ፌዴራል ሕግታት ዝተተርጎመ ሓፈሻዊ ሓበሬታ እዩ።\n\n• መሰል ደቂ ኣንስትዮ (ሕገ-መንግሥቲ ዓንቀጽ 35)፦ ደቂ ኣንስትዮ ምስ ደቂ ተባዕትዮ ማዕረ መሰልን ሓለዋን ኣለወን፤ መንግሥቲ ድማ ንደቂ ኣንስትዮ ዝጎድኡ ጎዳእቲ ልምድታት ክውግድ ግዴታ ኣለዎ።\n• ሓለዋ ሕፃናት (ሕገ-መንግሥቲ ዓንቀጽ 36)፦ ሕፃናት ካብ ዘይሕጋዊ ጉልበት ብዝበዛ፣ ሓደገኛ ስራሕን ኣካላዊ መቕጻዕትን ናይ ምሕላው መሰል ኣለዎም።\n• ዓመጽ ኣብ ውሽጢ ገዛን ብግዲ መርዓን (ሕጊ ገበን ዓንቀጽ 564, 587, 648፤ ሕጊ ስድራቤት ዓንቀጽ 6-7)፦ ኣብ ልዕሊ መጻምድቲ ዝፍጸም ዓመጽ ገበን እዩ። ሕጋዊ ዕድመ መርዓ 18 ዓመት ኮይኑ ብዘይ ናጻ ፍቓድ ወይ ብጭውያ ዝፍጸም መርዓ (ዓንቀጽ 587) ብጽኑዕ ማእሰርቲ ካብ 3 ክሳብ 10 ዓመት የቕጽዕ።"
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "ናብ ፖሊስ ክፍሊ ሓለዋ ደቂ ኣንስትዮን ሕፃናትን፣ ናብ ቤት ፍርዲ ስድራቤት፣ ናብ ኮሚሽን ሰብኣዊ መሰላት ኢትዮጵያ (EHRC) ወይ ናብ ነጻ ኣገልግሎት ሕጊ (MoJ Legal Aid, EWLA) ክትቀርባ ትኽእላ።"
+    }
+  ]
+}

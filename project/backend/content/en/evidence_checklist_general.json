@@ -1,0 +1,23 @@
+{
+  "topic": "evidence_checklist_general",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "A list you keep",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW This is a checklist you can keep for yourself. It is not a finding. It is not a record stored by TIRZAH."
+    },
+    {
+      "heading": "Choices",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW You may keep your own notes. You may keep messages on your device. You may choose a health visit. You may keep contacts offline. You may keep clothing. You may keep a screen record offline."
+    },
+    {
+      "heading": "No duty",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW You do not have to do any of these. Skipping one does not blame you. A lawyer can explain what a choice may mean. This page does not."
+    }
+  ]
+}

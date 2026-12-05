@@ -1,0 +1,39 @@
+{
+  "topic": "trusted_circle_guide",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Listen",
+      "body": "TODO_REVIEW Listen without blame."
+    },
+    {
+      "heading": "Her choices",
+      "body": "TODO_REVIEW Respect her choices. If the person you support is not a woman, the same care applies."
+    },
+    {
+      "heading": "Private material",
+      "body": "TODO_REVIEW Do not forward private material."
+    },
+    {
+      "heading": "No contact",
+      "body": "TODO_REVIEW Do not contact the person who harmed her."
+    },
+    {
+      "heading": "No confrontation",
+      "body": "TODO_REVIEW Do not confront the person who harmed her."
+    },
+    {
+      "heading": "No promises",
+      "body": "TODO_REVIEW Do not make promises about outcomes."
+    },
+    {
+      "heading": "You as well",
+      "body": "TODO_REVIEW Look after yourself as well. Rest. Ask another adult for support if you need it. You do not have to carry this alone."
+    }
+  ]
+}

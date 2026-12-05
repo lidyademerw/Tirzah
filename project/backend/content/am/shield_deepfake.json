@@ -1,0 +1,19 @@
+{
+  "topic": "shield_deepfake",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "እርስዎ ያልሆኑ ምስል",
+      "body": "TODO_REVIEW የተሻሻለ ወይም የተሰራ ምስል እርስዎ እንደሆኑ ሊቀርብ ይችላል። ይህ ገጽ ምስሎችን አያይም። ምን እውነት እንደሆነ አይወስንም።"
+    },
+    {
+      "heading": "ከእርስዎ ጋር የሚቆየው",
+      "body": "TODO_REVIEW ምስሉን እዚህ አትላኩ። ከመረጡ ቅጂውን በራስዎ መሣሪያ ማቆየት ይችላሉ። ይህ ገጽ ሌሎች ሰዎች ምስሉን ምን እንደሚያደርጉ አይቃልም።"
+    }
+  ]
+}

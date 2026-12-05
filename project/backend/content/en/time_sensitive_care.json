@@ -1,0 +1,19 @@
+{
+  "topic": "time_sensitive_care",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "A placeholder",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW Some care needs a time window. This page does not say which care. This page does not say how many hours."
+    },
+    {
+      "heading": "Who can fill this in",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW A clinician must review those facts before they are shown. Until then, ask a health service you trust."
+    }
+  ]
+}

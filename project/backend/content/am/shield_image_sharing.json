@@ -1,0 +1,19 @@
+{
+  "topic": "shield_image_sharing",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ያለስምምነት",
+      "body": "TODO_REVIEW ምስል ሊጠየቅ፣ ሊጋራ ወይም ሊዝት ሊባል ይችላል። ተጨማሪ ምስል መላክ አይገባዎትም። ይህ ገጽ አይወቅስዎትም።"
+    },
+    {
+      "heading": "ይህ መተግበሪያ",
+      "body": "TODO_REVIEW ምስሉን ወደ ትርዛህ አትላኩ። ትርዛህ ምስል አይቀበልም። የሚያምኑት አገልግሎት አማራጮችን ከእርስዎ ጋር ሊያወራ ይችላል።"
+    }
+  ]
+}

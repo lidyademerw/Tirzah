@@ -1,0 +1,23 @@
+{
+  "topic": "emergency_guidance",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ከማንበብዎ በፊት",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW ይህ ገጽ የሕክምና መመሪያ አይሰጥም። ክሊኒሽያን ገና አልገመገመውም።"
+    },
+    {
+      "heading": "አስቸኳይ እርዳታ",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW አስቀድመው የሚያውቁትን አገልግሎት ይጠቀሙ። ይህ ገጽ ስልክ ቁጥር አይዘረዝርም። የተሳሳተ ቁጥር እርዳታን ሊያዘገይ ይችላል።"
+    },
+    {
+      "heading": "የእርስዎ ፍጥነት",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW ማንበብ ማቆም ይችላሉ። ይህን ገጽ መተው ይችላሉ። እዚህ ስምዎ አይጠየቅም።"
+    }
+  ]
+}

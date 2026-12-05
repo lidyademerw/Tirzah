@@ -1,0 +1,19 @@
+{
+  "topic": "shield_impersonation",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "A profile",
+      "body": "TODO_REVIEW A profile may pretend to be someone you know, or someone who wants to know you. This page does not check profiles."
+    },
+    {
+      "heading": "Slowing down",
+      "body": "TODO_REVIEW Fast closeness and a request for money can appear together. You can slow down. You do not have to send money or a picture."
+    }
+  ]
+}

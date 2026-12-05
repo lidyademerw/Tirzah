@@ -1,0 +1,54 @@
+{
+  "id": "revised-family-code-en",
+  "title": "Revised Family Code — Consent, Marriage Age & Regional Family Laws (Articles 6, 7, 13, 14, 75-81)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "The Revised Family Code (Proclamation No. 213/2000)",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://www.refworld.org/policy/legislation/natlegbod/2000/en/70033",
+    "document_date": "2000-07-04"
+  },
+  "provisions": [
+    "Revised Family Code Article 6",
+    "Revised Family Code Article 7(1)-(2)",
+    "Revised Family Code Articles 13-14",
+    "Revised Family Code Articles 75-81"
+  ],
+  "topics": [
+    "family_law",
+    "forced_marriage",
+    "women_rights"
+  ],
+  "keywords": [
+    "family code",
+    "regional law",
+    "marriage age",
+    "divorce",
+    "maintenance",
+    "custody",
+    "consent",
+    "article 7",
+    "article 6"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Article 6 establishes that a valid marriage depends on the free and full consent of both intending spouses. Under Article 7(1), neither a man nor a woman may marry before reaching the full age of 18 (subject only to a narrow administrative dispensation of up to 2 years for serious cause under Article 7(2)). Articles 13 and 14 invalidate consent obtained through violence, threat, or fundamental error, allowing an affected spouse, interested person, or prosecutor to apply for dissolution. Articles 75–81 govern divorce, spousal and child maintenance, and protection of children's interests during family separation.\n\nRegional Application: Proclamation No. 213/2000 applies directly in Addis Ababa and Dire Dawa, while Ethiopia's regional states enforce parallel Regional Family Codes (including Amhara, Oromia, Tigray, Sidama, and others) that likewise must uphold constitutional equality (Art. 35) and child protection (Art. 36)."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "Civil remedies under family law—such as annulling a forced marriage, petitioning for divorce, seeking maintenance for yourself or children, or protecting shared property—are separate from criminal reports and can be filed in competent Federal or Regional First Instance Courts. Free legal aid offices and EWLA can clarify which regional or federal court has jurisdiction where you live."
+    }
+  ]
+}

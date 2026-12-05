@@ -1,0 +1,32 @@
+{
+  "name": "tirzah-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "contrast": "node scripts/contrast.mjs",
+    "build": "node scripts/contrast.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/noto-sans-ethiopic": "^5.3.0",
+    "@fontsource/noto-serif-ethiopic": "^5.3.0",
+    "leaflet": "1.9.4",
+    "qrcode": "^1.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-leaflet": "4.2.1",
+    "react-router-dom": "6.28.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "playwright": "^1.49.1",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.16",
+    "vite": "6.0.6"
+  }
+}

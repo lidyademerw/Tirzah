@@ -1,0 +1,23 @@
+{
+  "topic": "emergency_guidance",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Before you read",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW This page does not give medical instructions. A clinician has not reviewed it."
+    },
+    {
+      "heading": "Urgent help",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW Use a service you already know how to reach. This page does not list a phone number. A wrong number can delay help."
+    },
+    {
+      "heading": "Your pace",
+      "body": "TODO_REVIEW TODO_CLINICIAN_REVIEW You can stop reading. You can leave this screen. Nothing here asks for your name."
+    }
+  ]
+}

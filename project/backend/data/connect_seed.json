@@ -1,0 +1,74 @@
+{
+  "fictional": true,
+  "review": "TODO_REVIEW",
+  "note": "Invented names for the demo. Not real people, licences, or organizations.",
+  "demo_pass": "demo-not-real",
+  "organizations": [
+    {
+      "key": "selam",
+      "display_name": "Selam Collective (fictional)",
+      "summary": "A fictional women's group used only to show an organization profile.",
+      "area_code": "addis_ababa",
+      "languages": ["am", "en"],
+      "support_areas": ["information", "referral_intro"]
+    }
+  ],
+  "supporters": [
+    {
+      "key": "maya",
+      "organization": null,
+      "display_name": "Maya Bekele (fictional)",
+      "category": "mental_health",
+      "role_title": "Counsellor, fictional training summary",
+      "verification_level": "credentials",
+      "qualifications": "Fictional qualifications summary. A reviewer has not confirmed a real licence.",
+      "languages": ["am", "en"],
+      "support_areas": ["listening", "information"],
+      "availability": "weekdays",
+      "allow_listening": true,
+      "allow_legal_info": false
+    },
+    {
+      "key": "samuel",
+      "organization": null,
+      "display_name": "Samuel Tadesse (fictional)",
+      "category": "legal",
+      "role_title": "Legal aid representative, fictional",
+      "verification_level": "credentials",
+      "qualifications": "Fictional legal-aid training summary. This is not a real law office.",
+      "languages": ["am", "en", "om"],
+      "support_areas": ["information", "referral_intro"],
+      "availability": "evenings",
+      "allow_listening": false,
+      "allow_legal_info": true
+    },
+    {
+      "key": "selam-rep",
+      "organization": "selam",
+      "display_name": "Selam Collective desk (fictional)",
+      "category": "organization",
+      "role_title": "Organization representative, fictional",
+      "verification_level": "organization",
+      "qualifications": "Fictional affiliation. The organization is not a real partner.",
+      "languages": ["am"],
+      "support_areas": ["information", "referral_intro"],
+      "availability": "weekdays",
+      "allow_listening": false,
+      "allow_legal_info": false
+    },
+    {
+      "key": "hana",
+      "organization": null,
+      "display_name": "Hana Worku (fictional)",
+      "category": "volunteer",
+      "role_title": "Trained volunteer, fictional",
+      "verification_level": "training",
+      "qualifications": "Fictional safeguarding training summary. Not a clinician and not a lawyer.",
+      "languages": ["am", "en", "ti"],
+      "support_areas": ["listening"],
+      "availability": "limited",
+      "allow_listening": true,
+      "allow_legal_info": false
+    }
+  ]
+}

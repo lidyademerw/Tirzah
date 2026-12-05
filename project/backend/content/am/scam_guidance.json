@@ -1,0 +1,19 @@
+{
+  "topic": "scam_guidance",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "የገንዘብ ጥያቄ",
+      "body": "TODO_REVIEW መልዕክት ዛቻን ለማስቆም ወይም መለያን ለመክፈት ገንዘብ ሊጠይቅ ይችላል። ይህ ገጽ መልዕክቱ ማጭበርበር ነው አይወስንም።"
+    },
+    {
+      "heading": "የማይገባዎት",
+      "body": "TODO_REVIEW ገንዘብ መላክ አይገባዎትም። ምስል መላክ አይገባዎትም። ይህ ገጽ የተላከ ገንዘብ እንደሚመለስ አይቃልም።"
+    }
+  ]
+}

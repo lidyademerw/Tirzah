@@ -1,0 +1,19 @@
+{
+  "topic": "shield_image_sharing",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Without agreement",
+      "body": "TODO_REVIEW An image may be asked for, shared, or threatened. You do not have to send another image. This page does not blame you."
+    },
+    {
+      "heading": "This app",
+      "body": "TODO_REVIEW Do not send the image to TIRZAH. TIRZAH does not accept images. A service you trust can talk through options with you."
+    }
+  ]
+}

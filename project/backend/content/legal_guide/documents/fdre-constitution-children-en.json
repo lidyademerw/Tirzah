@@ -1,0 +1,52 @@
+{
+  "id": "fdre-constitution-children-en",
+  "title": "FDRE Constitution — Rights of Children & Protection from Abuse (Article 36)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Constitution of the Federal Democratic Republic of Ethiopia (Proclamation No. 1/1995)",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://www.refworld.org/legal/legislation/natlegbod/1995/en/18206",
+    "document_date": "1995-08-21"
+  },
+  "provisions": [
+    "FDRE Constitution Article 36(1)(d)",
+    "FDRE Constitution Article 36(1)(e)",
+    "FDRE Constitution Article 36(2)",
+    "UN Convention on the Rights of the Child (CRC, ratified 1991)"
+  ],
+  "topics": [
+    "child_protection"
+  ],
+  "keywords": [
+    "child",
+    "children",
+    "child abuse",
+    "child labour",
+    "child exploitation",
+    "corporal punishment",
+    "constitution",
+    "crc",
+    "article 36"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Article 36 of the FDRE Constitution sets binding protections for every child under 18. Article 36(1)(d) protects every child against exploitative practices and states that children must neither be required nor permitted to perform work that may be hazardous or harmful to their education, health, or well-being. Article 36(1)(e) guarantees every child the right to be free from corporal punishment or cruel and inhumane treatment in schools and institutions responsible for child care. Article 36(2) requires that in all actions concerning children—by public or private welfare institutions, courts, administrative authorities, or legislative bodies—the best interests of the child shall be the primary consideration.\n\nEthiopia also ratified the UN Convention on the Rights of the Child (CRC) in 1991, reinforcing protection from all forms of physical or mental violence, abuse, neglect, and exploitation."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "Concerns involving child abuse, corporal punishment, hazardous child labour, or neglect can be reported to local Women and Children Affairs bureaus, specialized police Women and Child Protection desks, public prosecutors, or the Ethiopian Human Rights Commission (EHRC). For immediate safety support, TIRZAH's Get Help Now and Find Help directories can locate nearby services."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ethiopian-labour-cyber-ti",
+  "title": "ኣዋጅ ስራሕ (1156/2019)ን ኣዋጅ ገበን ኮምፒዩተር (958/2016)ን — ቦታ ስራሕ፣ ዕድመ ስራሕን ኦንላይን ምፍርራሕን",
+  "language": "ti",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": true,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "ኣዋጅ ስራሕ 1156/2019 & ኣዋጅ ገበን ኮምፒዩተር 958/2016",
+    "issuer": "ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ ኢትዮጵያ",
+    "url": "https://justice.gov.et/en/laws/",
+    "document_date": "2016-07-07"
+  },
+  "provisions": [
+    "ኣዋጅ ስራሕ 1156 ዓንቀጽ 14(1)(h), 89, 90",
+    "ኣዋጅ ኮምፒዩተር 958 ዓንቀጽ 13(1)-(3)"
+  ],
+  "topics": [
+    "workplace_rights",
+    "child_protection",
+    "online_abuse",
+    "harassment"
+  ],
+  "keywords": [
+    "ኦንላይን",
+    "ስራሕ",
+    "ሕፃናት",
+    "ትንኮሳ",
+    "ምፍርራሕ",
+    "ኣዋጅ"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "መተሓሳሰቢ ትርጉም፦ ካብ ወግዓዊ ፌዴራላዊ ሕግታት ዝተተርጎመ ሓፈሻዊ ሓበሬታ እዩ።\n\n• ቦታ ስራሕን ስራሕ ሕፃናትን (ኣዋጅ 1156/2019)፦ ዓንቀጽ 14(1)(h) ኣብ ቦታ ስራሕ ጾታዊ ትንኮሳን ዓመጽን ይኽልክል። ዓንቀጽ 89(2) ትሕቲ 15 ዓመት ዝኾነ ሕፃን ምቑጻር ይኽልክል፤ ካብ 15-17 ዓመት ንዘለዉ መንእሰያት ድማ ካብ ሓደገኛ ስራሕ ይከላኸል (ኣብ መዓልቲ ዝለዓለ 7 ሰዓት ጥራይ)።\n• ኦንላይን ምፍርራሕን ትንኮሳን (ኣዋጅ 958/2016 ዓንቀጽ 13)፦ ብኮምፒዩተር ወይ ብኢንተርኔት ጽሑፍ፣ ስእሊ ወይ ቪድዮ ብምዝርጋሕ ምፍርራሕ ወይ ተደጋጋሚ ስነ-ልቦናዊ ጸቕጢ ምፍጣር ክሳብ 3, 5 ወይ 10 ዓመት ማእሰርቲ የቕጽዕ።"
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "መርትዖታት ኦንላይን (ስክሪንሾትን ዕለታትን) ኣብ መሳርሒኺ ብጥንቃቐ ዓቅቢ፤ ናብ ፖሊስ፣ ክፍሊ ስራሕ ወይ ነጻ ሕጋዊ ደገፍ (EWLA / EHRC) ክትሕብሪ ትኽእሊ።"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+backend/.demo-credentials
+*.log
+backend/tirzah.db
+backend/*.db
+backend/data/osm_addis.json
+frontend/node_modules/
+frontend/dist/
+.DS_Store

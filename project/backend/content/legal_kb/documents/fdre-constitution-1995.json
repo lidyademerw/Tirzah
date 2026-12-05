@@ -1,0 +1,167 @@
+{
+  "id": "fdre-constitution-1995",
+  "legislation": "Constitution of the Federal Democratic Republic of Ethiopia (Proclamation No. 1/1995)",
+  "short_name": "FDRE Constitution",
+  "proclamation_number": "Proclamation No. 1/1995",
+  "document_date": "1995-08-21",
+  "version": 2,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://www.refworld.org/legal/legislation/natlegbod/1995/en/18206",
+  "status_note": "In force as the supreme federal constitution since 21 August 1995.",
+  "sections": [
+    {
+      "section_id": "fdre-const-art-9-13",
+      "article": "Articles 9 and 13",
+      "subsections": ["Article 9(1)", "Article 9(4)", "Article 13(1)", "Article 13(2)"],
+      "title": "Supremacy of the Constitution, International Treaties, and Human Rights Interpretation",
+      "topics": ["constitution", "international_treaties", "legal_concepts"],
+      "keywords": [
+        "constitution", "article 9", "article 13", "supreme law", "international agreements",
+        "ratified treaties", "human rights", "udhr", "iccpr", "interpretation",
+        "ሕገ-መንግሥት", "አንቀጽ 9", "አንቀጽ 13", "ዓለም አቀፍ ስምምነት",
+        "heera", "keewwata 9", "keewwata 13"
+      ],
+      "direct_text": "Article 9(1): 'The Constitution is the supreme law of the land. Any law, customary practice or a decision of an organ of state or a public official which contravenes this Constitution shall be of no effect.' Article 9(4): 'All international agreements ratified by Ethiopia are an integral part of the law of the land.' Article 13(1): All federal and state legislative, executive, and judicial organs at all levels have the responsibility and duty to respect and enforce the fundamental rights and freedoms in Chapter Three. Article 13(2): Fundamental rights and freedoms in Chapter Three 'shall be interpreted in a manner conforming to the principles of the Universal Declaration of Human Rights, International Covenants on Human Rights and International instruments adopted by Ethiopia.'",
+      "plain_explanation": "Article 9 makes the FDRE Constitution Ethiopia's highest law: no proclamation, regulation, government action, or customary practice can lawfully override constitutional rights. Article 9(4) means that once Ethiopia ratifies an international human rights treaty (such as the UN Convention on the Rights of the Child or CEDAW), that treaty becomes part of Ethiopian domestic law. Article 13 requires all federal and regional authorities and courts to uphold human rights and interpret them consistently with international human rights standards.",
+      "why_it_matters": "It guarantees that constitutional protections for women and children override discriminatory customary practices and allows ratified international conventions to reinforce domestic legal protections.",
+      "related_provisions": [
+        "FDRE Constitution Articles 35 and 36",
+        "UN Convention on the Rights of the Child (CRC, ratified 1991)",
+        "CEDAW (ratified 1981)",
+        "African Charter on the Rights and Welfare of the Child (ACRWC, ratified 2002)"
+      ],
+      "human_support": "Ethiopian Human Rights Commission (EHRC), federal and regional courts, and Ministry of Justice Free Legal Aid."
+    },
+    {
+      "section_id": "fdre-const-art-14-16",
+      "article": "Articles 14, 15, and 16",
+      "subsections": ["Article 14", "Article 15", "Article 16"],
+      "title": "Right to Life, Liberty, and Protection Against Bodily Harm",
+      "topics": ["bodily_harm", "constitution", "domestic_violence", "violence"],
+      "keywords": [
+        "bodily harm", "security of person", "physical harm", "violence", "assault", "injury",
+        "article 14", "article 15", "article 16", "right to life", "liberty",
+        "አካላዊ ጉዳት", "ደህንነት", "አንቀጽ 16", "አንቀጽ 14", "አንቀጽ 15",
+        "miidhaa qaamaa", "keewwata 16"
+      ],
+      "direct_text": "Article 14: 'Every person has the inviolable and inalienable right to life, the security of person and liberty.' Article 15: 'Every person has the right to life. No person may be deprived of his life except as a punishment for a serious criminal offence determined by law.' Article 16 (The Right of the Security of Person): 'Every one has the right to protection against bodily harm.'",
+      "plain_explanation": "Article 16 establishes a direct constitutional right for every person in Ethiopia to be protected against physical injury or violence to their body. Alongside Articles 14 and 15, it places a fundamental duty on the state to protect people's physical integrity and life. 'Security of person' means the legal protection of your physical body and personal safety against unlawful attack or harm.",
+      "why_it_matters": "Article 16 is the constitutional foundation behind Ethiopia's criminal laws against assault, willful injury, domestic violence, and harmful traditional practices.",
+      "related_provisions": [
+        "FDRE Constitution Article 18 (prohibition of inhuman treatment)",
+        "FDRE Constitution Article 35(4) (prohibition of practices causing bodily or mental harm to women)",
+        "FDRE Constitution Article 36(1)(e) (freedom of children from corporal punishment in schools and childcare institutions)",
+        "Criminal Code Articles 555-560 (grave and common willful injury, assault) and Article 564 (domestic violence)"
+      ],
+      "human_support": "For urgent physical danger, contact Ethiopia emergency services (991), police, hospitals/one-stop centers, or TIRZAH Get Help Now (/help)."
+    },
+    {
+      "section_id": "fdre-const-art-18",
+      "article": "Article 18",
+      "subsections": ["Article 18(1)", "Article 18(2)", "Article 18(3)", "Article 18(4)"],
+      "title": "Prohibition Against Inhuman Treatment, Slavery, Trafficking, and Forced Labour",
+      "topics": ["bodily_harm", "child_protection", "child_labour", "trafficking", "constitution"],
+      "keywords": [
+        "inhuman treatment", "cruel", "degrading", "torture", "slavery", "servitude",
+        "trafficking", "forced labour", "forced labor", "article 18", "non-derogable",
+        "ጭካኔ", "ባርነት", "ሕገወጥ የሰዎች ዝውውር", "የግዳጅ ሥራ", "አንቀጽ 18",
+        "dararaa", "hojii dirqamaa", "keewwata 18"
+      ],
+      "direct_text": "Article 18(1): 'Everyone has the right to protection against cruel, inhuman or degrading treatment or punishment.' Article 18(2): 'No one shall be held in slavery or servitude. Trafficking in human beings for whatever purpose is prohibited.' Article 18(3): 'No one shall be required to perform forced or compulsory labour.' Article 18(4) excludes lawful detention work, conscientious-objector service, emergency calamity service, and voluntary local community development work from 'forced or compulsory labour'. Under Article 93(4)(c), Article 18 rights cannot be suspended even during a declared state of emergency.",
+      "plain_explanation": "Article 18 forbids cruel, inhuman, or degrading treatment or punishment, as well as slavery, servitude, human trafficking for any purpose, and forced labour. Because Article 18 is non-derogable under Article 93, the government cannot suspend these protections even in a state of emergency.",
+      "why_it_matters": "It reinforces protection against severe physical or psychological abuse, human trafficking, sexual exploitation, and forced child or adult labour.",
+      "related_provisions": [
+        "FDRE Constitution Article 16 (protection against bodily harm)",
+        "FDRE Constitution Article 36(1)(d)-(e) (child protection from exploitation and cruel treatment)",
+        "FDRE Constitution Article 93(4)(c) (non-derogable rights)",
+        "Proclamation No. 1178/2020 (Prevention and Suppression of Trafficking in Persons)",
+        "ICCPR Article 7"
+      ],
+      "human_support": "Ethiopian Human Rights Commission (EHRC), police, public prosecutors, and anti-trafficking/child-protection desks."
+    },
+    {
+      "section_id": "fdre-const-art-25-26-37",
+      "article": "Articles 25, 26, and 37",
+      "subsections": ["Article 25", "Article 26(1)-(3)", "Article 37(1)"],
+      "title": "Equality Before the Law, Right to Privacy, and Access to Justice",
+      "topics": ["constitution", "women_rights", "online_abuse", "access_to_justice"],
+      "keywords": [
+        "equality", "discrimination", "privacy", "access to justice", "court",
+        "article 25", "article 26", "article 37", "justiciable",
+        "እኩልነት", "ግላዊነት", "ፍትሕ", "አንቀጽ 25", "አንቀጽ 26", "አንቀጽ 37",
+        "walqixxummaa", "icciti", "haqa", "keewwata 25"
+      ],
+      "direct_text": "Article 25: 'All persons are equal before the law and are entitled without any discrimination to the equal protection of the law. In this respect, the law shall guarantee to all persons equal and effective protection without discrimination on grounds of race, nation, nationality, or other social origin, colour, sex, language, religion, political or other opinion, property, birth or other status.' Article 26 protects the right to privacy of person, home, property, and correspondence/communications. Article 37(1): 'Everyone has the right to bring a justiciable matter to, and to obtain a decision or judgment by, a court of law or any other competent body with judicial power.'",
+      "plain_explanation": "Article 25 prohibits discrimination based on sex, origin, or status and guarantees equal protection of the law. Article 26 protects personal privacy and private communications (relevant to digital privacy and online abuse). Article 37 guarantees every person's right to bring a legal dispute or rights violation before a competent court or judicial body.",
+      "why_it_matters": "Together, these articles ensure women, children, and survivors can seek equal legal protection and take claims to court without discrimination.",
+      "related_provisions": [
+        "FDRE Constitution Article 35 (rights of women)",
+        "Computer Crime Proclamation No. 958/2016 Article 13 (online intimidation and defamation)"
+      ],
+      "human_support": "Ministry of Justice Free Legal Aid, Ethiopian Women Lawyers Association (EWLA), and EHRC."
+    },
+    {
+      "section_id": "fdre-const-art-34-35",
+      "article": "Articles 34 and 35",
+      "subsections": ["Article 34(1)-(3)", "Article 35(1)", "Article 35(2)", "Article 35(3)", "Article 35(4)"],
+      "title": "Marital/Family Rights and Rights of Women (Elimination of Harmful Customs)",
+      "topics": ["women_rights", "forced_marriage", "family_law", "domestic_violence", "constitution"],
+      "keywords": [
+        "women", "women rights", "equality in marriage", "free and full consent", "harmful customs",
+        "harmful practices", "affirmative measures", "article 34", "article 35", "bodily or mental harm",
+        "ሴቶች", "እኩል መብት", "ጎጂ ልማድ", "ጋብቻ", "አንቀጽ 34", "አንቀጽ 35",
+        "dubartoota", "gaa'ela", "aadaa miidhaa", "keewwata 35"
+      ],
+      "direct_text": "Article 34(1)-(2): Men and women of marriageable age have the right to marry and found a family with equal rights upon entering, during, and at dissolution of marriage; 'Marriage shall be entered into only with the free and full consent of the intending spouses.' Article 35(1): 'Women shall, in the enjoyment of rights and protections provided for by this Constitution, have equal right with men.' Article 35(2): Women have equal rights with men in marriage. Article 35(3): Recognizes affirmative measures for women to remedy historical inequality. Article 35(4): 'The State shall enforce the right of women to eliminate the influences of harmful customs. Laws, customs and practices that oppress or cause bodily or mental harm to women are prohibited.'",
+      "plain_explanation": "Article 34 requires free and full consent for every marriage, barring forced marriage at the constitutional level. Article 35 guarantees women equal constitutional and marital rights and explicitly bans laws, customs, and practices that oppress women or cause them physical or psychological harm (such as forced marriage, abduction, domestic violence, or female genital mutilation).",
+      "why_it_matters": "Custom or tradition cannot lawfully justify violence, coercion, or inequality against women in Ethiopia.",
+      "related_provisions": [
+        "Revised Family Code (Proclamation No. 213/2000) Articles 6 and 7",
+        "Criminal Code Articles 561-570 (harmful traditional practices), Article 564 (domestic violence), Article 587 (abduction)",
+        "CEDAW (ratified 1981) and Maputo Protocol (Proclamation No. 1082/2018)"
+      ],
+      "human_support": "EWLA legal aid, Women and Children Affairs bureaus, police Women and Child Protection desks, and EHRC."
+    },
+    {
+      "section_id": "fdre-const-art-36",
+      "article": "Article 36",
+      "subsections": [
+        "Article 36(1)(a)",
+        "Article 36(1)(b)",
+        "Article 36(1)(c)",
+        "Article 36(1)(d)",
+        "Article 36(1)(e)",
+        "Article 36(2)",
+        "Article 36(3)",
+        "Article 36(4)",
+        "Article 36(5)"
+      ],
+      "title": "Rights of Children — Protection from Abuse, Exploitation, Hazardous Work, and Corporal Punishment",
+      "topics": ["child_protection", "child_labour", "bodily_harm", "constitution"],
+      "keywords": [
+        "child", "children", "child abuse", "child rights", "rights of children", "article 36",
+        "right to life", "name and nationality", "parents", "exploitative practices", "hazardous work",
+        "child labour", "child labor", "corporal punishment", "cruel and inhumane treatment",
+        "schools", "childcare institutions", "best interests of the child", "orphans", "juvenile",
+        "ሕፃናት", "የሕፃናት መብት", "ሕፃን ጥቃት", "አካላዊ ቅጣት", "ጉልበት ብዝበዛ", "አንቀጽ 36",
+        "daa'imman", "mirga daa'immanii", "keewwata 36", "miidhaa daa'immanii"
+      ],
+      "direct_text": "Article 36(1) states that every child has the right: (a) 'To life'; (b) 'To a name and nationality'; (c) 'To know and be cared for by his or her parents or legal guardians'; (d) 'Not to be subject to exploitative practices, neither to be required nor permitted to perform work which may be hazardous or harmful to his or her education, health or well-being'; and (e) 'To be free of corporal punishment or cruel and inhumane treatment in schools and other institutions responsible for the care of children.' Article 36(2): 'In all actions concerning children undertaken by public and private welfare institutions, courts of law, administrative authorities or legislative bodies, the primary consideration shall be the best interests of the child.' Article 36(3) requires juvenile offenders in corrective/rehabilitative institutions and children who are wards of the State to be kept separately from adults. Article 36(4) affirms equal rights for children born out of wedlock, and Article 36(5) obliges the State to accord special protection to orphans and encourage adoption and care institutions.",
+      "plain_explanation": "Article 36 is Ethiopia's primary constitutional charter for children. It protects a child's life, identity, and family care; prohibits exploitative practices and work that harms a child's schooling, health, or well-being; bans corporal punishment and cruel or inhumane treatment in schools and childcare institutions; and makes the 'best interests of the child' (meaning decisions by courts, schools, and officials must put the child's safety, development, and welfare first) the primary legal standard.",
+      "why_it_matters": "It establishes enforceable constitutional protections against child abuse, hazardous child labour, and institutional corporal punishment, and requires courts and authorities to prioritize children's welfare in every decision affecting them.",
+      "related_provisions": [
+        "FDRE Constitution Article 16 (protection against bodily harm) and Article 18 (prohibition of inhuman treatment)",
+        "Criminal Code Article 576 (maltreatment of minors), Article 626-627 (sexual offences against minors), Article 648 (early marriage)",
+        "Labour Proclamation No. 1156/2019 Articles 89 and 90 (minimum employment age 15 and young worker protections)",
+        "UN Convention on the Rights of the Child (CRC) Article 19 and African Charter on the Rights and Welfare of the Child (ACRWC) Article 16"
+      ],
+      "human_support": "If a child may be in danger, prioritize immediate human safety: contact Ethiopia emergency services (991), police Women and Child Protection units, local Women and Children Affairs offices, or trusted child-protection professionals (/help)."
+    }
+  ]
+}

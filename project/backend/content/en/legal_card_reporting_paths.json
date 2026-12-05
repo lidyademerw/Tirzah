@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_reporting_paths",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "Routes",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW People ask about formal complaint routes. Those routes differ by place. This page does not name one. A lawyer can explain what you can ask about."
+    }
+  ]
+}

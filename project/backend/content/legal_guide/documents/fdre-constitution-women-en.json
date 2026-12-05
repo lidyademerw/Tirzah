@@ -1,0 +1,54 @@
+{
+  "id": "fdre-constitution-women-en",
+  "title": "FDRE Constitution — Rights of Women & Equality (Articles 25, 34, 35, 37)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Constitution of the Federal Democratic Republic of Ethiopia (Proclamation No. 1/1995)",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://www.refworld.org/legal/legislation/natlegbod/1995/en/18206",
+    "document_date": "1995-08-21"
+  },
+  "provisions": [
+    "FDRE Constitution Article 35(1)-(4)",
+    "FDRE Constitution Article 25",
+    "FDRE Constitution Article 34",
+    "FDRE Constitution Article 37",
+    "CEDAW (ratified 1981)",
+    "Maputo Protocol (Proclamation No. 1082/2018)"
+  ],
+  "topics": [
+    "women_rights",
+    "family_law"
+  ],
+  "keywords": [
+    "women",
+    "constitution",
+    "equality",
+    "harmful customs",
+    "cedaw",
+    "maputo",
+    "victims rights",
+    "access to justice"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Under Article 35(1) of the FDRE Constitution, women have equal rights with men in enjoying all constitutional rights and protections. Article 35(2) guarantees equal rights in marriage. Article 35(3) entitles women to affirmative measures to remedy historical inequality in political, social, and economic life. Crucially, Article 35(4) states that the State shall enforce the right of women to eliminate harmful customs, and prohibits laws, customs, and practices that oppress women or cause them bodily or mental harm. Article 25 guarantees equality before the law without discrimination, and Article 37 guarantees every person's right to bring a justiciable matter before a court of law.\n\nInternational Frameworks: Under Article 9(4), international agreements ratified by Ethiopia—including CEDAW (ratified 1981) and the African Union Maputo Protocol (Proclamation No. 1082/2018)—form an integral part of Ethiopian law and reinforce protection against discrimination and gender-based violence."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "If your constitutional or legal rights as a woman are violated—whether through violence, harmful practices, unequal treatment in family matters, or discrimination—you may seek help from federal or regional courts, police Women and Child Protection units, the Ethiopian Human Rights Commission (EHRC), or free legal aid services such as Ministry of Justice legal aid desks and the Ethiopian Women Lawyers Association (EWLA)."
+    }
+  ]
+}

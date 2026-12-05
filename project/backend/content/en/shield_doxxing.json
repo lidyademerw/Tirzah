@@ -1,0 +1,19 @@
+{
+  "topic": "shield_doxxing",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Posted information",
+      "body": "TODO_REVIEW Information about you may be posted or threatened. This page does not search for posts. It does not label you."
+    },
+    {
+      "heading": "Next step",
+      "body": "TODO_REVIEW You can ask a service you trust what options exist. This page does not promise that a post will change."
+    }
+  ]
+}

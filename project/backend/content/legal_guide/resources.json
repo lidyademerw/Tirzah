@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "id": "ethiopia-moj-law-index",
+      "title": "Ministry of Justice — Laws",
+      "issuer": "Ethiopian Ministry of Justice",
+      "url": "https://justice.gov.et/en/laws/",
+      "document_date": null,
+      "checked_on": "2026-12-04",
+      "language": "en",
+      "scope": "Official index of proclamations and regulations; check the linked law for its current status."
+    },
+    {
+      "id": "ethiopia-moj-free-legal-aid",
+      "title": "Free Legal Aid Service / ነፃ የሕግ ድጋፍ አገልግሎት",
+      "issuer": "Ethiopian Ministry of Justice",
+      "url": "https://justice.gov.et/am/article/free-legal-aid-service/",
+      "document_date": null,
+      "checked_on": "2026-12-04",
+      "language": "am",
+      "scope": "Official information page. It does not confirm current eligibility, availability, or a specific referral."
+    },
+    {
+      "id": "ethiopia-ewla-legal-aid",
+      "title": "Ethiopian Women Lawyers Association (EWLA) — Legal Aid & Advocacy",
+      "issuer": "Ethiopian Women Lawyers Association",
+      "url": "https://ewla-et.org/",
+      "document_date": null,
+      "checked_on": "2026-12-04",
+      "language": "en",
+      "scope": "Independent civil-society legal aid reference for women. Check current regional office availability and contact details directly on their website."
+    },
+    {
+      "id": "ethiopia-ehrc-portal",
+      "title": "Ethiopian Human Rights Commission (EHRC)",
+      "issuer": "Ethiopian Human Rights Commission",
+      "url": "https://ehrc.org/",
+      "document_date": null,
+      "checked_on": "2026-12-04",
+      "language": "en",
+      "scope": "National human rights institution handling rights complaints and monitoring; check official submission channels directly."
+    }
+  ]
+}

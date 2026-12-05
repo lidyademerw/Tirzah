@@ -1,0 +1,51 @@
+{
+  "id": "criminal-code-forced-marriage-en",
+  "title": "Ethiopian Criminal Code — Abduction & Early / Forced Marriage (Articles 587 & 648)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Criminal Code of the Federal Democratic Republic of Ethiopia (Proclamation No. 414/2004)",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://justice.gov.et/en/laws/",
+    "document_date": "2005-05-09"
+  },
+  "provisions": [
+    "Criminal Code Article 587(1)-(4)",
+    "Criminal Code Article 648"
+  ],
+  "topics": [
+    "forced_marriage",
+    "women_rights",
+    "child_protection"
+  ],
+  "keywords": [
+    "forced marriage",
+    "early marriage",
+    "child marriage",
+    "abduction",
+    "telefa",
+    "consent",
+    "article 587",
+    "article 648"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Article 587 criminalizes the abduction of a woman for marriage (including practices such as telefa). Under Article 587(1), abducting a woman by violence or obtaining her consent through intimidation, threat, trickery, or deceit with intent to marry her carries rigorous imprisonment from 3 to 10 years (5 to 15 years if the victim is incapable of resisting). Under Article 587(2), if abduction is accompanied by rape, separate heavier rape penalties apply. Crucially, Article 587(3) states that subsequent marriage between the abductor and the victim does NOT cancel criminal liability, and Article 587(4) preserves the victim's right to civil compensation.\n\nEarly Marriage: Under Article 648, concluding a marriage with a minor outside Family Code rules is punishable by rigorous imprisonment up to 3 years (if the child is 13 to 17) or up to 7 years (if under 13)."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "Even if someone claims a forced or abducted marriage took place under custom, Ethiopian law prohibits it. A person facing forced or early marriage can seek urgent protection from local police Women and Child desks, Women and Children Affairs offices, public prosecutors, or EWLA, and can apply under the Family Code to annul a marriage entered without free consent or below legal age."
+    }
+  ]
+}

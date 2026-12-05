@@ -1,0 +1,31 @@
+{
+  "topic": "neutral_message_templates",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "How to use these",
+      "body": "TODO_REVIEW A helper may send one of these lines. You can change the words. Do not add a promise. Do not add blame."
+    },
+    {
+      "heading": "Here",
+      "body": "TODO_REVIEW I am here. You choose the next step."
+    },
+    {
+      "heading": "Privacy",
+      "body": "TODO_REVIEW I will not share what you told me."
+    },
+    {
+      "heading": "No contact",
+      "body": "TODO_REVIEW I will not contact anyone unless you ask."
+    },
+    {
+      "heading": "Listening",
+      "body": "TODO_REVIEW I can listen. I will not blame you."
+    }
+  ]
+}

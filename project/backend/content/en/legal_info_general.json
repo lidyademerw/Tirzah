@@ -1,0 +1,23 @@
+{
+  "topic": "legal_info_general",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "What a lawyer can explain",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW A lawyer can explain options in plain words. This page does not name a rule. This page does not say what result to expect."
+    },
+    {
+      "heading": "Formal complaint routes",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW A formal route is different from place to place. This page does not name an office. This page does not describe a form. A lawyer can explain which routes you can ask about."
+    },
+    {
+      "heading": "Plain language",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW You can ask for short words. You can ask what a word means. You can ask for a pause. You can bring a helper if you want."
+    }
+  ]
+}

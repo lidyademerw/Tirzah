@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_helper",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "Someone with you",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW You can ask a helper to come with you. The helper does not decide for you. You can ask the helper to wait outside. You can change your mind."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "computer-crime-proclamation-en",
+  "title": "Computer Crime Proclamation No. 958/2016 — Online Intimidation, Harassment & Privacy (Article 13)",
+  "language": "en",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": false,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Computer Crime Proclamation No. 958/2016",
+    "issuer": "Federal Democratic Republic of Ethiopia",
+    "url": "https://justice.gov.et/en/laws/",
+    "document_date": "2016-07-07"
+  },
+  "provisions": [
+    "Computer Crime Proclamation Article 13(1)",
+    "Computer Crime Proclamation Article 13(2)",
+    "Computer Crime Proclamation Article 13(3)"
+  ],
+  "topics": [
+    "online_abuse",
+    "harassment"
+  ],
+  "keywords": [
+    "online abuse",
+    "cyber",
+    "blackmail",
+    "threat",
+    "intimidation",
+    "stalking",
+    "photo",
+    "image",
+    "harassment",
+    "article 13",
+    "958/2016"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Direct Provisions: Article 13 ('Crimes against Liberty and Reputation of Persons') of Proclamation No. 958/2016 addresses digital threats, harassment, and abuse:\n- Article 13(1): Intentionally intimidating or threatening another person or their family with serious danger or injury by disseminating writing, video, audio, or image through a computer system is punishable with simple imprisonment up to 3 years, or rigorous imprisonment up to 5 years in serious cases.\n- Article 13(2): Causing fear, threat, or psychological strain by repeatedly transmitting information about a person/family or surveilling computer communication carries up to 5 years simple imprisonment (or up to 10 years rigorous imprisonment in serious cases).\n- Article 13(3): Disseminating defamatory writing, video, audio, or image online carries up to 3 years simple imprisonment and a fine up to 30,000 Birr."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "If you face online blackmail, threats, stalking, or image abuse: preserve screenshots, URLs, usernames, and message dates safely on your own device using TIRZAH's Evidence Guide (never pay extortion demands). You can report digital offenses to local police or specialized cybercrime units, use platform safety reporting tools, and consult EWLA or Ministry of Justice Free Legal Aid."
+    }
+  ]
+}

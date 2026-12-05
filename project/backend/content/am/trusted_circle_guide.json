@@ -1,0 +1,39 @@
+{
+  "topic": "trusted_circle_guide",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ማዳመጥ",
+      "body": "TODO_REVIEW ያለነቀፋ ያዳምጡ።"
+    },
+    {
+      "heading": "ምርጫዋ",
+      "body": "TODO_REVIEW ምርጫዋን ያክብሩ። የሚደግፉት ሰው ሴት ካልሆነች ተመሳሳይ ጥንቃቄ ይሠራል።"
+    },
+    {
+      "heading": "የግል ነገር",
+      "body": "TODO_REVIEW የግል ነገርን አያስተላልፉ።"
+    },
+    {
+      "heading": "አለመገናኘት",
+      "body": "TODO_REVIEW የጎዳት ሰውየውን አያግኙ።"
+    },
+    {
+      "heading": "አለመጋፈጥ",
+      "body": "TODO_REVIEW የጎዳት ሰውየውን አይጋፈጡ።"
+    },
+    {
+      "heading": "ቃል አለመግባት",
+      "body": "TODO_REVIEW ስለ ውጤት ቃል አይግቡ።"
+    },
+    {
+      "heading": "እርስዎም",
+      "body": "TODO_REVIEW እርስዎንም ይንከባከቡ። ያርፉ። ከፈለጉ ሌላ አዋቂ ይጠይቁ። ይህን ብቻዎን መሸከም አይገባዎትም።"
+    }
+  ]
+}

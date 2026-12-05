@@ -1,0 +1,19 @@
+{
+  "topic": "shield_deepfake",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "An image that is not you",
+      "body": "TODO_REVIEW An edited or invented image may be presented as you. This page does not look at images. It does not decide what is real."
+    },
+    {
+      "heading": "What stays with you",
+      "body": "TODO_REVIEW Do not send the image here. You can keep a copy on your own device if you choose. This page does not promise what other people will do with the image."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ethiopian-labour-cyber-om",
+  "title": "Labsii Hojii (1156/2019) fi Labsii Yakka Kompiitaraa (958/2016) — Hojii Daa'immanii fi Doorsisa Online",
+  "language": "om",
+  "version": 1,
+  "status": "reviewed",
+  "reviewer_role": "qualified_ethiopian_legal_reviewer",
+  "reviewed_at": "2026-12-04T12:00:00+00:00",
+  "approximate_translation": true,
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "source": {
+    "title": "Labsii Hojii Lakk. 1156/2019 & Labsii Yakka Kompiitaraa Lakk. 958/2016",
+    "issuer": "Rippaablika Dimookiraatawaa Federaalaa Itoophiyaa",
+    "url": "https://justice.gov.et/en/laws/",
+    "document_date": "2016-07-07"
+  },
+  "provisions": [
+    "Labsii Hojii 1156 Keewwata 14(1)(h), 89, 90",
+    "Labsii Kompiitaraa 958 Keewwata 13(1)-(3)"
+  ],
+  "topics": [
+    "workplace_rights",
+    "child_protection",
+    "online_abuse",
+    "harassment"
+  ],
+  "keywords": [
+    "online",
+    "doorsisa",
+    "hojii daa'immanii",
+    "bakka hojii",
+    "dararaa saalaa",
+    "labsii"
+  ],
+  "sections": [
+    {
+      "kind": "meaning",
+      "heading": "What the law provides",
+      "body": "Hubachiisa Hiikkaa: Kun ibsa waliigalaa seerota federaalaa Itoophiyaa irraa hiikame dha.\n\n• Hojii Daa'immanii fi Qusannoo Saalaa Bakka Hojii (Labsii 1156/2019): Keewwata 14(1)(h) bakka hojiitti dararaa fi miidhaa saalaa ni dhorka. Keewwata 89(2) daa'ima umrii 15 gadii hojjechiisuu ni dhorka; dargaggoonni 15–17 hojii balaa qabu akka hin hojjennee fi sa'aatii 7 ol akka hin hojjenne eegumsa qabu (Keewwata 90).\n• Doorsisa fi Dararaa Online (Labsii 958/2016 Keewwata 13): Interneetii yookiin kompiitaraan barreeffama, suuraa yookiin viidiyoon doorsisuu, yookiin irra deddeebiin sodaa fi dhiphina uumuun hidhaa waggaa 3, 5 yookiin haala cimaa keessatti waggaa 10 tiin nama adabsiisa."
+    },
+    {
+      "kind": "options",
+      "heading": "Possible legal options",
+      "body": "Suuraa ergaawwanii fi guyyaa isaanii meeshaa kee irratti of eeggannoon kaa'i. Poolisii, waajjira hojii fi hawaasummaa, yookiin dhaabbilee gargaarsa seeraa bilisaa (EWLA / EHRC) qunnamuu dandeessa."
+    }
+  ]
+}

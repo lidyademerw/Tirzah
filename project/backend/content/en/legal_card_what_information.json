@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_what_information",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "This is general information, not legal advice.",
+  "sections": [
+    {
+      "heading": "What you can ask",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW A lawyer can explain what you may choose to share. You do not have to tell a story on this page. You can ask which details matter. This page does not list them."
+    }
+  ]
+}

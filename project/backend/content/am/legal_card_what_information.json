@@ -1,0 +1,15 @@
+{
+  "topic": "legal_card_what_information",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": "ይህ አጠቃላይ መረጃ ነው፣ የሕግ ምክር አይደለም።",
+  "sections": [
+    {
+      "heading": "ምን መጠየቅ ይችላሉ",
+      "body": "TODO_REVIEW TODO_LAWYER_REVIEW ጠበቃ ምን መጋራት እንደሚመርጡ ሊያስረዳ ይችላል። በዚህ ገጽ ታሪክ መናገር አይገባዎትም። የትኞቹ ዝርዝሮች እንደሚጠቅሙ መጠየቅ ይችላሉ። ይህ ገጽ አይዘረዝራቸውም።"
+    }
+  ]
+}

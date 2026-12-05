@@ -1,0 +1,147 @@
+{
+  "id": "criminal-code-2004",
+  "legislation": "Criminal Code of the Federal Democratic Republic of Ethiopia (Proclamation No. 414/2004)",
+  "short_name": "Ethiopian Criminal Code",
+  "proclamation_number": "Proclamation No. 414/2004",
+  "document_date": "2005-05-09",
+  "version": 2,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://www.refworld.org/legal/legislation/natlegbod/2005/en/63782",
+  "status_note": "In force since 9 May 2005; note that Articles 596-599 and 634-638 (trafficking/smuggling) were later repealed and replaced by Proclamation No. 1178/2020.",
+  "sections": [
+    {
+      "section_id": "crim-code-art-555-560",
+      "article": "Articles 555, 556, and 560",
+      "subsections": ["Article 555", "Article 556(1)-(2)", "Article 560"],
+      "title": "Bodily Harm Offences — Grave Willful Injury, Common Willful Injury, and Assault",
+      "topics": ["bodily_harm", "violence", "domestic_violence"],
+      "keywords": [
+        "bodily harm", "physical injury", "willful injury", "grave injury", "common injury", "assault",
+        "article 555", "article 556", "article 560", "weapon", "violence",
+        "አካላዊ ጉዳት", "ድብደባ", "አንቀጽ 555", "አንቀጽ 556", "አንቀጽ 560",
+        "miidhaa qaamaa", "reebicha"
+      ],
+      "direct_text": "Under Book V (Offences against Life, Person and Health): Article 555 (Grave Willful Injury) penalizes intentionally inflicting severe bodily injury, such as loss of an organ, permanent disability, or severe disfigurement, with heavier penalties when weapons or dangerous means are used. Article 556 (Common Willful Injury) penalizes intentionally causing bodily injury or health impairment that does not reach the threshold of grave injury (punishable upon complaint under 556(1) with simple imprisonment up to 1 year or fine, or by public prosecution under 556(2) with 6 months to 3 years simple imprisonment where aggravating factors like weapons, poison, or treachery exist). Article 560 (Assaults) covers physical violence or blows that do not leave a demonstrable injury or health impairment.",
+      "plain_explanation": "While FDRE Constitution Article 16 states the general right to be free from bodily harm, Articles 555, 556, and 560 of the Criminal Code turn specific acts of physical violence into punishable crimes based on severity. 'Simple imprisonment' applies to less severe crimes, whereas 'rigorous imprisonment' applies to more serious crimes.",
+      "why_it_matters": "These articles establish enforceable criminal accountability for physical assault and bodily injury, and they also provide the penalty framework cross-referenced by Article 564 (domestic violence).",
+      "related_provisions": [
+        "FDRE Constitution Article 16 (right to protection against bodily harm)",
+        "Criminal Code Article 564 (violence against a marriage partner or cohabiting partner)"
+      ],
+      "human_support": "Seek immediate medical care and medical documentation if injured, and contact police, public prosecutors, or free legal aid."
+    },
+    {
+      "section_id": "crim-code-art-564",
+      "article": "Article 564",
+      "subsections": ["Article 564"],
+      "title": "Domestic Violence — Violence Against a Marriage Partner or Cohabiting Partner",
+      "topics": ["domestic_violence", "women_rights", "bodily_harm"],
+      "keywords": [
+        "domestic violence", "spouse", "husband", "wife", "partner", "irregular union", "cohabiting",
+        "beating", "mental harm", "physical harm", "article 564",
+        "የቤት ውስጥ ጥቃት", "ባል", "ሚስት", "የትዳር አጋር", "አንቀጽ 564",
+        "miidhaa mana keessaa", "hiriyaa gaa'elaa"
+      ],
+      "direct_text": "Article 564 ('Violence Against a Marriage Partner or a Person Cohabiting in an Irregular Union') criminalizes inflicting violence upon a spouse or a person cohabiting in an irregular union that causes common or grave injury to physical or mental health, and applies the penalty provisions of Articles 555 to 560.",
+      "plain_explanation": "Ethiopian criminal law explicitly recognizes that violence between married spouses or unmarried partners living together in an irregular union is a crime, not a private matter. It covers both physical injury and harm to mental health.",
+      "why_it_matters": "Survivors of intimate-partner violence have legal protection whether they are legally married or living together without formal marriage registration, and criminal law remedies exist alongside Family Code remedies.",
+      "related_provisions": [
+        "Criminal Code Articles 555-560 (bodily injury penalties)",
+        "FDRE Constitution Articles 16 and 35(4)",
+        "Revised Family Code (Proclamation No. 213/2000) Articles 49-55 and 75-81 (spousal equality, divorce, maintenance)"
+      ],
+      "human_support": "Emergency services (991), police Women and Child Protection desks, medical one-stop centers, EWLA, and Ministry of Justice Free Legal Aid."
+    },
+    {
+      "section_id": "crim-code-art-561-570",
+      "article": "Articles 561–570",
+      "subsections": ["Articles 561-563", "Article 565", "Articles 566-570"],
+      "title": "Harmful Traditional Practices and Female Genital Mutilation (FGM)",
+      "topics": ["women_rights", "child_protection", "bodily_harm"],
+      "keywords": [
+        "harmful traditional practices", "fgm", "female circumcision", "article 565", "article 561",
+        "harmful custom", "customary practice", "tradition", "mutilation",
+        "ጎጂ ልማዳዊ ድርጊት", "ግርዛት", "አንቀጽ 565"
+      ],
+      "direct_text": "Chapter III of Book V (Articles 561-570) criminalizes harmful traditional practices endangering life or causing bodily or mental injury to pregnant women, newborn children, or other persons. Specifically, Article 565 ('Female Circumcision') criminalizes performing female circumcision (FGM) on a female of any age (punishable with simple imprisonment or fine, with aggravated penalties in Article 566 for infibulation).",
+      "plain_explanation": "These provisions turn FDRE Constitution Article 35(4)'s ban on harmful customs into specific criminal offences, prohibiting practices such as FGM and other physically harmful traditional acts.",
+      "why_it_matters": "They affirm that harmful cultural practices against women and girls are punishable crimes under federal law.",
+      "related_provisions": [
+        "FDRE Constitution Article 35(4)",
+        "Maputo Protocol (Proclamation No. 1082/2018)",
+        "ACRWC Article 21"
+      ],
+      "human_support": "Police Women and Child Protection desks, Women and Children Affairs bureaus, EWLA, and EHRC."
+    },
+    {
+      "section_id": "crim-code-art-576",
+      "article": "Article 576",
+      "subsections": ["Article 576(1)", "Article 576(2)", "Article 576(3)"],
+      "title": "Maltreatment of Minors (Child Abuse, Neglect, and Overtasking)",
+      "topics": ["child_protection", "child_labour", "bodily_harm"],
+      "keywords": [
+        "maltreatment of minors", "child abuse", "neglect", "overtasking", "beating a child",
+        "guardian", "custody", "family rights", "article 576", "corporal punishment",
+        "ሕፃናት", "ጥቃት", "ቸልተኝነት", "አንቀጽ 576"
+      ],
+      "direct_text": "Article 576 ('Maltreatment of Minors'): Sub-article (1) provides that whoever, having the custody or charge of a minor, ill-treats, neglects, overtasks, or beats them for any reason or in any manner is punishable with simple imprisonment not exceeding three months. Sub-article (2) increases punishment to simple imprisonment for not less than one year—plus deprivation of the offender's family rights—where the crime causes grave injury to the child's health, well-being, education, or physical or psychological development. Sub-article (3) contains a statutory exception stating that disciplinary measures taken by parents or responsible persons for proper upbringing do not fall under this article provided they do not contravene the law.",
+      "plain_explanation": "Article 576 makes it a crime for parents, guardians, teachers, or caretakers with custody/charge of a minor to abuse, neglect, overwork, or beat a child—and imposes stronger penalties plus loss of family rights if the harm gravely damages the child's health, schooling, or development. At the same time, note the legal nuance in Article 576(3): while it recognizes lawful parental discipline, FDRE Constitution Article 36(1)(e) strictly bans corporal punishment in schools and childcare institutions, and any discipline that causes unlawful injury violates Criminal Code Articles 555-560 and 576(2).",
+      "why_it_matters": "It creates criminal accountability for child abuse, severe neglect, and exploitative overworking by caregivers while illustrating how constitutional rights and criminal statutes interact.",
+      "related_provisions": [
+        "FDRE Constitution Article 36(1)(d)-(e) and 36(2)",
+        "Criminal Code Articles 555-560 (bodily injury)",
+        "UN CRC Article 19 and ACRWC Article 16"
+      ],
+      "human_support": "If a child may be at risk, prioritize safety: contact emergency services (991), police Child Protection units, or Women and Children Affairs bureaus."
+    },
+    {
+      "section_id": "crim-code-art-587-648",
+      "article": "Articles 587 and 648",
+      "subsections": ["Article 587(1)", "Article 587(2)", "Article 587(3)", "Article 587(4)", "Article 648"],
+      "title": "Abduction for Marriage (Telefa), Forced Marriage, and Early / Child Marriage",
+      "topics": ["forced_marriage", "child_protection", "women_rights", "family_law"],
+      "keywords": [
+        "forced marriage", "early marriage", "child marriage", "abduction", "telefa", "butii",
+        "kidnapping", "marriage without consent", "article 587", "article 648",
+        "ግዳጅ ጋብቻ", "ጠለፋ", "ያለዕድሜ ጋብቻ", "አንቀጽ 587", "አንቀጽ 648",
+        "heeruma dirqamaa", "butii", "ብግዲ መርዓ"
+      ],
+      "direct_text": "Article 587 ('Abduction of a Woman'): Under 587(1), abducting a woman by violence, or obtaining her consent by intimidation, threat, trickery, or deceit with intent to marry her is punishable with rigorous imprisonment from 3 to 10 years (5 to 15 years where the victim is incapable of resisting). Under 587(2), if abduction is accompanied by rape, the separate penalty for rape applies concurrently. Under 587(3), the conclusion of a marriage between the abductor and the victim subsequent to the abduction does NOT preclude criminal liability. Under 587(4), the victim's right to civil compensation is preserved. Article 648 ('Early Marriage'): Concluding a marriage with a minor outside the narrow exceptions permitted by the Family Code is punishable with rigorous imprisonment up to 3 years (if the child is 13 to under 18) or up to 7 years (if the child is under 13).",
+      "plain_explanation": "Forced abduction for marriage (often called telefa) and underage marriage are serious federal crimes. Even if a marriage ceremony takes place afterward, Article 587(3) states explicitly that the abductor can still be prosecuted and punished. Under Article 648, marrying a child under 18 outside lawful Family Code rules carries prison penalties for the adults involved.",
+      "why_it_matters": "It directly enforces constitutional free-consent marriage rules (Article 34) and protects girls and women from abduction and child marriage.",
+      "related_provisions": [
+        "FDRE Constitution Article 34(2) and Article 35(4)",
+        "Revised Family Code (Proclamation No. 213/2000) Articles 6, 7, 13, 14",
+        "ACRWC Article 21(2) (prohibition of child marriage)"
+      ],
+      "human_support": "Police Women and Child Protection desks, Women and Children Affairs offices, public prosecutors, and EWLA."
+    },
+    {
+      "section_id": "crim-code-art-620-627",
+      "article": "Articles 620, 625, 626, and 627",
+      "subsections": ["Article 620(1)-(2)", "Article 625", "Article 626", "Article 627"],
+      "title": "Rape, Sexual Coercion by Authority, and Sexual Offences Against Minors",
+      "topics": ["harassment", "women_rights", "child_protection"],
+      "keywords": [
+        "rape", "sexual assault", "sexual violence", "sexual harassment", "coercion", "authority",
+        "statutory rape", "sexual outrage", "minor", "child sexual abuse",
+        "article 620", "article 625", "article 626", "article 627",
+        "አስገድዶ መድፈር", "ወሲባዊ ጥቃት", "አንቀጽ 620", "አንቀጽ 625", "አንቀጽ 626", "አንቀጽ 627"
+      ],
+      "direct_text": "Article 620(1): Compelling a woman to submit to sexual intercourse outside wedlock by violence, grave intimidation, or after rendering her unconscious or incapable of resistance carries rigorous imprisonment from 5 to 15 years (aggravated under 620(2), including up to 20 years or life in grave aggravated cases such as group rape or offences against helpless/young victims). Article 625 penalizes procuring sexual intercourse or an indecent act from a woman by taking advantage of her material or mental distress or authority exercised as an employer, teacher, protector, or similar role (prosecuted upon complaint). Article 626 penalizes sexual outrages on minors aged 13 to 18 (3 to 15 years rigorous imprisonment for sexual intercourse with a minor). Article 627 penalizes sexual outrages committed on children under 13 years of age (13 to 25 years rigorous imprisonment).",
+      "plain_explanation": "Ethiopian criminal law punishes forced sexual acts, coercion by someone in a position of power (such as a boss or teacher), and any sexual act with a minor—with especially severe penalties for offences against children under 13. Note that 'upon complaint' under Article 625 means formal prosecution begins when the victim files a complaint, whereas rape under Article 620 and child sexual offences under Articles 626-627 are prosecuted as public crimes.",
+      "why_it_matters": "It establishes clear legal protection against sexual violence and abuse of authority, and strict statutory protection for minors regardless of claims of consent.",
+      "related_provisions": [
+        "Labour Proclamation No. 1156/2019 Articles 14(1)(h), 14(2)(h), and 27(1)(i) (workplace sexual harassment)",
+        "UN CRC Article 34 (protection from sexual exploitation and abuse)"
+      ],
+      "human_support": "Prioritize medical care and confidential clinical support (including one-stop centers) and consult a qualified legal professional or EWLA."
+    }
+  ]
+}

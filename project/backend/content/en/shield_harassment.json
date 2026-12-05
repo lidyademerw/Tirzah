@@ -1,0 +1,19 @@
+{
+  "topic": "shield_harassment",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Repeated contact",
+      "body": "TODO_REVIEW Contact may come again and again. You can choose not to reply. This page does not say the contact is your fault."
+    },
+    {
+      "heading": "Limits of this page",
+      "body": "TODO_REVIEW This page does not label another person. It does not promise the contact will stop."
+    }
+  ]
+}

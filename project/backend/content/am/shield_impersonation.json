@@ -1,0 +1,19 @@
+{
+  "topic": "shield_impersonation",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "መገለጫ",
+      "body": "TODO_REVIEW መገለጫ የሚያውቁትን ሰው ወይም ሊያውቅዎት የሚፈልግ ሰው ሊመስል ይችላል። ይህ ገጽ መገለጫዎችን አያረጋግጥም።"
+    },
+    {
+      "heading": "ማዘግየት",
+      "body": "TODO_REVIEW ፈጣን ቅርበት እና የገንዘብ ጥያቄ አብረው ሊታዩ ይችላሉ። ማዘግየት ይችላሉ። ገንዘብ ወይም ምስል መላክ አይገባዎትም።"
+    }
+  ]
+}

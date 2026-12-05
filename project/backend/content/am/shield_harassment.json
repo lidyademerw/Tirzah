@@ -1,0 +1,19 @@
+{
+  "topic": "shield_harassment",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "ተደጋጋሚ ግንኙነት",
+      "body": "TODO_REVIEW ግንኙነት ደጋግሞ ሊመጣ ይችላል። ላለመመለስ መምረጥ ይችላሉ። ይህ ገጽ ግንኙነቱ የእርስዎ ጥፋት ነው አይልም።"
+    },
+    {
+      "heading": "የዚህ ገጽ ገደብ",
+      "body": "TODO_REVIEW ይህ ገጽ ሌላ ሰውን አይሰይምም። ግንኙነቱ እንደሚቆም አይቃልም።"
+    }
+  ]
+}

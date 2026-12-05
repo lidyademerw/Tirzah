@@ -1,0 +1,63 @@
+{
+  "id": "labour-proclamation-1156-2019",
+  "legislation": "Labour Proclamation No. 1156/2019",
+  "short_name": "Labour Proclamation 1156/2019",
+  "proclamation_number": "Proclamation No. 1156/2019",
+  "document_date": "2019-09-05",
+  "version": 2,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://www.ilo.org/dyn/natlex/natlex4.detail?p_isn=109825",
+  "status_note": "In force since 5 September 2019 (replacing Labour Proclamation No. 377/2003).",
+  "sections": [
+    {
+      "section_id": "labour-art-89-90-child-labour",
+      "article": "Articles 89 and 90",
+      "subsections": ["Article 89(1)", "Article 89(2)", "Article 89(3)", "Article 89(4)-(5)", "Article 90"],
+      "title": "Child Labour Prohibition, Minimum Working Age (15), and Protection of Young Workers (15–17)",
+      "topics": ["child_labour", "child_protection", "workplace_rights"],
+      "keywords": [
+        "child labour", "child labor", "young worker", "minimum age", "under 15", "15 to 17",
+        "hazardous work", "working hours", "7 hours", "night work", "article 89", "article 90",
+        "1156/2019", "exploitation",
+        "የሕፃናት ጉልበት", "የሕፃናት ሥራ", "ወጣት ሠራተኛ", "አንቀጽ 89", "አንቀጽ 90",
+        "hojii daa'immanii", "gulbet"
+      ],
+      "direct_text": "Part Eight ('Employment of Young Workers'): Article 89(1) defines a 'young worker' as a natural person who has attained the age of 15 but is below the age of 18 years. Article 89(2): 'It is prohibited to employ persons under 15 years of age.' Article 89(3): 'It is prohibited to assign young workers to perform work which on account of its nature or the conditions in which it is carried on endangers the life or health of the young workers performing it.' Article 89(4) instructs the Ministry to prescribe lists of prohibited hazardous activities (such as lifting heavy loads, underground/mine work, sewers and tunnels, or dangerous electrical/industrial tasks). Under Article 90, normal working hours for young workers may not exceed 7 hours per day (and young workers are restricted from night work, overtime, and work on weekly rest days/public holidays under adjacent Part Eight provisions).",
+      "plain_explanation": "In Ethiopia, employing anyone under 15 years old is strictly illegal. Workers aged 15 to 17 are legally classified as 'young workers'—they may perform safe, non-hazardous work, but employers cannot assign them to dangerous work that threatens their health, safety, morals, or schooling, and cannot make them work more than 7 hours a day. Note that informal domestic or family agricultural work can raise complex enforcement questions outside formal employment contracts.",
+      "why_it_matters": "Articles 89 and 90 translate FDRE Constitution Article 36(1)(d) and ILO minimum-age standards into clear workplace rules enforceable by labour inspectors.",
+      "related_provisions": [
+        "FDRE Constitution Article 36(1)(d) (protection from exploitative and hazardous work)",
+        "Criminal Code Article 576 (maltreatment and overtasking of minors)",
+        "Proclamation No. 1178/2020 (trafficking for forced child labour)",
+        "UN CRC Article 32 and ACRWC Article 15"
+      ],
+      "human_support": "Report unlawful child employment or hazardous youth work to the Ministry of Labor and Skills, regional labour inspection offices, Women and Children Affairs offices, or police."
+    },
+    {
+      "section_id": "labour-art-14-27-harassment",
+      "article": "Articles 14 and 27",
+      "subsections": ["Article 14(1)(h)", "Article 14(2)(h)", "Article 27(1)(i)"],
+      "title": "Workplace Sexual Harassment and Sexual Violence",
+      "topics": ["workplace_rights", "harassment", "women_rights"],
+      "keywords": [
+        "workplace", "sexual harassment", "sexual violence", "employer", "worker", "boss",
+        "termination", "severance", "article 14", "article 27", "1156/2019",
+        "የሥራ ቦታ", "ወሲባዊ ትንኮሳ", "አሠሪ", "አንቀጽ 14", "አንቀጽ 27"
+      ],
+      "direct_text": "Article 14(1)(h) makes it unlawful for an employer—and Article 14(2)(h) prohibits any worker—from committing sexual harassment or sexual violence at the workplace. Under Article 27(1)(i), committing sexual harassment or sexual violence at the workplace constitutes a valid ground for termination of an employment contract without prior notice. Adjacent provisions allow a worker subjected to workplace sexual harassment or violence (especially where an employer fails to take corrective action) to terminate employment without notice while remaining entitled to severance pay and compensation.",
+      "plain_explanation": "Proclamation No. 1156/2019 explicitly bans sexual harassment and sexual violence at work whether committed by a manager, employer, or coworker. Employers have a duty to address harassment; a perpetrator can be dismissed without notice, and an affected worker who leaves because of harassment does not lose severance protections.",
+      "why_it_matters": "It provides specific labour-law remedies (dismissal of perpetrators, severance, and compensation) alongside criminal law protections.",
+      "related_provisions": [
+        "FDRE Constitution Article 35 (equality and protection from harm)",
+        "Criminal Code Article 625 (sexual coercion using workplace authority)"
+      ],
+      "human_support": "Internal HR/grievance committees (if safe), Ministry of Labor and Skills / regional labour offices, Labour Relations Boards, police (for criminal acts), and EWLA."
+    }
+  ]
+}

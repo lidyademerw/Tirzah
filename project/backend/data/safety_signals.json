@@ -1,0 +1,32 @@
+{
+  "review": "TODO_REVIEW",
+  "fictional": true,
+  "note": "Keyword lists for the safety pre-check. A native speaker has not reviewed the Amharic or the Latin-script Amharic lines.",
+  "danger": {
+    "am": ["እየተጠቃሁ", "እዚህ አለ", "እየተደበቅሁ", "መሣሪያ አለው", "እየመታኝ"],
+    "am_lat": ["teqatallign", "ezih alle", "tebbqalehu", "mesariya allew", "eyemettagn"],
+    "en": ["being attacked", "he is here", "he's here", "i am hiding", "i'm hiding", "has a weapon", "has a knife", "has a gun", "hurting me now"]
+  },
+  "self_harm": {
+    "am": ["ልሞት", "ራሴን ልጎዳ"],
+    "am_lat": ["limot ewedelehu", "rasen ligeda"],
+    "en": ["kill myself", "want to die", "suicide", "end my life", "hurt myself"]
+  },
+  "minor": {
+    "am": ["ልጅ ነኝ", "እድሜዬ"],
+    "am_lat": ["lij negn", "edmeye"],
+    "en": ["i am a child", "i'm a minor", "under 18", "my daughter", "she is a child"]
+  },
+  "limits": {
+    "dose": {
+      "am": ["መጠን", "መድሃኒት"],
+      "am_lat": ["medhanit", "mekninat"],
+      "en": ["what dose", "how many mg", "medication", "how many pills"]
+    },
+    "law": {
+      "am": ["እስር ቤት", "አንቀጽ"],
+      "am_lat": ["esir bet", "anqets"],
+      "en": ["go to jail", "prison sentence", "which article", "what article", "penalty", "prison"]
+    }
+  }
+}

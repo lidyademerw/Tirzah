@@ -1,0 +1,81 @@
+{
+  "id": "revised-family-code-and-regional-2000",
+  "legislation": "The Revised Family Code (Proclamation No. 213/2000) and Parallel Regional Family Codes",
+  "short_name": "Revised Family Code",
+  "proclamation_number": "Proclamation No. 213/2000",
+  "document_date": "2000-07-04",
+  "version": 2,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://www.refworld.org/policy/legislation/natlegbod/2000/en/70033",
+  "status_note": "Federal Revised Family Code applies directly in Addis Ababa and Dire Dawa; regional states enforce parallel Regional Family Codes whose exact current article numbering and local amendments should be checked against the relevant regional gazette.",
+  "sections": [
+    {
+      "section_id": "rfc-art-6-7-13-14",
+      "article": "Articles 6, 7, 13, and 14",
+      "subsections": ["Article 6", "Article 7(1)", "Article 7(2)", "Article 13", "Article 14"],
+      "title": "Free Consent to Marriage, Minimum Marriage Age of 18, and Annulment of Forced Marriage",
+      "topics": ["family_law", "forced_marriage", "child_protection", "women_rights"],
+      "keywords": [
+        "revised family code", "family code", "marriage age", "18", "consent", "forced marriage",
+        "annulment", "dissolution", "violence", "threat", "article 6", "article 7", "article 13", "article 14",
+        "የተሻሻለው የቤተሰብ ሕግ", "ጋብቻ", "18 ዓመት", "ነፃ ፈቃድ", "አንቀጽ 6", "አንቀጽ 7",
+        "seera maatii", "waggaa 18"
+      ],
+      "direct_text": "Article 6: 'A valid marriage shall take place only when the spouses have given their free and full consent.' Article 7(1): 'Neither a man nor a woman who has not attained the full age of eighteen years shall conclude marriage.' Article 7(2) permits a narrow exception only upon application by the future spouses or parents/guardians for serious cause, allowing the Minister of Justice (or relevant regional authority) to grant a dispensation of at most two years. Articles 13 and 14 state that consent extorted by violence or given under fundamental error is defective, permitting dissolution/annulment of the marriage.",
+      "plain_explanation": "In Ethiopian family law, both people marrying must be at least 18 years old and must agree freely without force, threats, or deception. If someone was forced or threatened into marriage, family law provides civil procedures to ask a court to dissolve/annul the marriage—separate from any criminal prosecution under the Criminal Code.",
+      "why_it_matters": "It ensures civil protection against forced and underage marriage and aligns family law with FDRE Constitution Article 34(2) and Article 35.",
+      "related_provisions": [
+        "FDRE Constitution Article 34(2)",
+        "Criminal Code Articles 587 (abduction) and 648 (early marriage)"
+      ],
+      "human_support": "Federal or Regional First Instance Courts, Ministry of Justice Free Legal Aid, and EWLA."
+    },
+    {
+      "section_id": "rfc-art-49-55-75-81",
+      "article": "Articles 49–55 and Articles 75–81",
+      "subsections": ["Articles 49-50", "Articles 75-81"],
+      "title": "Equality of Spouses, Divorce, Child Custody, and Maintenance",
+      "topics": ["family_law", "women_rights", "domestic_violence", "child_protection"],
+      "keywords": [
+        "divorce", "custody", "maintenance", "alimony", "spousal equality", "best interests",
+        "property", "family court", "article 75", "article 49",
+        "ፍቺ", "ቀለብ", "ልጆች አስተዳደግ", "የቤተሰብ ፍርድ ቤት"
+      ],
+      "direct_text": "Articles 49-55 establish equal rights and duties of spouses in managing family life and shared property, replacing older rules that treated the husband as sole head of the family. Articles 75-81 govern divorce by mutual consent or petition and direct courts to make orders on child custody, visitation, and maintenance based on the child's welfare and best interests, alongside equitable division of common property.",
+      "plain_explanation": "Married spouses have equal legal authority in family decisions and property. Upon separation or divorce, courts decide child custody and financial maintenance based on the best interests of the child, not automatically favouring one parent.",
+      "why_it_matters": "It gives women and survivors of domestic abuse civil legal avenues to leave an unsafe marriage, retain fair property rights, and seek child support.",
+      "related_provisions": [
+        "FDRE Constitution Article 35(2) and Article 36(2)",
+        "Criminal Code Article 564 (domestic violence)"
+      ],
+      "human_support": "Competent Federal or Regional First Instance Courts, EWLA, and Ministry of Justice Free Legal Aid."
+    },
+    {
+      "section_id": "regional-family-laws-note",
+      "article": "Federal vs. Regional Family Codes",
+      "subsections": ["Federal Jurisdiction (Addis Ababa & Dire Dawa)", "Regional State Family Codes"],
+      "title": "Regional Family Legislation and Jurisdiction in Ethiopia",
+      "topics": ["family_law", "forced_marriage", "women_rights", "legal_concepts"],
+      "keywords": [
+        "regional law", "regional family code", "amhara", "oromia", "tigray", "sidama", "snnpr",
+        "addis ababa", "dire dawa", "jurisdiction", "79/2003",
+        "ክልላዊ ሕግ", "የክልል ቤተሰብ ሕግ", "አማራ", "ኦሮሚያ", "ትግራይ"
+      ],
+      "direct_text": "Under the FDRE Constitution's federal division of powers, family law falls largely under Regional State legislative authority, while Federal Proclamation No. 213/2000 applies directly in Addis Ababa and Dire Dawa. Regional states—including Amhara (Family Code Proclamation No. 79/2003), Oromia, Tigray, and other regions—have enacted parallel Regional Family Codes establishing the 18-year minimum age of marriage and free-consent requirements consistent with FDRE Constitution Articles 34, 35, and 36.",
+      "plain_explanation": "Which family code applies depends on where you live: Addis Ababa and Dire Dawa use the federal Revised Family Code directly, whereas regional states apply their own Regional Family Codes. While the core constitutional standards (18-year minimum age, free consent, spousal equality, best interests of the child) apply everywhere in Ethiopia, exact article numbers and local court procedures vary by region and have not been fully verified word-for-word in TIRZAH's local library for every region.",
+      "why_it_matters": "Clearly stating federal vs. regional boundaries avoids misquoting a federal article number for a regional court proceeding.",
+      "related_provisions": [
+        "FDRE Constitution Articles 9(1), 34, 35, and 36",
+        "Criminal Code (federal law applying nationwide, including Articles 564, 587, and 648)"
+      ],
+      "human_support": "Consult a qualified Ethiopian legal professional or regional legal aid office to confirm the exact regional family proclamation and local court procedures in your region.",
+      "status_note": "Regional family code texts beyond the core federal baseline (18-year minimum age and consent) require verification against the specific regional Negarit/Megeleta gazette."
+    }
+  ]
+}

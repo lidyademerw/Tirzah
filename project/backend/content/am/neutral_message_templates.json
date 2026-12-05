@@ -1,0 +1,31 @@
+{
+  "topic": "neutral_message_templates",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "እንዴት እንደሚጠቀሙ",
+      "body": "TODO_REVIEW ረዳት ከእነዚህ መስመሮች አንዱን ሊልክ ይችላል። ቃላቱን መቀየር ይችላሉ። ቃል አይጨምሩ። ነቀፋ አይጨምሩ።"
+    },
+    {
+      "heading": "እዚህ",
+      "body": "TODO_REVIEW እዚህ ነኝ። ቀጣዩን እርምጃ እርስዎ ይመርጣሉ።"
+    },
+    {
+      "heading": "ግላዊነት",
+      "body": "TODO_REVIEW የነገሩኝን አላጋራም።"
+    },
+    {
+      "heading": "አለመገናኘት",
+      "body": "TODO_REVIEW እርስዎ ካልጠየቁ በስተቀር ማንንም አላገኝም።"
+    },
+    {
+      "heading": "ማዳመጥ",
+      "body": "TODO_REVIEW ማዳመጥ እችላለሁ። አልወቅስዎትም።"
+    }
+  ]
+}

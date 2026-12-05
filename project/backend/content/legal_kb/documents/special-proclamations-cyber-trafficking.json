@@ -1,0 +1,61 @@
+{
+  "id": "special-proclamations-cyber-trafficking",
+  "legislation": "Computer Crime Proclamation No. 958/2016 and Prevention and Suppression of Trafficking in Persons and Smuggling of Persons Proclamation No. 1178/2020",
+  "short_name": "Computer Crime (958/2016) & Anti-Trafficking (1178/2020)",
+  "proclamation_number": "Proclamation No. 958/2016 & Proclamation No. 1178/2020",
+  "document_date": "2020-04-01",
+  "version": 1,
+  "status": "reviewed",
+  "verification_status": "verified",
+  "jurisdiction": {
+    "level": "federal",
+    "region": null
+  },
+  "issuer": "Federal Democratic Republic of Ethiopia",
+  "source_url": "https://justice.gov.et/en/laws/",
+  "status_note": "Computer Crime Proclamation No. 958/2016 entered into force 7 July 2016; Proclamation No. 1178/2020 entered into force April 2020 and repealed Proclamation No. 909/2015 as well as Criminal Code Articles 596-599 and 634-638. Verify specific sub-article numbers of Proc. 1178/2020 directly in the official Federal Negarit Gazette when needed.",
+  "sections": [
+    {
+      "section_id": "cyber-proc-958-art-13",
+      "article": "Computer Crime Proclamation No. 958/2016 Article 13",
+      "subsections": ["Article 13(1)", "Article 13(2)", "Article 13(3)"],
+      "title": "Online Intimidation, Cyberstalking, Harassment, and Digital Defamation",
+      "topics": ["online_abuse", "harassment", "women_rights"],
+      "keywords": [
+        "online abuse", "cyber", "cybercrime", "computer crime", "blackmail", "sextortion",
+        "threat", "intimidation", "stalking", "harassment", "photo", "video", "defamation",
+        "958/2016", "article 13", "social media",
+        "ኦንላይን", "ኢንተርኔት", "ማስፈራራት", "ፎቶ", "አዋጅ 958", "doorsisa"
+      ],
+      "direct_text": "Article 13 ('Crimes against Liberty and Reputation of Persons') of Computer Crime Proclamation No. 958/2016 (7 July 2016): Article 13(1) penalizes intentionally intimidating or threatening another person or their family with serious danger or injury by disseminating writing, video, audio, or image through a computer system (simple imprisonment up to 3 years, or rigorous imprisonment up to 5 years in serious cases). Article 13(2) penalizes causing fear, threat, or psychological strain by repeatedly transmitting information about a person/family or surveilling computer communication (up to 5 years simple imprisonment, or up to 10 years rigorous imprisonment in serious cases). Article 13(3) penalizes disseminating defamatory writing, video, audio, or image online (up to 3 years simple imprisonment and a fine up to 30,000 Birr).",
+      "plain_explanation": "Online threats, extortion/blackmail messages, persistent cyberstalking, and non-consensual sharing of harassing or defamatory images and videos are federal crimes in Ethiopia under Proclamation No. 958/2016.",
+      "why_it_matters": "It provides specific digital-era criminal protection for people facing online gender-based violence, blackmail, and harassment.",
+      "related_provisions": [
+        "FDRE Constitution Article 26 (right to privacy)",
+        "Criminal Code Article 580 / 613 (extortion / defamation rules where applicable)"
+      ],
+      "human_support": "Preserve screenshots, URLs, and dates safely on your own device (use TIRZAH's Evidence Guide at /evidence — never share intimate images or pay extortion demands), and consult police cybercrime units or EWLA."
+    },
+    {
+      "section_id": "trafficking-proc-1178-2020",
+      "article": "Proclamation No. 1178/2020",
+      "subsections": ["Anti-Trafficking Framework (Repealed Proc. 909/2015 & Criminal Code Arts. 596-599, 634-638)"],
+      "title": "Prevention and Suppression of Trafficking in Persons (Forced Labour, Child Exploitation, Forced Marriage Trafficking)",
+      "topics": ["trafficking", "child_protection", "child_labour", "women_rights", "forced_marriage"],
+      "keywords": [
+        "trafficking", "1178/2020", "909/2015", "596", "597", "forced labour", "child exploitation",
+        "domestic servitude", "victim rehabilitation", "smuggling",
+        "ሕገወጥ የሰዎች ዝውውር", "አዋጅ 1178", "የጉልበት ብዝበዛ"
+      ],
+      "direct_text": "Prevention and Suppression of Trafficking in Persons and Smuggling of Persons Proclamation No. 1178/2020 (April 2020) is Ethiopia's active primary anti-trafficking statute. It explicitly repealed Proclamation No. 909/2015 as well as Criminal Code Articles 596-599 and 634-638. It criminalizes recruiting, transporting, transferring, harbouring, or receiving persons—particularly women and children—for exploitation including forced labour, domestic servitude, sexual exploitation, forced marriage, or illegal child adoption/exploitation, and establishes a victim protection and rehabilitation framework.",
+      "plain_explanation": "When researching older textbooks or online summaries that cite Criminal Code Articles 596 or 597 for trafficking in women and children, note that Proclamation No. 1178/2020 replaced those articles. Exact section-by-section penalty ranges from Proclamation No. 1178/2020 are not stored verbatim in TIRZAH's local library and should be checked directly in the official Federal Negarit Gazette text.",
+      "why_it_matters": "It prevents citing repealed Criminal Code provisions as current law and reflects Ethiopia's active statutory protection against trafficking and child exploitation.",
+      "related_provisions": [
+        "FDRE Constitution Article 18(2)-(3) (ban on slavery, trafficking, and forced labour)",
+        "Labour Proclamation No. 1156/2019 Article 89 (minimum working age 15)"
+      ],
+      "human_support": "Police, public prosecutors, Women and Children Affairs offices, and Ministry of Justice Free Legal Aid.",
+      "status_note": "Confirmed active repealing statute (Proc. 1178/2020); specific sub-article penalty text is not stored verbatim locally and should be verified in the Federal Negarit Gazette."
+    }
+  ]
+}

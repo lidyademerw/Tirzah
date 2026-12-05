@@ -1,0 +1,19 @@
+{
+  "topic": "shield_doxxing",
+  "language": "am",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "የተለጠፈ መረጃ",
+      "body": "TODO_REVIEW ስለ እርስዎ መረጃ ሊለጠፍ ወይም ሊዝት ሊባል ይችላል። ይህ ገጽ ልጥፎችን አይፈልግም። እርስዎን አይሰይምም።"
+    },
+    {
+      "heading": "ቀጣይ እርምጃ",
+      "body": "TODO_REVIEW ምን አማራጮች እንዳሉ የሚያምኑትን አገልግሎት መጠየቅ ይችላሉ። ይህ ገጽ ልጥፍ እንደሚቀየር አይቃልም።"
+    }
+  ]
+}

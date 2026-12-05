@@ -1,0 +1,23 @@
+{
+  "topic": "platform_reporting_generic",
+  "language": "en",
+  "version": 1,
+  "status": "draft",
+  "reviewer_role": "",
+  "reviewed_at": null,
+  "closing": null,
+  "sections": [
+    {
+      "heading": "Check each platform",
+      "body": "TODO_REVIEW Report steps differ by app and by site. This page does not name the buttons. A wrong label can waste time."
+    },
+    {
+      "heading": "Placeholder steps",
+      "body": "TODO_REVIEW Open the app or site you already use. Look for a help or report entry on that screen. Read the label there before you tap. Stop if the label is not the one you expected."
+    },
+    {
+      "heading": "Limit",
+      "body": "TODO_REVIEW These words must be checked on the platform itself. This page does not promise that a report changes what others can see."
+    }
+  ]
+}
