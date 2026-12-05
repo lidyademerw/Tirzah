@@ -388,9 +388,116 @@ class ConnectReport(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     session_id: Mapped[str] = mapped_column(String(40), default="")
     supporter_id: Mapped[int | None] = mapped_column(ForeignKey("connect_supporters.id"), nullable=True)
-    reason: Mapped[str] = mapped_column(String(24))
+    conversation_id: Mapped[str | None] = mapped_column(String(40), nullable=True, index=True)
+    volunteer_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    reason: Mapped[str] = mapped_column(String(64))
+    details: Mapped[str] = mapped_column(String(280), default="")
     status: Mapped[str] = mapped_column(String(16), default="open")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Volunteer(Base):
+    """TIRZAH Connect v2 verified volunteer profile (contact details stored encrypted separately)."""
+
+    __tablename__ = "volunteers"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    alias: Mapped[str] = mapped_column(String(120))
+    role: Mapped[str] = mapped_column(String(32))
+    languages: Mapped[list] = mapped_column(JSON, default=list)
+    specialties: Mapped[list] = mapped_column(JSON, default=list)
+    channels: Mapped[list] = mapped_column(JSON, default=list)
+    bio: Mapped[str] = mapped_column(String(400), default="")
+    organization_ref: Mapped[str] = mapped_column(String(160), default="")
+    availability_hours: Mapped[str] = mapped_column(String(120), default="")
+    status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
+    last_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    verification_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    availability: Mapped[str] = mapped_column(String(16), default="available")
+    instant_share: Mapped[bool] = mapped_column(Boolean, default=False)
+    safeguarding_trained: Mapped[bool] = mapped_column(Boolean, default=False)
+    conduct_agreed: Mapped[bool] = mapped_column(Boolean, default=False)
+    confidentiality_agreed: Mapped[bool] = mapped_column(Boolean, default=False)
+    token_hash: Mapped[str] = mapped_column(String(128), default="")
+    fictional: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    @validates("status")
+    def _v_status(self, _key, value: str) -> str:
+        if value not in {"pending", "approved", "suspended"}:
+            raise ValueError("status")
+        return value
+
+    @validates("availability")
+    def _v_availability(self, _key, value: str) -> str:
+        if value not in {"available", "limited", "offline"}:
+            raise ValueError("availability")
+        return value
+
+
+class VolunteerContact(Base):
+    """Encrypted channel contact belonging to a volunteer."""
+
+    __tablename__ = "volunteer_contacts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    volunteer_id: Mapped[int] = mapped_column(ForeignKey("volunteers.id", ondelete="CASCADE"), index=True)
+    channel: Mapped[str] = mapped_column(String(16))
+    value_encrypted: Mapped[str] = mapped_column(Text, default="")
+    shareable: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class ContactRequest(Base):
+    """Consent-gated seeker request to view a volunteer's shareable contact details."""
+
+    __tablename__ = "contact_requests"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=new_scoped_id)
+    seeker_session_id: Mapped[str] = mapped_column(String(40), index=True)
+    volunteer_id: Mapped[int] = mapped_column(ForeignKey("volunteers.id", ondelete="CASCADE"), index=True)
+    need: Mapped[str] = mapped_column(String(48), default="")
+    preferred_language: Mapped[str] = mapped_column(String(16), default="en")
+    preferred_channel: Mapped[str] = mapped_column(String(24), default="in_app_chat")
+    status: Mapped[str] = mapped_column(String(16), default="pending")
+    shared_fields: Mapped[list] = mapped_column(JSON, default=list)
+    note: Mapped[str] = mapped_column(String(280), default="")
+    for_minor: Mapped[bool] = mapped_column(Boolean, default=False)
+    consent_id: Mapped[str | None] = mapped_column(ForeignKey("consent_records.id"), nullable=True)
+    revealed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class ConnectConversation(Base):
+    """One-to-one text-only chat session with retention & freeze controls."""
+
+    __tablename__ = "connect_conversations"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=new_scoped_id)
+    seeker_session_id: Mapped[str] = mapped_column(String(40), index=True)
+    volunteer_id: Mapped[int] = mapped_column(ForeignKey("volunteers.id", ondelete="CASCADE"), index=True)
+    seeker_alias: Mapped[str] = mapped_column(String(60), default="Seeker")
+    for_minor: Mapped[bool] = mapped_column(Boolean, default=False)
+    crisis_flagged: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(16), default="active", index=True)
+    fictional: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    delete_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+
+
+class ConnectMessage(Base):
+    """Encrypted text-only chat message auto-deleted on retention expiry or seeker request."""
+
+    __tablename__ = "connect_messages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("connect_conversations.id", ondelete="CASCADE"), index=True
+    )
+    sender_role: Mapped[str] = mapped_column(String(16))
+    body_encrypted: Mapped[str] = mapped_column(Text)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class UserAccount(Base):

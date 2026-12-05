@@ -37,7 +37,7 @@ SUB_CITIES = {
     "Lideta",
     "Nifas Silk-Lafto",
     "Kolfe Keranio",
-    "Gulele",
+    "Gullele",
     "Addis Ketema",
     "Akaki Kaliti",
 }

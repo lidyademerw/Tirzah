@@ -13,6 +13,7 @@ import app.database as database
 from app.models import DetectionEvent, Referral, ReferralAccessLog, ReferralSlipRow, SessionRow
 from app.privacy import audit
 from services.connect import purge_connect
+from services.connect_v2 import purge_connect_conversations
 
 
 def _now(moment: datetime | None) -> datetime:
@@ -45,6 +46,7 @@ def purge_expired(db: Session, now: datetime | None = None) -> dict[str, int]:
     )
     sessions = db.query(SessionRow).filter(SessionRow.expires_at <= moment).delete(synchronize_session=False)
     connect = purge_connect(db, moment)
+    expired_v2_chats = purge_connect_conversations(db, moment)
     db.commit()
     return {
         "detection_events": events,
@@ -52,6 +54,7 @@ def purge_expired(db: Session, now: datetime | None = None) -> dict[str, int]:
         "referral_slips": slips,
         "referral_access_logs": logs,
         "sessions": sessions,
+        "connect_v2_conversations": expired_v2_chats,
         **connect,
     }
 

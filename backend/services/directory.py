@@ -14,7 +14,88 @@ STALE_AFTER = timedelta(days=30)
 PARTNER_LABEL = "potential partner, information to verify"
 STALE_LABEL = "Stale: last verified more than 30 days ago"
 UNVERIFIED_LABEL = "Not yet confirmed. Call before you go."
+FICTIONAL_LABEL = "Fictional demo record — not a real organization."
 _DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+SUPPORT_CATEGORIES = (
+    "legal_assistance",
+    "womens_support",
+    "counseling_psychosocial",
+    "healthcare",
+    "emergency_protection",
+    "child_family_support",
+    "digital_safety",
+)
+
+_CATEGORY_TO_SUPPORT: dict[str, tuple[str, ...]] = {
+    "legal_aid": ("legal_assistance",),
+    "one_stop_center": ("emergency_protection", "healthcare", "counseling_psychosocial", "womens_support"),
+    "hospital": ("healthcare",),
+    "health_center": ("healthcare",),
+    "pharmacy": ("healthcare",),
+    "police_unit": ("emergency_protection",),
+    "shelter": ("emergency_protection", "womens_support"),
+    "counseling": ("counseling_psychosocial",),
+    "university_office": ("counseling_psychosocial", "womens_support"),
+}
+
+
+def has_valid_coordinates(lat, lng) -> bool:
+    """Return True when lat/lng are finite WGS84 coordinates (excluding null-island 0,0)."""
+    if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
+        return False
+    if isinstance(lat, bool) or isinstance(lng, bool):
+        return False
+    if not (math.isfinite(lat) and math.isfinite(lng)):
+        return False
+    if not (-90.0 <= float(lat) <= 90.0 and -180.0 <= float(lng) <= 180.0):
+        return False
+    if float(lat) == 0.0 and float(lng) == 0.0:
+        return False
+    return True
+
+
+def support_categories_for(row, *, effective_category: str | None = None) -> list[str]:
+    """Map a provider's primary category and verified tags into multi-category help buckets."""
+    cat = effective_category or row.category
+    ordered: list[str] = list(_CATEGORY_TO_SUPPORT.get(cat, ()))
+    hours = getattr(row, "hours", None) or {}
+    if cat == "hospital" and row.verification_status == "verified" and isinstance(hours, dict) and hours.get("is_24h"):
+        if "emergency_protection" not in ordered:
+            ordered.append("emergency_protection")
+    if row.verification_status == "verified":
+        for tag in getattr(row, "services", None) or []:
+            if tag in SUPPORT_CATEGORIES and tag not in ordered:
+                ordered.append(tag)
+            elif tag == "counseling" and "counseling_psychosocial" not in ordered:
+                ordered.append("counseling_psychosocial")
+            elif tag in {"post_exposure_medication", "emergency_contraception"} and "healthcare" not in ordered:
+                ordered.append("healthcare")
+    return ordered
+
+
+def matches_text_query(row, query: str | None) -> bool:
+    if not query:
+        return True
+    needle = " ".join(query.casefold().split())
+    if not needle:
+        return True
+    if needle in {"addis", "addis ababa", "addis abeba", "አዲስ አበባ"}:
+        # Match any facility with an Addis sub-city or Addis coordinates.
+        if getattr(row, "sub_city", ""):
+            return True
+    haystack = " ".join(
+        part
+        for part in (
+            getattr(row, "name", "") or "",
+            getattr(row, "name_en", "") or "",
+            getattr(row, "name_am", "") or "",
+            getattr(row, "sub_city", "") or "",
+            getattr(row, "address_text", "") or "",
+        )
+        if part
+    ).casefold()
+    return needle in haystack
 
 
 def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -104,11 +185,37 @@ def _rank(row, distance: float | None):
     return (verified_rank, priority_rank, distance, row.name.casefold())
 
 
+def available_support_categories(
+    rows,
+    *,
+    include_stale: bool = False,
+    need: str | None = None,
+    now: datetime | None = None,
+) -> list[str]:
+    """Return only SUPPORT_CATEGORIES that have at least one eligible service."""
+    moment = now or datetime.now(ADDIS)
+    found: set[str] = set()
+    for row in rows:
+        if not pharmacy_allowed(row.category, row.verification_status, need):
+            continue
+        if is_stale(row.last_verified_at, moment) and not include_stale:
+            continue
+        eff_cat = (
+            "health_center"
+            if (row.verification_status != "verified" and row.category == "one_stop_center")
+            else row.category
+        )
+        found.update(support_categories_for(row, effective_category=eff_cat))
+    return [cat for cat in SUPPORT_CATEGORIES if cat in found]
+
+
 def select_services(
     rows,
     *,
     sub_city: str | None = None,
     category: str | None = None,
+    support_category: str | None = None,
+    query: str | None = None,
     lat: float | None = None,
     lng: float | None = None,
     include_stale: bool = False,
@@ -116,19 +223,29 @@ def select_services(
     now: datetime | None = None,
 ) -> list:
     moment = now or datetime.now(ADDIS)
-    use_distance = lat is not None and lng is not None
+    use_distance = has_valid_coordinates(lat, lng)
     chosen = []
     for row in rows:
-        if sub_city and row.sub_city != sub_city:
+        if sub_city and (row.sub_city or "").casefold() != sub_city.casefold():
             continue
         if category and row.category != category:
+            continue
+        if support_category and support_category != "all":
+            eff_cat = "health_center" if (row.verification_status != "verified" and row.category == "one_stop_center") else row.category
+            if support_category not in support_categories_for(row, effective_category=eff_cat):
+                continue
+        if query and not matches_text_query(row, query):
             continue
         if not pharmacy_allowed(row.category, row.verification_status, need):
             continue
         stale = is_stale(row.last_verified_at, moment)
         if stale and not include_stale:
             continue
-        distance = haversine_km(lat, lng, row.latitude, row.longitude) if use_distance else None
+        distance = (
+            haversine_km(lat, lng, row.latitude, row.longitude)
+            if (use_distance and has_valid_coordinates(row.latitude, row.longitude))
+            else None
+        )
         chosen.append((row, stale, distance))
     chosen.sort(key=lambda item: _rank(item[0], item[2]))
     verified = [item for item in chosen if item[0].verification_status == "verified"]
@@ -148,25 +265,30 @@ def public_service(row, *, stale: bool, now: datetime) -> dict:
     # an unverified row must not wear it.
     if not verified and category == "one_stop_center":
         category = "health_center"
+    coords_ok = has_valid_coordinates(row.latitude, row.longitude)
     return {
         "id": row.id,
         "name": row.name,
         "name_en": row.name_en or "",
         "name_am": row.name_am or "",
         "category": category,
+        "support_categories": support_categories_for(row, effective_category=category),
         "sub_city": row.sub_city or "",
-        "latitude": row.latitude,
-        "longitude": row.longitude,
+        "latitude": row.latitude if coords_ok else None,
+        "longitude": row.longitude if coords_ok else None,
+        "coordinates_valid": coords_ok,
         "address_text": row.address_text or "",
         "contact": row.contact,
         "services": list(row.services or []) if verified else [],
         "hours": row.hours if verified else {},
         "female_provider_available": row.female_provider_available if verified else None,
         "verification_status": row.verification_status,
+        "verified_real": verified and not bool(row.is_fictional),
         "verification_method": row.verification_method,
         "last_verified_at": verified_at.isoformat() if verified_at else None,
         "source": row.source,
         "is_fictional": row.is_fictional,
+        "fictional_label": FICTIONAL_LABEL if row.is_fictional else None,
         "open_now": open_now(row.verification_status, row.hours, now) if verified else None,
         "stale": stale,
         "stale_label": STALE_LABEL if stale else None,

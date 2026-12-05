@@ -109,7 +109,7 @@ _PLACES = [
     {
         "name": "FICTIONAL Gulele Shelter House",
         "category": "shelter",
-        "sub_city": "Gulele",
+        "sub_city": "Gullele",
         "latitude": 9.066,
         "longitude": 38.742,
         "services": ["listening", "information"],

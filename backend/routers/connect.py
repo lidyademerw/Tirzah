@@ -6,14 +6,14 @@ person confirms it. Desk and review routes require a token.
 
 import json
 
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Body, Depends, Header
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models import ConnectOrganization
-from services import connect
+from services import connect, connect_v2
 
 router = APIRouter(prefix="/api/connect", tags=["connect"])
 
@@ -123,8 +123,31 @@ def apply(body: ApplicationIn, db: Session = Depends(get_db)):
 
 
 @router.post("/requests")
-def request_support(body: RequestIn, db: Session = Depends(get_db)):
+def request_support(raw: dict = Body(...), db: Session = Depends(get_db)):
+    if "volunteer_id" in raw:
+        try:
+            return connect_v2.create_contact_request(
+                db,
+                seeker_session_id=str(raw.get("session_id") or ""),
+                volunteer_id=int(raw["volunteer_id"]),
+                need=str(raw.get("need") or ""),
+                preferred_language=str(raw.get("preferred_language") or "en"),
+                preferred_channel=str(raw.get("preferred_channel") or "in_app_chat"),
+                shared_fields=list(raw.get("shared_fields") or []),
+                note=str(raw.get("note") or ""),
+                for_minor=bool(raw.get("for_minor", False)),
+                consent_confirmed=bool(raw.get("confirmed") or raw.get("consent_confirmed")),
+            )
+        except LookupError as exc:
+            return JSONResponse({"error": str(exc)}, status_code=404)
+        except PermissionError as exc:
+            code = str(exc)
+            return JSONResponse({"error": code}, status_code=409 if code == "minor_safeguarding_required" else 403)
+        except ValueError as exc:
+            code = str(exc)
+            return JSONResponse({"error": code}, status_code=415 if code == "uploads_not_accepted" else 422)
     try:
+        body = RequestIn(**raw)
         return connect.preview_or_create_request(db, body.model_dump())
     except (ValueError, PermissionError) as exc:
         return _fail(exc)
@@ -139,8 +162,21 @@ def withdraw(request_id: str, body: WithdrawIn, db: Session = Depends(get_db)):
 
 
 @router.post("/reports")
-def report(body: ReportIn, db: Session = Depends(get_db)):
+def report(raw: dict = Body(...), db: Session = Depends(get_db)):
+    if "volunteer_id" in raw or "conversation_id" in raw:
+        try:
+            return connect_v2.create_safety_report(
+                db,
+                session_id=str(raw.get("session_id") or ""),
+                reason=str(raw.get("reason") or ""),
+                conversation_id=raw.get("conversation_id"),
+                volunteer_id=raw.get("volunteer_id"),
+                details=str(raw.get("details") or ""),
+            )
+        except ValueError as exc:
+            return JSONResponse({"error": str(exc)}, status_code=422)
     try:
+        body = ReportIn(**raw)
         return connect.report_supporter(db, body.session_id, body.supporter_id, body.reason)
     except (ValueError, PermissionError) as exc:
         return _fail(exc)

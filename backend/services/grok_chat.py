@@ -20,6 +20,11 @@ import httpx
 
 from app.guide import precheck, redact
 from app.privacy import audit
+from services.connect_navigator import (
+    build_navigator_prompt_block,
+    is_center_referral_query,
+    run_connect_navigator,
+)
 from services.legal_kb import (
     OFFICIAL_REPOSITORIES,
     LegalChunk,
@@ -105,6 +110,8 @@ class Conversation:
     turns: list[dict[str, str]] = field(default_factory=list)
     last_topics: list[str] = field(default_factory=list)
     last_scope: str | None = None
+    nav_pending_location: bool = False
+    nav_topic: str | None = None
 
 
 _CONVERSATIONS: dict[str, Conversation] = {}
@@ -256,6 +263,7 @@ def build_instructions(
     unverified_legal_query: bool = False,
     safety_alert: str | None = None,
     topic_scope: str = "general",
+    navigator_block: str | None = None,
 ) -> str:
     if language_preference == "auto" or language_preference not in _LANG_NAMES:
         base = (
@@ -325,7 +333,19 @@ def build_instructions(
             f"OFFICIAL_REPOSITORIES:\n{repos}"
         )
 
+    if navigator_block:
+        parts.append(navigator_block)
+
     return "\n\n".join(parts)
+
+
+def _use_direct_navigator(preference: str, text: str, channel: str) -> bool:
+    if channel in {"sms", "telegram"}:
+        return True
+    if preference in {"am", "am_lat", "ti", "om"}:
+        return False
+    # Non-ASCII scripts (e.g., Ge'ez Amharic / Tigrinya) go through Grok with navigator grounding.
+    return all(ord(ch) < 128 for ch in text)
 
 
 async def send_chat(
@@ -333,6 +353,7 @@ async def send_chat(
     message: str,
     conversation_id: str | None = None,
     lang: str = "auto",
+    channel: str = "web",
 ) -> dict:
     """Validate, redact, retrieve verified legal context, and query xAI Grok."""
     api_key, model, base_url, timeout = _config()
@@ -359,6 +380,45 @@ async def send_chat(
     safety_alert = assess_chat_safety(scrubbed)
     topic_scope = classify_topic_scope(scrubbed, prior_scope=conv.last_scope)
 
+    prior_turns = list(conv.turns[-MAX_HISTORY_TURNS:])
+    nav_query = is_center_referral_query(scrubbed, prior_pending_location=conv.nav_pending_location)
+    nav_result: dict | None = None
+    navigator_block: str | None = None
+    if nav_query:
+        nav_result = run_connect_navigator(
+            scrubbed,
+            channel=channel,
+            prior_pending_location=conv.nav_pending_location,
+            prior_topic=conv.nav_topic,
+        )
+        if _use_direct_navigator(preference, scrubbed, channel):
+            conv.updated_at = now
+            conv.nav_pending_location = bool(nav_result["pending_location"])
+            conv.nav_topic = nav_result["topic"]
+            conv.turns = [
+                *prior_turns,
+                {"role": "user", "content": scrubbed},
+                {"role": "assistant", "content": nav_result["reply"]},
+            ][-MAX_HISTORY_TURNS:]
+            audit("chat_reply", status="navigator")
+            return {
+                "reply": nav_result["reply"],
+                "conversation_id": cid,
+                "language_preference": preference,
+                "action_link": {"to": "/find", "label_key": "ux.page.find_title"},
+                "redacted": was_redacted,
+                "legal_grounded": False,
+                "sources": [],
+                "safety_alert": safety_alert,
+                "topic_scope": nav_result["topic"],
+            }
+        navigator_block = build_navigator_prompt_block(
+            nav_result.get("location"),
+            nav_result["topic"],
+            nav_result.get("centers") or [],
+            channel=channel,
+        )
+
     legal_query = is_legal_query(scrubbed, prior_topics=conv.last_topics)
     chunks: list[LegalChunk] = (
         retrieve_chunks(
@@ -372,7 +432,6 @@ async def send_chat(
     )
     unverified_legal_query = legal_query and topic_scope != "ambiguous" and not chunks
 
-    prior_turns = list(conv.turns[-MAX_HISTORY_TURNS:])
     input_messages = [*prior_turns, {"role": "user", "content": scrubbed}]
 
     instructions = build_instructions(
@@ -381,6 +440,7 @@ async def send_chat(
         unverified_legal_query=unverified_legal_query,
         safety_alert=safety_alert,
         topic_scope=topic_scope,
+        navigator_block=navigator_block,
     )
 
     reasoning_effort = os.environ.get("XAI_REASONING_EFFORT", "low").strip().lower()
@@ -501,6 +561,9 @@ async def send_chat(
             )
 
     conv.updated_at = now
+    if nav_result is not None:
+        conv.nav_pending_location = bool(nav_result["pending_location"])
+        conv.nav_topic = nav_result["topic"]
     if topic_scope in {"gbv", "child_abuse", "both"}:
         conv.last_scope = topic_scope
     if chunks:

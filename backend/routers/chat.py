@@ -25,12 +25,16 @@ router = APIRouter(prefix="/api", tags=["chat"])
 _UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
 
+ALLOWED_CHANNELS = {"web", "telegram", "sms"}
+
+
 class ChatIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     message: str
     conversation_id: str | None = None
     lang: str = "auto"
     language_preference: str | None = None
+    channel: str = "web"
 
     @field_validator("conversation_id")
     @classmethod
@@ -51,6 +55,13 @@ class ChatIn(BaseModel):
     def check_language_preference(cls, value: str | None) -> str | None:
         if value is not None and value not in ALLOWED_CHAT_LANGS:
             raise ValueError("language_preference")
+        return value
+
+    @field_validator("channel")
+    @classmethod
+    def check_channel(cls, value: str) -> str:
+        if value not in ALLOWED_CHANNELS:
+            raise ValueError("channel")
         return value
 
 
@@ -87,6 +98,7 @@ async def chat_endpoint(payload: ChatIn):
             message=trimmed,
             conversation_id=payload.conversation_id,
             lang=effective_preference,
+            channel=payload.channel,
         )
     except ChatServiceError as exc:
         return JSONResponse(

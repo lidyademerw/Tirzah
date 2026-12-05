@@ -41,6 +41,11 @@ def ensure_role_columns(engine: Engine) -> None:
             ("conduct_version", "ALTER TABLE volunteer_applications ADD COLUMN conduct_version VARCHAR(40) NOT NULL DEFAULT ''"),
             ("conduct_agreed_at", "ALTER TABLE volunteer_applications ADD COLUMN conduct_agreed_at DATETIME"),
         ],
+        "connect_reports": [
+            ("conversation_id", "ALTER TABLE connect_reports ADD COLUMN conversation_id VARCHAR(40)"),
+            ("volunteer_id", "ALTER TABLE connect_reports ADD COLUMN volunteer_id INTEGER"),
+            ("details", "ALTER TABLE connect_reports ADD COLUMN details VARCHAR(280) NOT NULL DEFAULT ''"),
+        ],
     }
     with engine.begin() as connection:
         for table, columns in statements.items():

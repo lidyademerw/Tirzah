@@ -248,3 +248,80 @@ def test_location_parameters_are_not_stored(client):
             blob.append(str(connection.execute(text(f"SELECT * FROM {name}")).fetchall()))
     assert "31.25" not in "\n".join(blob)
     assert len(before) == len(client.get("/api/services", params={"sub_city": "Bole"}).json()["services"])
+
+
+def test_support_category_filtering_multi_category_manual_search_and_coord_validation(client):
+    db = _db()
+    try:
+        one_stop = _add(
+            db,
+            name="Real Verified One-Stop",
+            category="one_stop_center",
+            sub_city="Bole",
+            latitude=8.998,
+            longitude=38.804,
+            verification_status="verified",
+            services=["listening", "digital_safety", "child_family_support"],
+            hours=ALL_DAY,
+        )
+        one_stop.is_fictional = False
+        one_stop.address_text = "Bole Medhanialem"
+
+        fictional_legal = _add(
+            db,
+            name="FICTIONAL Kirkos Legal Desk",
+            category="legal_aid",
+            sub_city="Kirkos",
+            latitude=9.008,
+            longitude=38.768,
+            verification_status="verified",
+            services=["information"],
+        )
+        fictional_legal.is_fictional = True
+
+        bad_coords = _add(
+            db,
+            name="Bad Coords Counseling",
+            category="counseling",
+            sub_city="Yeka",
+            latitude=0.0,
+            longitude=0.0,
+            verification_status="verified",
+        )
+        bad_coords.is_fictional = False
+        db.commit()
+    finally:
+        db.close()
+
+    # Listing returns available_support_categories and omits empty categories (none has only bad? No, digital_safety & child_family_support & legal_assistance & counseling_psychosocial & healthcare & emergency_protection & womens_support are present).
+    res_all = client.get("/api/services").json()
+    assert len(res_all["services"]) == 3
+    by_name = {row["name"]: row for row in res_all["services"]}
+    assert by_name["Real Verified One-Stop"]["verified_real"] is True
+    assert by_name["Real Verified One-Stop"]["fictional_label"] is None
+    assert "digital_safety" in by_name["Real Verified One-Stop"]["support_categories"]
+    assert "healthcare" in by_name["Real Verified One-Stop"]["support_categories"]
+    assert by_name["FICTIONAL Kirkos Legal Desk"]["verified_real"] is False
+    assert by_name["FICTIONAL Kirkos Legal Desk"]["fictional_label"]
+    assert by_name["Bad Coords Counseling"]["coordinates_valid"] is False
+    assert by_name["Bad Coords Counseling"]["latitude"] is None
+
+    # Filter by support_category=digital_safety
+    res_digital = client.get("/api/services", params={"support_category": "digital_safety"}).json()
+    assert [row["name"] for row in res_digital["services"]] == ["Real Verified One-Stop"]
+
+    # Manual text search by neighborhood/area without GPS coordinates
+    res_manual = client.post(
+        "/api/services/search",
+        json={"query": "Bole Medhanialem", "support_category": "healthcare"},
+    )
+    assert res_manual.status_code == 200
+    assert [row["name"] for row in res_manual.json()["services"]] == ["Real Verified One-Stop"]
+
+    # Manual text search by sub-city name resolves area and returns Kirkos legal aid
+    res_kirkos = client.post(
+        "/api/services/search",
+        json={"query": "Kirkos", "support_category": "legal_assistance"},
+    )
+    assert res_kirkos.status_code == 200
+    assert [row["name"] for row in res_kirkos.json()["services"]] == ["FICTIONAL Kirkos Legal Desk"]

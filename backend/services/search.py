@@ -13,10 +13,14 @@ from services.directory import (
     ADDIS,
     UNVERIFIED_LABEL,
     _as_utc,
+    available_support_categories,
     haversine_km,
+    has_valid_coordinates,
     is_stale,
+    matches_text_query,
     pharmacy_allowed,
     public_service,
+    support_categories_for,
 )
 
 MEDICAL_CARE = {"post_exposure_medication", "emergency_contraception"}
@@ -65,8 +69,27 @@ def _boosted(row, need: str | None) -> bool:
     )
 
 
-def _eligible(row, *, category: str | None, need: str | None, include_stale: bool, now: datetime) -> bool:
+def _eligible(
+    row,
+    *,
+    category: str | None,
+    support_category: str | None = None,
+    query: str | None = None,
+    need: str | None,
+    include_stale: bool,
+    now: datetime,
+) -> bool:
     if category and row.category != category:
+        return False
+    if support_category and support_category != "all":
+        eff_cat = (
+            "health_center"
+            if (row.verification_status != "verified" and row.category == "one_stop_center")
+            else row.category
+        )
+        if support_category not in support_categories_for(row, effective_category=eff_cat):
+            return False
+    if query and not matches_text_query(row, query):
         return False
     if need == "legal" and row.category != "legal_aid":
         return False
@@ -87,7 +110,7 @@ def _named(rows: list, names: set[str], areas: list[dict]) -> list:
 
 
 def _km(lat, lng, row) -> float:
-    if lat is None or lng is None or row.latitude is None or row.longitude is None:
+    if not has_valid_coordinates(lat, lng) or not has_valid_coordinates(row.latitude, row.longitude):
         return 10000.0
     return haversine_km(lat, lng, row.latitude, row.longitude)
 
@@ -185,6 +208,8 @@ def search_services(
     lat: float | None = None,
     lng: float | None = None,
     category: str | None = None,
+    support_category: str | None = None,
+    query: str | None = None,
     need: str | None = None,
     widen: str | None = None,
     include_stale: bool = False,
@@ -194,21 +219,40 @@ def search_services(
     moment = now or datetime.now(ADDIS)
     area = ""
     outside = False
+    manual_query = (query or "").strip() or None
     if lat is not None and lng is not None:
         area = locate(lng, lat, areas)
         outside = area == ""
         if not outside and sub_city:
             area = canonical_name(sub_city) or area
-    else:
-        area = canonical_name(sub_city or "") or _known_area(sub_city, areas)
+    elif sub_city:
+        area = canonical_name(sub_city) or _known_area(sub_city, areas)
         found = area_by_name(area, areas)
         if found is not None:
             lat = found["center_lat"]
             lng = found["center_lng"]
+    elif manual_query:
+        matched_area = canonical_name(manual_query) or _known_area(manual_query, areas)
+        if matched_area:
+            area = matched_area
+            found = area_by_name(area, areas)
+            if found is not None:
+                lat = found["center_lat"]
+                lng = found["center_lng"]
+            manual_query = None  # Resolved cleanly to canonical sub-city polygon.
+
     eligible = [
         row
         for row in rows
-        if _eligible(row, category=category, need=need, include_stale=include_stale, now=moment)
+        if _eligible(
+            row,
+            category=category,
+            support_category=support_category,
+            query=manual_query,
+            need=need,
+            include_stale=include_stale,
+            now=moment,
+        )
     ]
     chosen, level = _choose(
         eligible,
@@ -223,7 +267,9 @@ def search_services(
     chosen.sort(
         key=lambda row: (
             0 if _boosted(row, need) else 1,
-            haversine_km(lat, lng, row.latitude, row.longitude) if lat is not None and lng is not None and row.latitude is not None else 0,
+            haversine_km(lat, lng, row.latitude, row.longitude)
+            if (has_valid_coordinates(lat, lng) and has_valid_coordinates(row.latitude, row.longitude))
+            else 0,
             (row.name or "").casefold(),
         )
     )
@@ -250,7 +296,7 @@ def search_services(
         stale = is_stale(row.last_verified_at, moment)
         payload = public_service(row, stale=stale, now=moment)
         payload["sub_city"] = place_area(row.latitude, row.longitude, row.sub_city, areas) or payload["sub_city"]
-        payload["distance_km"] = round_km(distance)
+        payload["distance_km"] = round_km(distance) if (lat is not None and lng is not None and payload["coordinates_valid"]) else None
         payload["reason_key"] = "search.open_24h" if _boosted(row, need) else None
         payload["confirmed_days"] = _days(row, moment)
         payload["message_key"] = {
@@ -286,6 +332,9 @@ def search_services(
         "outside": outside,
         "widen": widen,
         "next_widen": next_widen,
+        "available_support_categories": available_support_categories(
+            rows, include_stale=include_stale, need=need, now=moment
+        ),
         "services": services,
         "emergency": emergency,
     }

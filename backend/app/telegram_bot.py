@@ -124,6 +124,7 @@ def build_application(token: str) -> Application:
     )
     application.add_handler(CommandHandler("start", on_start))
     application.add_handler(CommandHandler("menu", on_start))
+    application.add_handler(CommandHandler("connect", on_connect))
     application.add_handler(CommandHandler("exit", on_exit))
     application.add_handler(CommandHandler("lang", on_lang))
     application.add_handler(CallbackQueryHandler(on_callback))
@@ -202,10 +203,123 @@ async def on_lang(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         db.close()
 
 
+async def on_connect(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    db = _db_session()
+    try:
+        row = remember(db, update.effective_chat.id)
+        text_msg, markup = connect_menu_reply(db, row.lang)
+        await update.effective_message.reply_text(text_msg, reply_markup=markup)
+    finally:
+        db.close()
+
+
+def connect_menu_reply(db, lang: str, *, need: str = "", for_minor: bool = False) -> tuple[str, InlineKeyboardMarkup]:
+    """Build /connect match listing without putting any contact details in buttons or URLs."""
+    from services import connect_v2
+
+    data = connect_v2.list_volunteers(db, need=need or None, for_minor=for_minor)
+    vols = data["volunteers"][:5]
+    lines = [
+        "TIRZAH Connect (Demo data: fictional)",
+        connect_v2.HONEST_LIMITATIONS,
+        "Choose an approved volunteer to preview or connect:",
+    ]
+    rows = [
+        [
+            InlineKeyboardButton(
+                f"{v['alias']} ({v['role']})",
+                callback_data=f"connect:pick:{v['id']}",
+            )
+        ]
+        for v in vols
+    ]
+    if not rows:
+        lines.append("No approved volunteers available right now. Call 991 for urgent emergency support.")
+    return "\n\n".join(lines), InlineKeyboardMarkup(rows)
+
+
+def connect_callback_reply(
+    db,
+    *,
+    session_id: str,
+    data: str,
+    web_base_url: str = "",
+) -> tuple[str, InlineKeyboardMarkup | None]:
+    """Handle Telegram connect:* consent, web chat handoff, and safe Telegram contact delivery."""
+    from services import connect_v2
+
+    parts = data.split(":")
+    action = parts[1] if len(parts) > 1 else ""
+    vol_id = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
+    base = (web_base_url or os.environ.get("TIRZAH_WEB_URL", "http://127.0.0.1:5173")).rstrip("/")
+
+    if action == "pick" and vol_id:
+        vol = next((v for v in connect_v2.list_volunteers(db)["volunteers"] if v["id"] == vol_id), None)
+        if vol is None:
+            return "That volunteer is currently unavailable.", None
+        text_msg = (
+            f"{vol['alias']} ({vol['role']})\n"
+            f"Languages: {', '.join(vol['languages'])}\n"
+            f"{vol['bio']}\n\n"
+            f"{connect_v2.HONEST_LIMITATIONS}\n"
+            "Tap below to confirm consent before opening chat or requesting Telegram contact."
+        )
+        markup = InlineKeyboardMarkup(
+            [
+                [InlineKeyboardButton("Confirm consent & open options", callback_data=f"connect:consent:{vol_id}")],
+                [InlineKeyboardButton("Back to matches", callback_data="connect:list")],
+            ]
+        )
+        return text_msg, markup
+
+    if action == "consent" and vol_id:
+        try:
+            conv = connect_v2.create_conversation(
+                db,
+                seeker_session_id=session_id,
+                volunteer_id=vol_id,
+                seeker_alias="Telegram Seeker",
+            )
+            req = connect_v2.create_contact_request(
+                db,
+                seeker_session_id=session_id,
+                volunteer_id=vol_id,
+                preferred_channel="telegram",
+                consent_confirmed=True,
+            )
+        except (LookupError, PermissionError, ValueError):
+            return "Unable to open Connect for that volunteer right now.", None
+
+        chat_url = f"{base}/connect/chat/{conv['id']}"
+        lines = [
+            f"Web chat ready (no phone/contact in URL): {chat_url}",
+            connect_v2.SAFE_DEVICE_NOTE,
+        ]
+        if req["status"] == "revealed":
+            revealed = connect_v2.reveal_contact_details(db, request_id=req["id"], seeker_session_id=session_id)
+            tg_items = [c["value"] for c in revealed["contacts"] if c["channel"] == "telegram"]
+            if tg_items:
+                lines.append(f"Shareable Telegram contact: {tg_items[0]}")
+        else:
+            lines.append("Contact request sent to volunteer desk (waiting for volunteer acceptance).")
+        return "\n\n".join(lines), None
+
+    return connect_menu_reply(db, "en")
+
+
 async def on_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     await query.answer()
     data = query.data or ""
+    if data.startswith("connect:"):
+        db = _db_session()
+        try:
+            row = remember(db, update.effective_chat.id)
+            msg, markup = connect_callback_reply(db, session_id=row.id, data=data)
+            await query.edit_message_text(msg, reply_markup=markup)
+        finally:
+            db.close()
+        return
     if data.startswith("find:"):
         await _on_find(update, data)
         return

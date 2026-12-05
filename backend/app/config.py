@@ -40,7 +40,7 @@ class Settings:
         self.max_body_bytes = int(os.environ.get("MAX_BODY_BYTES", "4000"))
         # How often the process repeats the retention purge, in seconds.
         self.retention_interval_seconds = int(os.environ.get("RETENTION_INTERVAL_SECONDS", "3600"))
-        # Fictional desks stay available for a demo, and stay out of the default map.
+        # Fictional desks are strictly opt-in for demo tests; default directory uses real verified data.
         self.demo_facilities = os.environ.get("TIRZAH_DEMO_FACILITIES", "").strip().lower() in {
             "1",
             "true",
@@ -57,6 +57,11 @@ class Settings:
             self.demo_auth = False
         else:
             self.demo_auth = self.database_url.startswith("sqlite:///")
+        try:
+            self.connect_retention_days = max(1, int(os.environ.get("TIRZAH_CONNECT_RETENTION_DAYS", "7")))
+        except ValueError:
+            self.connect_retention_days = 7
+        self.safeguarding_review_hook = os.environ.get("TIRZAH_SAFEGUARDING_HOOK_URL", "").strip()
 
 
 settings = Settings()
@@ -78,4 +83,6 @@ def reload_settings() -> Settings:
     settings.demo_facilities = fresh.demo_facilities
     settings.connect_admin = fresh.connect_admin
     settings.demo_auth = fresh.demo_auth
+    settings.connect_retention_days = fresh.connect_retention_days
+    settings.safeguarding_review_hook = fresh.safeguarding_review_hook
     return settings

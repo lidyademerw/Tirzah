@@ -15,7 +15,14 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import SERVICE_CATEGORIES, AuditLog, ServiceProvider
 from services.areas import CANONICAL, area_by_name, canonical_name, load_areas
-from services.directory import ADDIS, is_stale, public_service, select_services
+from services.directory import (
+    ADDIS,
+    SUPPORT_CATEGORIES,
+    available_support_categories,
+    is_stale,
+    public_service,
+    select_services,
+)
 from services.search import NEEDS, search_services
 
 router = APIRouter(prefix="/api", tags=["directory"])
@@ -46,6 +53,8 @@ def _read_filters(sub_city, category, lat, lng, need):
 def list_services(
     sub_city: str | None = None,
     category: str | None = None,
+    support_category: str | None = None,
+    query: str | None = None,
     lat: float | None = None,
     lng: float | None = None,
     include_stale: bool = False,
@@ -55,6 +64,10 @@ def list_services(
     filters = _read_filters(sub_city, category, lat, lng, need)
     if filters is None:
         return _invalid()
+    if support_category is not None and support_category != "all" and support_category not in SUPPORT_CATEGORIES:
+        return _invalid()
+    if query is not None and len(query) > 80:
+        return _invalid()
     sub_city, category, lat, lng, need = filters
     moment = datetime.now(ADDIS)
     rows = db.query(ServiceProvider).all()
@@ -62,13 +75,20 @@ def list_services(
         rows,
         sub_city=sub_city,
         category=category,
+        support_category=support_category,
+        query=query,
         lat=lat,
         lng=lng,
         include_stale=include_stale,
         need=need,
         now=moment,
     )
-    return {"services": [public_service(row, stale=stale, now=moment) for row, stale, _distance in chosen]}
+    return {
+        "services": [public_service(row, stale=stale, now=moment) for row, stale, _distance in chosen],
+        "available_support_categories": available_support_categories(
+            rows, include_stale=include_stale, need=need, now=moment
+        ),
+    }
 
 
 @router.get("/services/{service_id}")
@@ -83,9 +103,11 @@ def read_service(service_id: int, db: Session = Depends(get_db)):
 class SearchIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     sub_city: str | None = None
+    query: str | None = None
     lat: float | None = None
     lng: float | None = None
     category: str | None = None
+    support_category: str | None = None
     need: str | None = None
     widen: str | None = None
     lang: str | None = None
@@ -102,7 +124,12 @@ def search_places(payload: SearchIn, db: Session = Depends(get_db)):
     # The body is a sort key for this response. It is not logged and not saved.
     has_area = bool(payload.sub_city)
     has_point = payload.lat is not None or payload.lng is not None
-    if has_area == has_point:
+    clean_query = (payload.query or "").strip() or None
+    if has_area and has_point:
+        return _invalid()
+    if not has_area and not has_point and not clean_query and not payload.support_category:
+        return _invalid()
+    if clean_query and len(clean_query) > 80:
         return _invalid()
     if payload.lat is not None and (
         payload.lng is None or not _two_decimals(payload.lat) or not _two_decimals(payload.lng)
@@ -111,6 +138,12 @@ def search_places(payload: SearchIn, db: Session = Depends(get_db)):
     if payload.lat is not None and not (-90 <= payload.lat <= 90 and -180 <= payload.lng <= 180):
         return _invalid()
     if payload.category is not None and payload.category not in SERVICE_CATEGORIES:
+        return _invalid()
+    if (
+        payload.support_category is not None
+        and payload.support_category != "all"
+        and payload.support_category not in SUPPORT_CATEGORIES
+    ):
         return _invalid()
     if payload.need is not None and payload.need not in NEEDS:
         return _invalid()
@@ -128,9 +161,11 @@ def search_places(payload: SearchIn, db: Session = Depends(get_db)):
         rows,
         areas,
         sub_city=payload.sub_city,
+        query=clean_query,
         lat=payload.lat,
         lng=payload.lng,
         category=payload.category,
+        support_category=payload.support_category,
         need=payload.need,
         widen=payload.widen,
         include_stale=payload.include_stale,

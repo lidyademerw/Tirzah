@@ -14,12 +14,14 @@ export default defineConfig({
     },
     proxy: {
       "/api": apiTarget,
+      "/ws": { target: apiTarget, ws: true },
     },
   },
   preview: {
     port: 4173,
     proxy: {
       "/api": apiTarget,
+      "/ws": { target: apiTarget, ws: true },
     },
   },
 });

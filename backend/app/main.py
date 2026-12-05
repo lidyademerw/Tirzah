@@ -25,10 +25,13 @@ from app.config import settings
 from app.privacy import audit, install_privacy_filter
 from routers.chat import router as chat_router
 from routers.connect import router as connect_router
+from routers.connect_v2 import router as connect_v2_router
 from routers.roles import router as roles_router
 from routers.directory import router as directory_router
 from routers.health import router as health_router
 from services.connect import seed_connect
+from services.connect_seed_v2 import seed_connect_v2
+from services.real_centers import seed_verified_centers
 from services.roles import seed_demo_accounts
 from services.migrate import ensure_provider_columns, ensure_role_columns
 from services.retention import purge_with_new_session, schedule_retention
@@ -51,13 +54,17 @@ async def lifespan(_app: FastAPI):
     try:
         sync_reviewed_content(db)
         seed_connect(db)
+        seed_connect_v2(db)
         seed_demo_accounts(db)
-        # The fictional desks are an explicit demo. The default map does not load them.
+        # Load real verified Ethiopian centers for local SQLite; fictional desks stay opt-in only.
         if settings.demo_facilities:
             seed_facilities(db)
         else:
             clear_fictional_facilities(db)
-            db.commit()
+            if settings.database_url.startswith("sqlite:///"):
+                seed_verified_centers(db)
+            else:
+                db.commit()
     finally:
         db.close()
     # Drop anything already past its deadline, then repeat on the interval.
@@ -81,6 +88,7 @@ app.add_middleware(
 )
 app.include_router(router)
 app.include_router(connect_router)
+app.include_router(connect_v2_router)
 app.include_router(roles_router)
 app.include_router(chat_router)
 app.include_router(health_router)
