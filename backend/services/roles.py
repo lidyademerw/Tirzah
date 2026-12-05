@@ -722,10 +722,13 @@ def _passwords() -> dict[str, str]:
     if len(stored) == 4:
         return stored
     created = {key: found.get(key) or secrets.token_urlsafe(12) for key in ("user", "volunteer", "pending", "admin")}
-    _CREDENTIALS.write_text(
-        "\n".join(f"{key}={created[key]}" for key in created) + "\n",
-        encoding="utf-8",
-    )
+    try:
+        _CREDENTIALS.write_text(
+            "\n".join(f"{key}={created[key]}" for key in created) + "\n",
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
     return created
 
 

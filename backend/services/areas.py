@@ -8,9 +8,9 @@ point-in-polygon. The sheet value is used only when a place has no coordinates.
 import json
 from pathlib import Path
 
-from app.config import ROOT
+from app.config import SHARED
 
-AREAS_PATH = ROOT / "shared" / "subcities.geojson"
+AREAS_PATH = SHARED / "subcities.geojson"
 CANONICAL = (
     "Addis Ketema",
     "Akaki Kaliti",

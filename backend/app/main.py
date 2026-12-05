@@ -6,6 +6,8 @@ does not come back in the response and does not land in an error string.
 """
 
 import asyncio
+import os
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -40,36 +42,51 @@ from services.seed import clear_fictional_facilities, seed_facilities
 
 install_privacy_filter()
 
+_BOOT_LOCK = threading.Lock()
+_BOOTSTRAPPED = False
+
+
+def _bootstrap() -> None:
+    global _BOOTSTRAPPED
+    with _BOOT_LOCK:
+        if _BOOTSTRAPPED and database.SessionLocal is not None:
+            return
+        # Refuse to boot if a language string, a review mark, or a fictional flag is missing.
+        load_locales(force=True)
+        load_items(force=True)
+        load_services()
+        engine = get_engine()
+        Base.metadata.create_all(engine)
+        ensure_provider_columns(engine)
+        ensure_role_columns(engine)
+        db = database.SessionLocal()
+        try:
+            sync_reviewed_content(db)
+            seed_connect(db)
+            seed_connect_v2(db)
+            seed_demo_accounts(db)
+            # Load real verified Ethiopian centers for local SQLite; fictional desks stay opt-in only.
+            if settings.demo_facilities:
+                seed_facilities(db)
+            else:
+                clear_fictional_facilities(db)
+                if settings.database_url.startswith("sqlite:///"):
+                    seed_verified_centers(db)
+                else:
+                    db.commit()
+        finally:
+            db.close()
+        purge_with_new_session()
+        _BOOTSTRAPPED = True
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Refuse to boot if a language string, a review mark, or a fictional flag is missing.
-    load_locales(force=True)
-    load_items(force=True)
-    load_services()
-    engine = get_engine()
-    Base.metadata.create_all(engine)
-    ensure_provider_columns(engine)
-    ensure_role_columns(engine)
-    db = database.SessionLocal()
-    try:
-        sync_reviewed_content(db)
-        seed_connect(db)
-        seed_connect_v2(db)
-        seed_demo_accounts(db)
-        # Load real verified Ethiopian centers for local SQLite; fictional desks stay opt-in only.
-        if settings.demo_facilities:
-            seed_facilities(db)
-        else:
-            clear_fictional_facilities(db)
-            if settings.database_url.startswith("sqlite:///"):
-                seed_verified_centers(db)
-            else:
-                db.commit()
-    finally:
-        db.close()
-    # Drop anything already past its deadline, then repeat on the interval.
-    purge_with_new_session()
+    _bootstrap()
+    if os.environ.get("VERCEL"):
+        audit("startup", status="ok")
+        yield
+        return
     stop = asyncio.Event()
     task = schedule_retention(stop)
     audit("startup", status="ok")
@@ -84,6 +101,7 @@ app = FastAPI(title="TIRZAH", version="0.1.0", docs_url="/api/docs", redoc_url=N
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=[
@@ -101,6 +119,8 @@ app.add_middleware(
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    if database.SessionLocal is None:
+        _bootstrap()
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "no-referrer")
@@ -122,6 +142,11 @@ app.include_router(chat_router)
 app.include_router(health_router)
 app.include_router(directory_router)
 app.include_router(legal_guide_router)
+
+
+@app.get("/")
+def root() -> dict[str, object]:
+    return {"ok": True, "service": "tirzah"}
 
 
 @app.middleware("http")

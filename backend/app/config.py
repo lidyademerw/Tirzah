@@ -5,9 +5,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SHARED = ROOT / "shared"
-FRONTEND_SRC = ROOT / "frontend" / "src"
 BACKEND = ROOT / "backend"
+SHARED = ROOT / "shared"
+if not SHARED.exists() and (BACKEND / "shared").exists():
+    SHARED = BACKEND / "shared"
+FRONTEND_SRC = ROOT / "frontend" / "src"
 
 
 def _load_dotenv() -> None:
@@ -29,7 +31,10 @@ _load_dotenv()
 
 class Settings:
     def __init__(self) -> None:
-        default_db = (BACKEND / "tirzah.db").as_posix()
+        if os.environ.get("VERCEL"):
+            default_db = "/tmp/tirzah.db"
+        else:
+            default_db = (BACKEND / "tirzah.db").as_posix()
         # SQLite for the prototype. A later PostgreSQL URL can replace this;
         # the models do not change.
         self.database_url = os.environ.get("DATABASE_URL", f"sqlite:///{default_db}")
